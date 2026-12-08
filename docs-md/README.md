@@ -25,6 +25,13 @@ id: fcaa7ed0-ed8c-48bb-a440-ffa872141583
     minds, links them and decks for writing summaries. Blog posts are a place
     where I can write some ideas and opinions to share them.
 
+## 3D Knowledge Graph & Semantic Search
+
+Explore all notes in 3D semantic space (powered by EmbeddingGemma 2) and search
+the knowledge base by vector similarity:
+
+- [Open 3D Knowledge Graph & Semantic Search](graph/)
+
 ## Technical challenge
 
 I created some functions to leverage the `org-roam.db` sqlite data base. With
@@ -45,6 +52,6 @@ See org-roam-clj on how to use the library.
 - [org mode](cards/20200430180442-org_mode.md)
 - [Readings](cards/readings.md)
 - [Org-roam-clj: Org-roam extension with Clojure](cards/20200503222619-org_roam_clj.md) *(similar: 0.91)*
-- [TODO](todo.md) *(similar: 0.87)*
+- [TODO](todo.md) *(similar: 0.88)*
 - [General Skills](cards/general.md) *(similar: 0.85)*
-- [Clojure](decks/clojure.md) *(similar: 0.85)*
+- [Materiala](cards/20200503165952-materiala.md) *(similar: 0.84)*

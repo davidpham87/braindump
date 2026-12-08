@@ -114,6 +114,6 @@ For grouping you need to escape the parenthesis.
 - [Materiala](20200503165952-materiala.md)
 - [Multiple Environment](20200430154528-multiple_environment.md)
 - [Mastering Clojure Macro](20200430155438-mastering_clojure_macro.md) *(similar: 0.85)*
-- [cider](20200505164639-cider.md) *(similar: 0.85)*
 - [Home for ideas for my Zettelkasten](../README.md) *(similar: 0.85)*
+- [cider](20200505164639-cider.md) *(similar: 0.85)*
 - [TODO](../todo.md) *(similar: 0.84)*

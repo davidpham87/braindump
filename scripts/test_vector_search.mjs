@@ -714,6 +714,12 @@ test('Conditional real-blob integration test across docs/graph/blobs/vectors_*.b
     return;
   }
 
+  const semPath = path.join(REPO_ROOT, 'data', 'semantic_neighbors.json');
+  const semRaw = await fs.readFile(semPath, 'utf8');
+  const semJson = JSON.parse(semRaw);
+  const expectedDocs = Object.keys(semJson.neighbors || {}).length;
+  assert.ok(expectedDocs >= 75, `Expected at least 75 docs, got ${expectedDocs}`);
+
   const parsedByName = new Map();
 
   for (const fileName of blobFiles) {
@@ -725,8 +731,8 @@ test('Conditional real-blob integration test across docs/graph/blobs/vectors_*.b
     assert.equal(blob.wasGzipped, true, `${fileName} should be gzipped`);
     assert.equal(blob.header.version, 1);
     assert.equal(blob.header.flags, 3);
-    assert.equal(blob.header.numDocs, 75, `${fileName} numDocs`);
-    assert.equal(blob.meta.docs.length, 75, `${fileName} meta.docs length`);
+    assert.equal(blob.header.numDocs, expectedDocs, `${fileName} numDocs`);
+    assert.equal(blob.meta.docs.length, expectedDocs, `${fileName} meta.docs length`);
     assert.ok(blob.searchVectors instanceof Float32Array);
     assert.ok(blob.clusteringVectors instanceof Float32Array);
 

@@ -15,6 +15,7 @@ and writes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import inspect
 import json
 import re
@@ -255,6 +256,12 @@ def format_clustering_prompt(doc: OrgDocument, clean_body: str) -> str:
 def format_search_prompt(doc: OrgDocument, clean_body: str) -> str:
     title = doc.title.strip() if doc.title and doc.title.strip() else "none"
     return f"title: {title} | text: {clean_body}"
+
+
+def compute_content_hash(clustering_prompt: str, search_prompt: str) -> str:
+    """Compute a deterministic SHA-256 hex digest for a document's embedding inputs."""
+    payload = f"{clustering_prompt}\x00{search_prompt}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
 
 
 def encode_onnx(
@@ -738,6 +745,7 @@ def run_pipeline(
     from_npz: bool = False,
     skip_blobs: bool = False,
     space: str = "all",
+    force: bool = False,
 ) -> Dict[str, Any]:
     """Run the full document embedding, clustering, projection, and blob export pipeline."""
     t_start = time.perf_counter()
@@ -756,6 +764,9 @@ def run_pipeline(
     clean_bodies = [extract_clean_org_text(doc) for doc in docs]
     clustering_prompts = [format_clustering_prompt(doc, body) for doc, body in zip(docs, clean_bodies)]
     search_prompts = [format_search_prompt(doc, body) for doc, body in zip(docs, clean_bodies)]
+    expected_hashes = [
+        compute_content_hash(cp, sp) for cp, sp in zip(clustering_prompts, search_prompts)
+    ]
 
     data_dir = root / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -772,122 +783,213 @@ def run_pipeline(
             raise ValueError("rel_paths in embeddings_768d.npz do not match current vault docs")
         clustering_768 = truncate_and_normalize(npz["clustering_768"], 768)
         search_768 = truncate_and_normalize(npz["search_768"], 768)
+        if "content_hashes" not in npz.files:
+            np.savez(
+                npz_path,
+                rel_paths=np.array(expected_paths),
+                content_hashes=np.array(expected_hashes, dtype="<U64"),
+                clustering_768=clustering_768.astype(np.float32),
+                search_768=search_768.astype(np.float32),
+            )
+            print(f"Backfilled content_hashes in {npz_path}.", flush=True)
         t_embed = 0.0
         print(f"Loaded cached 768d embeddings from {npz_path}.", flush=True)
     else:
         t_emb0 = time.perf_counter()
-        if backend == "onnx":
-            c_vecs = np.zeros((n, 768), dtype=np.float32)
-            c_done = np.zeros((n,), dtype=bool)
-            s_vecs = np.zeros((n, 768), dtype=np.float32)
-            s_done = np.zeros((n,), dtype=bool)
+        c_vecs = np.zeros((n, 768), dtype=np.float32)
+        c_done = np.zeros((n,), dtype=bool)
+        s_vecs = np.zeros((n, 768), dtype=np.float32)
+        s_done = np.zeros((n,), dtype=bool)
 
-            if ckpt_path.exists():
-                ckpt = np.load(ckpt_path, allow_pickle=False)
-                if (
-                    list(ckpt["rel_paths"].tolist()) == expected_paths
-                    and str(ckpt["onnx_dtype"].item()) == onnx_dtype
-                    and int(ckpt["max_tokens"].item()) == max_tokens
-                ):
-                    c_vecs = np.array(ckpt["clustering_768"], dtype=np.float32)
-                    c_done = np.array(ckpt["clustering_done"], dtype=bool)
-                    s_vecs = np.array(ckpt["search_768"], dtype=np.float32)
-                    s_done = np.array(ckpt["search_done"], dtype=bool)
-                    print(
-                        f"Resuming from checkpoint ({int(c_done.sum())}/{n} clustering, "
-                        f"{int(s_done.sum())}/{n} search).",
-                        flush=True,
-                    )
+        reused_from_npz = 0
+        need_npz_save = False
+        if not force and npz_path.exists():
+            npz = np.load(npz_path, allow_pickle=False)
+            saved_paths = list(npz["rel_paths"].tolist())
+            saved_c = truncate_and_normalize(npz["clustering_768"], 768)
+            saved_s = truncate_and_normalize(npz["search_768"], 768)
+            if "content_hashes" in npz.files:
+                saved_hashes = [str(h) for h in npz["content_hashes"].tolist()]
+            elif saved_paths == expected_paths:
+                saved_hashes = list(expected_hashes)
+                need_npz_save = True
+            else:
+                saved_hashes = [""] * len(saved_paths)
 
-            def _save_ckpt() -> None:
-                tmp_path = data_dir / ".embed_checkpoint.tmp.npz"
-                np.savez(
-                    tmp_path,
-                    rel_paths=np.array(expected_paths),
-                    onnx_dtype=np.array(onnx_dtype),
-                    max_tokens=np.array(max_tokens, dtype=np.int32),
-                    clustering_768=c_vecs.astype(np.float32),
-                    clustering_done=c_done,
-                    search_768=s_vecs.astype(np.float32),
-                    search_done=s_done,
-                )
-                tmp_path.replace(ckpt_path)
+            cache_map: Dict[str, Tuple[str, np.ndarray, np.ndarray]] = {
+                p: (h, saved_c[i], saved_s[i])
+                for i, (p, h) in enumerate(zip(saved_paths, saved_hashes))
+            }
+            for i, (rel_path, chash) in enumerate(zip(expected_paths, expected_hashes)):
+                entry = cache_map.get(rel_path)
+                if entry is not None and entry[0] == chash:
+                    c_vecs[i] = entry[1]
+                    s_vecs[i] = entry[2]
+                    c_done[i] = True
+                    s_done[i] = True
+                    reused_from_npz += 1
+            if saved_paths != expected_paths:
+                need_npz_save = True
 
-            print(f"Encoding {n} docs with {ONNX_MODEL_ID} ({onnx_dtype}, max_tokens={max_tokens}, space={space})...", flush=True)
-            if space in ("all", "clustering") and not bool(c_done.all()):
-                def _ckpt_c(vecs: np.ndarray, done: np.ndarray) -> None:
-                    c_vecs[:] = vecs
-                    c_done[:] = done
-                    _save_ckpt()
-
-                c_vecs = encode_onnx(
-                    clustering_prompts,
-                    onnx_dtype=onnx_dtype,
-                    max_tokens=max_tokens,
-                    label="clustering",
-                    initial_vectors=c_vecs,
-                    initial_done=c_done,
-                    on_checkpoint=_ckpt_c,
-                )
-                c_done[:] = True
-                _save_ckpt()
-
-            if space in ("all", "search") and not bool(s_done.all()):
-                def _ckpt_s(vecs: np.ndarray, done: np.ndarray) -> None:
-                    s_vecs[:] = vecs
-                    s_done[:] = done
-                    _save_ckpt()
-
-                s_vecs = encode_onnx(
-                    search_prompts,
-                    onnx_dtype=onnx_dtype,
-                    max_tokens=max_tokens,
-                    label="search",
-                    initial_vectors=s_vecs,
-                    initial_done=s_done,
-                    on_checkpoint=_ckpt_s,
-                )
-                s_done[:] = True
-                _save_ckpt()
-
-            if not (bool(c_done.all()) and bool(s_done.all())):
-                elapsed = time.perf_counter() - t_emb0
-                print(
-                    f"Partial checkpoint saved ({int(c_done.sum())}/{n} clustering, "
-                    f"{int(s_done.sum())}/{n} search) in {elapsed:.2f}s.",
-                    flush=True,
-                )
-                return {
-                    "num_docs": n,
-                    "partial": True,
-                    "clustering_done": int(c_done.sum()),
-                    "search_done": int(s_done.sum()),
-                    "embed_seconds": elapsed,
-                }
-
+        if not force and bool(c_done.all()) and bool(s_done.all()):
+            print(f"All {n} docs matched cached content hashes (0 re-embedded).", flush=True)
             clustering_768 = truncate_and_normalize(c_vecs, 768)
             search_768 = truncate_and_normalize(s_vecs, 768)
-        elif backend == "sentence-transformers":
-            print(f"Encoding {n} docs with {MODEL_ID} (SentenceTransformer, max_tokens={max_tokens})...", flush=True)
-            clustering_768 = encode_sentence_transformers(
-                clustering_prompts, max_tokens=max_tokens, label="clustering"
-            )
-            search_768 = encode_sentence_transformers(
-                search_prompts, max_tokens=max_tokens, label="search"
-            )
+            if need_npz_save:
+                np.savez(
+                    npz_path,
+                    rel_paths=np.array(expected_paths),
+                    content_hashes=np.array(expected_hashes, dtype="<U64"),
+                    clustering_768=clustering_768.astype(np.float32),
+                    search_768=search_768.astype(np.float32),
+                )
         else:
-            raise ValueError(f"Unsupported backend: {backend!r}")
-        t_embed = time.perf_counter() - t_emb0
+            if reused_from_npz > 0:
+                print(
+                    f"Reusing {reused_from_npz}/{n} cached embeddings; "
+                    f"{n - reused_from_npz} doc(s) require inference.",
+                    flush=True,
+                )
 
-        np.savez(
-            npz_path,
-            rel_paths=np.array(expected_paths),
-            clustering_768=clustering_768.astype(np.float32),
-            search_768=search_768.astype(np.float32),
-        )
-        if ckpt_path.exists():
-            ckpt_path.unlink()
-        print(f"Saved {npz_path} in {t_embed:.2f}s total embedding time.", flush=True)
+            if backend == "onnx":
+                if not force and ckpt_path.exists():
+                    ckpt = np.load(ckpt_path, allow_pickle=False)
+                    if (
+                        list(ckpt["rel_paths"].tolist()) == expected_paths
+                        and str(ckpt["onnx_dtype"].item()) == onnx_dtype
+                        and int(ckpt["max_tokens"].item()) == max_tokens
+                    ):
+                        ck_c = np.array(ckpt["clustering_768"], dtype=np.float32)
+                        ck_cdone = np.array(ckpt["clustering_done"], dtype=bool)
+                        ck_s = np.array(ckpt["search_768"], dtype=np.float32)
+                        ck_sdone = np.array(ckpt["search_done"], dtype=bool)
+                        for i in range(n):
+                            if not c_done[i] and ck_cdone[i]:
+                                c_vecs[i] = ck_c[i]
+                                c_done[i] = True
+                            if not s_done[i] and ck_sdone[i]:
+                                s_vecs[i] = ck_s[i]
+                                s_done[i] = True
+                        print(
+                            f"Resuming from checkpoint ({int(c_done.sum())}/{n} clustering, "
+                            f"{int(s_done.sum())}/{n} search).",
+                            flush=True,
+                        )
+
+                def _save_ckpt() -> None:
+                    tmp_path = data_dir / ".embed_checkpoint.tmp.npz"
+                    np.savez(
+                        tmp_path,
+                        rel_paths=np.array(expected_paths),
+                        onnx_dtype=np.array(onnx_dtype),
+                        max_tokens=np.array(max_tokens, dtype=np.int32),
+                        clustering_768=c_vecs.astype(np.float32),
+                        clustering_done=c_done,
+                        search_768=s_vecs.astype(np.float32),
+                        search_done=s_done,
+                    )
+                    tmp_path.replace(ckpt_path)
+
+                pending_c = int((~c_done).sum())
+                pending_s = int((~s_done).sum())
+                print(
+                    f"Encoding {pending_c} clustering / {pending_s} search pending docs "
+                    f"with {ONNX_MODEL_ID} ({onnx_dtype}, max_tokens={max_tokens}, space={space})...",
+                    flush=True,
+                )
+                if space in ("all", "clustering") and not bool(c_done.all()):
+                    def _ckpt_c(vecs: np.ndarray, done: np.ndarray) -> None:
+                        c_vecs[:] = vecs
+                        c_done[:] = done
+                        _save_ckpt()
+
+                    c_vecs = encode_onnx(
+                        clustering_prompts,
+                        onnx_dtype=onnx_dtype,
+                        max_tokens=max_tokens,
+                        label="clustering",
+                        initial_vectors=c_vecs,
+                        initial_done=c_done,
+                        on_checkpoint=_ckpt_c,
+                    )
+                    c_done[:] = True
+                    _save_ckpt()
+
+                if space in ("all", "search") and not bool(s_done.all()):
+                    def _ckpt_s(vecs: np.ndarray, done: np.ndarray) -> None:
+                        s_vecs[:] = vecs
+                        s_done[:] = done
+                        _save_ckpt()
+
+                    s_vecs = encode_onnx(
+                        search_prompts,
+                        onnx_dtype=onnx_dtype,
+                        max_tokens=max_tokens,
+                        label="search",
+                        initial_vectors=s_vecs,
+                        initial_done=s_done,
+                        on_checkpoint=_ckpt_s,
+                    )
+                    s_done[:] = True
+                    _save_ckpt()
+
+                if not (bool(c_done.all()) and bool(s_done.all())):
+                    elapsed = time.perf_counter() - t_emb0
+                    print(
+                        f"Partial checkpoint saved ({int(c_done.sum())}/{n} clustering, "
+                        f"{int(s_done.sum())}/{n} search) in {elapsed:.2f}s.",
+                        flush=True,
+                    )
+                    return {
+                        "num_docs": n,
+                        "partial": True,
+                        "clustering_done": int(c_done.sum()),
+                        "search_done": int(s_done.sum()),
+                        "embed_seconds": elapsed,
+                    }
+
+                clustering_768 = truncate_and_normalize(c_vecs, 768)
+                search_768 = truncate_and_normalize(s_vecs, 768)
+            elif backend == "sentence-transformers":
+                pending_c_idx = [i for i in range(n) if not c_done[i]]
+                pending_s_idx = [i for i in range(n) if not s_done[i]]
+                print(
+                    f"Encoding {len(pending_c_idx)} clustering / {len(pending_s_idx)} search docs "
+                    f"with {MODEL_ID} (SentenceTransformer, max_tokens={max_tokens})...",
+                    flush=True,
+                )
+                if pending_c_idx:
+                    c_new = encode_sentence_transformers(
+                        [clustering_prompts[i] for i in pending_c_idx],
+                        max_tokens=max_tokens,
+                        label="clustering",
+                    )
+                    for pos, orig_idx in enumerate(pending_c_idx):
+                        c_vecs[orig_idx] = c_new[pos]
+                if pending_s_idx:
+                    s_new = encode_sentence_transformers(
+                        [search_prompts[i] for i in pending_s_idx],
+                        max_tokens=max_tokens,
+                        label="search",
+                    )
+                    for pos, orig_idx in enumerate(pending_s_idx):
+                        s_vecs[orig_idx] = s_new[pos]
+                clustering_768 = truncate_and_normalize(c_vecs, 768)
+                search_768 = truncate_and_normalize(s_vecs, 768)
+            else:
+                raise ValueError(f"Unsupported backend: {backend!r}")
+
+            np.savez(
+                npz_path,
+                rel_paths=np.array(expected_paths),
+                content_hashes=np.array(expected_hashes, dtype="<U64"),
+                clustering_768=clustering_768.astype(np.float32),
+                search_768=search_768.astype(np.float32),
+            )
+            if ckpt_path.exists():
+                ckpt_path.unlink()
+            print(f"Saved {npz_path} in {time.perf_counter() - t_emb0:.2f}s total embedding time.", flush=True)
+        t_embed = time.perf_counter() - t_emb0
 
     # Cosine similarity matrix on 768d clustering vectors
     sim_matrix = np.clip(clustering_768 @ clustering_768.T, -1.0, 1.0)
@@ -1061,7 +1163,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument(
         "--from-npz",
         action="store_true",
-        help="Reuse existing data/embeddings_768d.npz instead of re-running inference",
+        help="Reuse existing data/embeddings_768d.npz instead of running inference",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Force full re-embedding ignoring cached content hashes",
     )
     parser.add_argument(
         "--skip-blobs",
@@ -1089,6 +1196,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         from_npz=args.from_npz,
         skip_blobs=args.skip_blobs,
         space=args.space,
+        force=args.force,
     )
     return 0
 

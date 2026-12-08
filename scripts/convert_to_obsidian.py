@@ -804,9 +804,12 @@ def validate_vault(
                     continue
                 resolved = (md_path.parent / clean_target).resolve()
                 if not resolved.exists():
-                    errors.append(
-                        f"{md_rel.as_posix()}:{line_no}: broken relative link {target!r}"
-                    )
+                    static_docs_target = (root / "docs" / md_rel.parent / clean_target).resolve()
+                    static_web_target = (root / "web" / md_rel.parent / clean_target).resolve()
+                    if not (static_docs_target.exists() or static_web_target.exists()):
+                        errors.append(
+                            f"{md_rel.as_posix()}:{line_no}: broken relative link {target!r}"
+                        )
 
         if in_fence:
             errors.append(f"{md_rel.as_posix()}: unclosed fenced code block")

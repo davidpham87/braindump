@@ -4,7 +4,7 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-08T16:48:58Z",
+  "generated_at": "2026-12-08T18:26:15Z",
   "clusters": {
     "0": {
       "id": 0,
@@ -95,27 +95,27 @@
         {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
           "title": "Org-roam-clj: Org-roam extension with Clojure",
-          "score": 0.9127
+          "score": 0.9107
         },
         {
           "rel_path": "todo.org",
           "title": "TODO",
-          "score": 0.8748
+          "score": 0.8777
         },
         {
           "rel_path": "blog/20200502171331-first_blog_ticket.org",
           "title": "First blog ticket",
-          "score": 0.8577
+          "score": 0.8608
         },
         {
           "rel_path": "cards/general.org",
           "title": "General Skills",
-          "score": 0.8479
+          "score": 0.8511
         },
         {
-          "rel_path": "decks/clojure.org",
-          "title": "Clojure",
-          "score": 0.8453
+          "rel_path": "cards/20200503165952-materiala.org",
+          "title": "Materiala",
+          "score": 0.8418
         }
       ]
     },
@@ -126,7 +126,7 @@
         {
           "rel_path": "README.org",
           "title": "Home for ideas for my Zettelkasten",
-          "score": 0.8577
+          "score": 0.8608
         },
         {
           "rel_path": "decks/index.org",
@@ -534,7 +534,7 @@
         {
           "rel_path": "README.org",
           "title": "Home for ideas for my Zettelkasten",
-          "score": 0.8148
+          "score": 0.8122
         },
         {
           "rel_path": "cards/20200501163355-goals.org",
@@ -635,14 +635,14 @@
           "score": 0.8153
         },
         {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.813
+        },
+        {
           "rel_path": "cards/20200430180442-org_mode.org",
           "title": "org mode",
           "score": 0.8073
-        },
-        {
-          "rel_path": "README.org",
-          "title": "Home for ideas for my Zettelkasten",
-          "score": 0.8072
         }
       ]
     },
@@ -730,7 +730,7 @@
         {
           "rel_path": "README.org",
           "title": "Home for ideas for my Zettelkasten",
-          "score": 0.8427
+          "score": 0.8418
         },
         {
           "rel_path": "cards/20200430154352-cli_arguments.org",
@@ -746,7 +746,7 @@
         {
           "rel_path": "README.org",
           "title": "Home for ideas for my Zettelkasten",
-          "score": 0.9127
+          "score": 0.9107
         },
         {
           "rel_path": "cards/20200505124946-clj_toolkit.org",
@@ -2149,14 +2149,14 @@
           "score": 0.8512
         },
         {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8511
+        },
+        {
           "rel_path": "cards/20200505164639-cider.org",
           "title": "cider",
           "score": 0.85
-        },
-        {
-          "rel_path": "README.org",
-          "title": "Home for ideas for my Zettelkasten",
-          "score": 0.8479
         },
         {
           "rel_path": "todo.org",
@@ -2306,7 +2306,7 @@
         {
           "rel_path": "README.org",
           "title": "Home for ideas for my Zettelkasten",
-          "score": 0.8232
+          "score": 0.8213
         },
         {
           "rel_path": "cards/20220308142758-tailwindcss.org",
@@ -2387,14 +2387,14 @@
       "cluster_label": "Goals & Check",
       "top_k": [
         {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8777
+        },
+        {
           "rel_path": "decks/clojure.org",
           "title": "Clojure",
           "score": 0.8773
-        },
-        {
-          "rel_path": "README.org",
-          "title": "Home for ideas for my Zettelkasten",
-          "score": 0.8748
         },
         {
           "rel_path": "cards/continuing_education.org",
