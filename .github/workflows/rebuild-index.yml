@@ -55,9 +55,11 @@ jobs:
           restore-keys: |
             hf-embeddinggemma2-onnx-q8-v1-
 
-      - name: Create .venv and install dependencies
+      - name: Install Python dependencies into .venv
         run: |
-          uv venv .venv
+          if [ ! -x .venv/bin/python ]; then
+            uv venv .venv
+          fi
           uv pip install --python .venv/bin/python -r scripts/requirements-embeddings.txt -r scripts/requirements-prod.txt
 
       - name: Recalculate embeddings, semantic links, Markdown, and prod site
