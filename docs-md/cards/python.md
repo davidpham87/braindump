@@ -1,41 +1,56 @@
+---
+title: Python
+aliases:
+  - statistics
+  - data-science
+  - programming
+  - deep-learning
+  - python
+tags:
+  - programming
+  - data_science
+  - statistics
+id: 0befe780-b37e-400c-b15d-04406646f532
+---
+
 # Python
 
--   [x] IPython
+- [x] IPython
 
--   [x] Jupyter Noteboks
+- [x] Jupyter Noteboks
 
-    ``` bash
+    ```bash
     jupyter notebooks
     ```
 
--   [ ] scikit, read documentation.
+- [ ] scikit, read documentation.
 
--   [x] pylint
+- [x] pylint
+    - pylintrc to determine which mistakes to solve.
+    - One can also use `# pylint` header in python files, e.g. pandas source code.
+    - you can use disable
 
-    -   pylintrc to determine which mistakes to solve.
-    -   One can also use `# pylint` header in python files, e.g. pandas
-        source code.
-    -   you can use disable
+- [x] pyflakes
 
--   [x] pyflakes
+- [ ] nose2 and automatic test.
 
--   [ ] nose2 and automatic test.
+- [x] [Google Tensorflow](https://www.tensorflow.org/).
 
--   [x] [Google Tensorflow](https://www.tensorflow.org/).
-
--   [ ] pytorch
+- [ ] pytorch
 
 ## Conda
 
--   Miniconda: <https://docs.conda.io/en/latest/miniconda.html>
+- Miniconda: https://docs.conda.io/en/latest/miniconda.html
 
 Emacs settings:
 
--   <https://gitmemory.com/issue/necaris/conda.el/63/645079680> Settings
-    the correct home environment to make conda mode work. Installed in
+- https://gitmemory.com/issue/necaris/conda.el/63/645079680 Settings the
+    correct home environment to make conda mode work. Installed in
     `/usr/lib/miniconda3`.
 
 ## See also (generated)
 
--   [ETHZ](./20200430153912-ethz.md)
--   [R CRAN](./r_cran.md)
+- [ETHZ](20200430153912-ethz.md)
+- [Learning tips](20200505111243-learning_tips.md)
+- [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md)
+- [R CRAN](r_cran.md)

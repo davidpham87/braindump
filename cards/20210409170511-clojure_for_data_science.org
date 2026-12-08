@@ -105,5 +105,5 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]]
-

@@ -83,6 +83,6 @@
 
 ** See also (generated)
 
+   - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]]
    - [[file:r_cran.org][R CRAN]]
-

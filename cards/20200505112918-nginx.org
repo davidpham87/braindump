@@ -194,6 +194,8 @@
    - [[https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04][Digital ocean guide]]
    - [[https://www.digitalocean.com/community/tutorials/an-introduction-to-dns-terminology-components-and-concepts][An Introduction to DNS Terminology, Components, and Concepts]]
 
+
 ** See also (generated)
 
    - [[file:devops.org][Devops]]
+   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]]

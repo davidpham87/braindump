@@ -40,9 +40,3 @@
 ** DONE edx
 CLOSED: [2022-01-04 Di 16:47]
    - [X] Finish Micro Master in statistics and Data Science.
-
-
-** See also (generated)
-
-   - 
-

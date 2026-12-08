@@ -234,8 +234,11 @@
 *** Source:
     - [[https://www.youtube.com/watch?v=vK1DazRK_a0][Solving Problems the Clojure Way - Rafal Dittwald]]
 
+
 ** See also (generated)
 
+   - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
+   - [[file:../decks/clojure.org][Clojure]]
+   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]]
    - [[file:20200504213225-rich_hickey.org][Rich Hickey]]
    - [[file:20200502122138-simple_made_easy.org][Simple Made Easy]]
-

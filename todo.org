@@ -58,4 +58,3 @@
 
    - [[file:cards/20200501163355-goals.org][Goals]]
    - [[file:cards/20200430235013-specs.org][Specs]]
-

@@ -1,10 +1,23 @@
+---
+title: "Scientific Method: Skepticism"
+date: 2022-01-03
+aliases:
+  - skepticism
+tags:
+  - zetetic
+  - skepticism
+  - problem-solving
+  - design
+id: 554d2f50-b05a-4776-a593-361ffb5e1226
+---
+
 # Scientific method
 
 ## Links
 
--   Skeptic guide to the universe
+- Skeptic guide to the universe
 
-    ``` bibtex
+    ```bibtex
     @book{novella2018skeptics,
       title={The Skeptics' Guide to the Universe: How to Know What's Really Real in a World Increasingly Full of Fake},
       author={Novella, S. and Novella, B. and Maria, C.S. and Novella, J. and Bernstein, E.},
@@ -16,9 +29,9 @@
     }
     ```
 
--   Tronche en biais and <https://www.menace-theoriste.fr>
+- Tronche en biais and https://www.menace-theoriste.fr
 
-    ``` bibtex
+    ```bibtex
      @book{durand2021science,
          title={La science des balivernes},
          author={Durand, T.C.},
@@ -27,12 +40,11 @@
          year={2021},
          publisher={Humensis}
     }
-
     ```
 
--   Bad Science from Ben Goldacre
+- Bad Science from Ben Goldacre
 
-    ``` bibtex
+    ```bibtex
     @book{goldacre2008bad,
       title={Bad Science},
       author={Goldacre, B.},
@@ -45,4 +57,9 @@
 
 ## See also (generated)
 
--   [Design](./20200430190921-design.md)
+- [Applied Clojure](20200430155637-applied_clojure.md)
+- [Bad Science](20220104115124-bad_science.md)
+- [Design](20200430190921-design.md)
+- [How to Solve it](20220104113109-how_to_solve_it.md)
+- [Problem Solving](../blog/20220103-how_i_solve_problems.md)
+- [Simple Made Easy](20200502122138-simple_made_easy.md)

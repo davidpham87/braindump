@@ -35,4 +35,3 @@
 ** See also (generated)
 
    - [[file:../cards/20220103-skepticism.org][Scientific Method: Skepticism]]
-

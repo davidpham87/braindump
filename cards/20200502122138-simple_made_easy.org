@@ -240,9 +240,10 @@
    - [[https://www.infoq.com/presentations/Simple-Made-Easy/][Talk]], simple made easy, [[https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/SimpleMadeEasy.md][transcripts]].
    - [[https://www.youtube.com/watch?v=rI8tNMsozo0][Talk]], simplicity matters, [[https://raw.githubusercontent.com/richhickey/slides/master/simplicitymatters.pdf][slides]].
 
+
 ** See also (generated)
 
+   - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:20200430190921-design.org][Design]]
    - [[file:20200504213225-rich_hickey.org][Rich Hickey]]
-

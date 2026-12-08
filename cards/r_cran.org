@@ -17,5 +17,5 @@
 ** See also (generated)
 
    - [[file:20200430153912-ethz.org][ETHZ]]
+   - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]]
-

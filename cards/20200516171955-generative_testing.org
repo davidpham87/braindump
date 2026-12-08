@@ -139,7 +139,7 @@ insure that your implementation is correct.
 - [[https://github.com/dubzzz/fast-check][Fast check]], quick check for javascript.
 - [[https://hypothesis.works/articles/][Hypothesis]], quick check for python.
 
+
 ** See also (generated)
 
-   - 
-
+   - [[file:20200430235013-specs.org][Specs]]

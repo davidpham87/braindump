@@ -35,7 +35,7 @@ Library for extending org-roam.
 ** Notes
    - Pandoc does not convert the links so it requires a filter.
 
+
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
-

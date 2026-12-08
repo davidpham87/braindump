@@ -12,8 +12,6 @@
    field. [2020-05-04 Mo].
 
 
-
 ** See also (generated)
 
    - [[file:../todo.org][TODO]]
-

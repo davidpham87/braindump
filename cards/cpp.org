@@ -14,9 +14,3 @@
   + [ ] Modern C++ (Scott Meyer)
   + [ ] Redo the cpp exercise
   + [ ] Reread Google Style Guide in C++
-
-
-** See also (generated)
-
-   - 
-

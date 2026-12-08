@@ -15,6 +15,7 @@
    - https://github.com/tallesl/Rich-Hickey-fanclub
    - [[https://github.com/matthiasn/talk-transcripts][Talk transcripts]]
 
+
 ** See also (generated)
 
-   - Clojure
+   - [[file:../decks/clojure.org][Clojure]]

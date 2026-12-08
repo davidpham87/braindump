@@ -1,40 +1,41 @@
+---
+title: Continuing Education
+id: b6ecaf72-2c09-48ee-bf9b-32ba1451e8be
+---
+
 # Continuing Education
 
-## <span class="todo TODO">TODO</span> FRM
+## TODO FRM
 
 Read and do the exams for the two tests.
 
-## <span class="todo TODO">TODO</span> CFA
+## TODO CFA
 
 ## Level 2
 
--   [x] Register
--   [ ] Study
+- [x] Register
+- [ ] Study
 
-## <span class="todo TODO">TODO</span> CQF
+## TODO CQF
 
-## <span class="todo TODO">TODO</span> Udacity Nanodegree
+## TODO Udacity Nanodegree
 
-## <span class="todo TODO">TODO</span> Fullstack
+## TODO Fullstack
 
-## <span class="done DONE">DONE</span> Udacity Data Streaming
+## DONE Udacity Data Streaming
 
 Done in 2020.
 
-## <span class="done DONE">DONE</span> Front-end
+## DONE Front-end
 
 Not necessary thanks to ClojureScript.
 
-## <span class="done DONE">DONE</span> Udacity Deep learning
+## DONE Udacity Deep learning
 
-## <span class="done DONE">DONE</span> Coursera Deep learning
+## DONE Coursera  Deep learning
 
-## <span class="done DONE">DONE</span> Machine learning
+## DONE Machine learning
 
-## <span class="done DONE">DONE</span> edx
+## DONE edx
 
--   [x] Finish Micro Master in statistics and Data Science.
-
-## See also (generated)
-
--   
+- [x] Finish Micro Master in statistics and Data Science.
