@@ -162,9 +162,78 @@
           <h2 class="section-title">3D Projection &amp; Layers</h2>
         </div>
 
-        <div class="segmented-control" role="group" aria-label="3D Graph Layout">
-          <button id="layout-semantic-btn" class="seg-btn is-active" type="button" data-layout="semantic">Semantic 3D</button>
+        <div class="segmented-control cols-3" role="group" aria-label="3D Graph Layout">
+          <button id="layout-semantic-btn" class="seg-btn is-active" type="button" data-layout="semantic">Preset 3D</button>
+          <button id="layout-umap-btn" class="seg-btn" type="button" data-layout="umap">Live UMAP</button>
           <button id="layout-force-btn" class="seg-btn" type="button" data-layout="force">Force 3D</button>
+        </div>
+
+        <div id="umap-controls" class="umap-controls hidden" aria-label="Client-Side UMAP Controls">
+          <div class="umap-header">
+            <div class="umap-title-wrap">
+              <span class="umap-title">Client-Side UMAP</span>
+              <span id="umap-status-badge" class="status-badge umap-badge">Idle</span>
+            </div>
+            <div class="umap-header-actions">
+              <button id="umap-rerun-btn" class="umap-btn-mini" type="button" title="Re-run client-side UMAP projection">Re-run</button>
+              <button id="umap-reseed-btn" class="umap-btn-mini" type="button" title="Pick a new random seed (current: 42)">Seed 42</button>
+            </div>
+          </div>
+
+          <div class="umap-grid-2">
+            <div class="umap-field">
+              <span class="umap-field-label">Vector Space</span>
+              <div class="segmented-control compact" role="group" aria-label="UMAP Vector Space">
+                <button id="umap-space-clustering-btn" class="seg-btn is-active" type="button" data-umap-space="clustering">Clustering</button>
+                <button id="umap-space-search-btn" class="seg-btn" type="button" data-umap-space="search">Search</button>
+              </div>
+            </div>
+
+            <div class="umap-field">
+              <span class="umap-field-label">Dimensions</span>
+              <div class="segmented-control compact" role="group" aria-label="UMAP Dimensions">
+                <button id="umap-dim-3d-btn" class="seg-btn is-active" type="button" data-umap-dim="3">3D</button>
+                <button id="umap-dim-2d-btn" class="seg-btn" type="button" data-umap-dim="2">2D</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="umap-metric-row">
+            <span class="umap-field-label">Metric</span>
+            <div class="segmented-control compact" role="group" aria-label="UMAP Distance Metric">
+              <button id="umap-metric-cosine-btn" class="seg-btn is-active" type="button" data-umap-metric="cosine">Cosine</button>
+              <button id="umap-metric-euclidean-btn" class="seg-btn" type="button" data-umap-metric="euclidean">Euclidean</button>
+            </div>
+          </div>
+
+          <div class="umap-slider-group">
+            <div class="umap-slider-head">
+              <label for="umap-neighbors-slider">Neighbors</label>
+              <span id="umap-neighbors-val" class="umap-slider-val">10</span>
+            </div>
+            <input id="umap-neighbors-slider" class="umap-slider" type="range" min="3" max="30" step="1" value="10">
+          </div>
+
+          <div class="umap-slider-group">
+            <div class="umap-slider-head">
+              <label for="umap-mindist-slider">Min Dist</label>
+              <span id="umap-mindist-val" class="umap-slider-val">0.15</span>
+            </div>
+            <input id="umap-mindist-slider" class="umap-slider" type="range" min="0" max="0.95" step="0.05" value="0.15">
+          </div>
+
+          <div class="umap-slider-group">
+            <div class="umap-slider-head">
+              <label for="umap-spread-slider">Spread</label>
+              <span id="umap-spread-val" class="umap-slider-val">1.0</span>
+            </div>
+            <input id="umap-spread-slider" class="umap-slider" type="range" min="0.5" max="3.0" step="0.1" value="1.0">
+          </div>
+
+          <div class="progress-track">
+            <div id="umap-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="umap-telemetry" class="progress-caption">Switch to Live UMAP to project active vector blob</p>
         </div>
 
         <div class="toggle-grid">
