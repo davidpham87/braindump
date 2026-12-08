@@ -18,6 +18,7 @@ import argparse
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import List, Optional
@@ -33,6 +34,8 @@ GRAPH_SOURCE_FILES = (
     "styles.css",
     "app.js",
     "vector_search.js",
+    "umap.js",
+    "umap_worker.js",
 )
 
 EXPECTED_BLOBS = (
@@ -159,16 +162,45 @@ def build_prod(root: Path, skip_embed: bool = False) -> None:
     )
 
     # 4. Build static MkDocs site -> docs/
-    _run_step(
-        "Step 4/8: Build static MkDocs site into docs/",
-        [mkdocs_bin, "build", "--clean"],
-        cwd=root,
-    )
+    dst_graph = root / "docs" / "graph"
+    if skip_embed:
+        with tempfile.TemporaryDirectory() as tmp_backup:
+            backup_dir = Path(tmp_backup)
+            blobs_dir = dst_graph / "blobs"
+            bench_md = dst_graph / "BENCHMARK.md"
+            has_blobs = blobs_dir.is_dir()
+            has_bench = bench_md.is_file()
+            if has_blobs:
+                shutil.copytree(blobs_dir, backup_dir / "blobs", copy_function=shutil.copy2)
+            if has_bench:
+                shutil.copy2(bench_md, backup_dir / "BENCHMARK.md")
+            try:
+                _run_step(
+                    "Step 4/8: Build static MkDocs site into docs/",
+                    [mkdocs_bin, "build", "--clean"],
+                    cwd=root,
+                )
+            finally:
+                dst_graph.mkdir(parents=True, exist_ok=True)
+                if has_blobs:
+                    shutil.copytree(
+                        backup_dir / "blobs",
+                        blobs_dir,
+                        dirs_exist_ok=True,
+                        copy_function=shutil.copy2,
+                    )
+                if has_bench:
+                    shutil.copy2(backup_dir / "BENCHMARK.md", bench_md)
+    else:
+        _run_step(
+            "Step 4/8: Build static MkDocs site into docs/",
+            [mkdocs_bin, "build", "--clean"],
+            cwd=root,
+        )
 
     # 5. Copy canonical web/graph/ assets -> docs/graph/
     print("\n==> Step 5/8: Copy canonical web/graph/ assets -> docs/graph/", flush=True)
     src_graph = root / "web" / "graph"
-    dst_graph = root / "docs" / "graph"
     dst_graph.mkdir(parents=True, exist_ok=True)
     for fname in GRAPH_SOURCE_FILES:
         src = src_graph / fname

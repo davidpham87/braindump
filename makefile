@@ -43,6 +43,7 @@ check:
 test:
 	python3 -m unittest discover -s scripts -p "test_scripts.py" -v
 	node --test scripts/test_vector_search.mjs
+	node --test scripts/test_umap.mjs
 	@if [ -x .venv/bin/python ]; then .venv/bin/python -m unittest scripts/test_embeddings.py -v; fi
 
 .PHONY: install-hooks

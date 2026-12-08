@@ -56,6 +56,14 @@ EXPECTED_BLOB_SPECS = (
     (768, "float16"),
     (768, "float32"),
 )
+EXPECTED_GRAPH_FILES = (
+    "index.html",
+    "styles.css",
+    "app.js",
+    "vector_search.js",
+    "umap.js",
+    "umap_worker.js",
+)
 
 
 def _deterministic_unit_vectors(num_docs: int, dim: int, seed: int) -> "np.ndarray":
@@ -566,6 +574,20 @@ class TestGeneratedArtifacts(unittest.TestCase):
             for dtype in ALL_DTYPES:
                 self.assertIn(f"{dim}d {dtype}", md_text)
 
+    def test_graph_frontend_assets_synced(self) -> None:
+        src_dir = REPO_ROOT / "web" / "graph"
+        dst_dir = REPO_ROOT / "docs" / "graph"
+        for fname in EXPECTED_GRAPH_FILES:
+            src_path = src_dir / fname
+            dst_path = dst_dir / fname
+            self.assertTrue(src_path.is_file(), f"Missing canonical graph asset: {src_path}")
+            self.assertTrue(dst_path.is_file(), f"Missing deployed graph asset: {dst_path}")
+            self.assertEqual(
+                dst_path.read_bytes(),
+                src_path.read_bytes(),
+                f"{dst_path} differs from {src_path}; run `python3 scripts/build_prod.py --skip-embed`",
+            )
+
 
 class TestCrossLanguageParity(unittest.TestCase):
     def test_node_vector_search_suite_passes(self) -> None:
@@ -582,6 +604,25 @@ class TestCrossLanguageParity(unittest.TestCase):
             proc.returncode,
             0,
             f"node --test scripts/test_vector_search.mjs failed (exit {proc.returncode}):\n"
+            f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
+        )
+        self.assertRegex(proc.stdout, re.compile(r"# fail 0\b"))
+        self.assertRegex(proc.stdout, re.compile(r"# skipped 0\b"))
+
+    def test_node_umap_suite_passes(self) -> None:
+        node_bin = shutil.which("node")
+        self.assertIsNotNone(node_bin, "Node.js binary not found on PATH")
+        proc = subprocess.run(
+            [node_bin, "--test", "scripts/test_umap.mjs"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(
+            proc.returncode,
+            0,
+            f"node --test scripts/test_umap.mjs failed (exit {proc.returncode}):\n"
             f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
         )
         self.assertRegex(proc.stdout, re.compile(r"# fail 0\b"))

@@ -7,6 +7,7 @@ import {
   naiveHybridSearch,
   Gemma2BrowserEmbedder,
 } from './vector_search.js';
+import { UMAP } from './umap.js';
 
 const DEFAULT_DIM = 256;
 const DEFAULT_DTYPE = 'int8';
@@ -70,7 +71,27 @@ const els = {
   clearClusterBtn: document.getElementById('clear-cluster-btn'),
 
   layoutSemanticBtn: document.getElementById('layout-semantic-btn'),
+  layoutUmapBtn: document.getElementById('layout-umap-btn'),
   layoutForceBtn: document.getElementById('layout-force-btn'),
+  umapControls: document.getElementById('umap-controls'),
+  umapStatusBadge: document.getElementById('umap-status-badge'),
+  umapRerunBtn: document.getElementById('umap-rerun-btn'),
+  umapReseedBtn: document.getElementById('umap-reseed-btn'),
+  umapSpaceClusteringBtn: document.getElementById('umap-space-clustering-btn'),
+  umapSpaceSearchBtn: document.getElementById('umap-space-search-btn'),
+  umapDim3dBtn: document.getElementById('umap-dim-3d-btn'),
+  umapDim2dBtn: document.getElementById('umap-dim-2d-btn'),
+  umapMetricCosineBtn: document.getElementById('umap-metric-cosine-btn'),
+  umapMetricEuclideanBtn: document.getElementById('umap-metric-euclidean-btn'),
+  umapNeighborsSlider: document.getElementById('umap-neighbors-slider'),
+  umapNeighborsVal: document.getElementById('umap-neighbors-val'),
+  umapMindistSlider: document.getElementById('umap-mindist-slider'),
+  umapMindistVal: document.getElementById('umap-mindist-val'),
+  umapSpreadSlider: document.getElementById('umap-spread-slider'),
+  umapSpreadVal: document.getElementById('umap-spread-val'),
+  umapProgressBar: document.getElementById('umap-progress-bar'),
+  umapTelemetry: document.getElementById('umap-telemetry'),
+
   toggleExistingBtn: document.getElementById('toggle-existing-btn'),
   toggleSemanticBtn: document.getElementById('toggle-semantic-btn'),
   toggleHalosBtn: document.getElementById('toggle-halos-btn'),
@@ -148,6 +169,23 @@ const state = {
 
   layoutMode: 'semantic',
   forceAlpha: 0,
+  umapConfig: {
+    space: 'clustering',
+    metric: 'cosine',
+    nComponents: 3,
+    nNeighbors: 10,
+    minDist: 0.15,
+    spread: 1.0,
+    seed: 42,
+  },
+  umapWorker: null,
+  umapRunToken: 0,
+  umapRunning: false,
+  umapLastKey: null,
+  umapPendingKey: null,
+  umapDebounceId: null,
+  umapFallbackRafId: null,
+
   showExisting: true,
   showSemantic: true,
   showHalos: true,
@@ -685,6 +723,7 @@ function buildSceneGraph() {
       currentScale: baseScale,
       targetScale: baseScale,
       semanticPos,
+      umapPos: semanticPos.clone(),
       forcePos: semanticPos.clone(),
       forceVel: new THREE.Vector3(),
       currentPos,
@@ -1139,7 +1178,10 @@ function animate() {
   const scaleLerp = 1 - Math.exp(-12 * dt);
 
   for (const rec of sceneCtx.nodeRecords) {
-    const target = state.layoutMode === 'force' ? rec.forcePos : rec.semanticPos;
+    const target =
+      state.layoutMode === 'force'
+        ? rec.forcePos
+        : (state.layoutMode === 'umap' ? (rec.umapPos || rec.semanticPos) : rec.semanticPos);
     if (rec.currentPos.distanceToSquared(target) > 1e-6) {
       rec.currentPos.lerp(target, posLerp);
       rec.mesh.position.copy(rec.currentPos);
@@ -1385,9 +1427,52 @@ function activateBlob(blob) {
             Number(doc.pos3d[2]) || 0
           );
         }
+        if (!rec.umapPos) {
+          rec.umapPos = rec.semanticPos.clone();
+        }
       }
     });
     refreshVisualState();
+  }
+
+  // Clamp UMAP Neighbors slider bounds to active corpus size
+  const maxNeighbors = Math.min(40, Math.max(3, state.docs.length - 1));
+  if (els.umapNeighborsSlider) {
+    els.umapNeighborsSlider.max = String(maxNeighbors);
+    const clampedNeighbors = Math.max(3, Math.min(maxNeighbors, state.umapConfig.nNeighbors));
+    state.umapConfig.nNeighbors = clampedNeighbors;
+    els.umapNeighborsSlider.value = String(clampedNeighbors);
+    if (els.umapNeighborsVal) {
+      els.umapNeighborsVal.textContent = String(clampedNeighbors);
+    }
+  }
+
+  if (els.umapSpaceClusteringBtn) {
+    els.umapSpaceClusteringBtn.disabled = !blob.clusteringVectors;
+  }
+  if (els.umapSpaceSearchBtn) {
+    els.umapSpaceSearchBtn.disabled = !blob.searchVectors;
+  }
+  if (state.umapConfig.space === 'search' && !blob.searchVectors && blob.clusteringVectors) {
+    state.umapConfig.space = 'clustering';
+  } else if (state.umapConfig.space === 'clustering' && !blob.clusteringVectors && blob.searchVectors) {
+    state.umapConfig.space = 'search';
+  }
+  syncUmapControlsUI();
+
+  state.umapLastKey = null;
+  if (state.layoutMode === 'umap') {
+    runClientUmap({ force: true });
+  } else {
+    if (state.umapRunning || state.umapDebounceId !== null) {
+      cancelActiveUmapRun();
+    }
+    setUmapUI({
+      badge: 'Idle',
+      badgeState: 'idle',
+      progressPct: 0,
+      telemetry: 'Switch to Live UMAP to project active vector blob',
+    });
   }
 
   // Preserve active selection across dimension/dtype switches
@@ -1443,6 +1528,475 @@ function syncSwitcherUI() {
     } else {
       btn.title = `Load ${state.activeDim}d ${dtype} binary blob`;
     }
+  }
+}
+
+/* ------------------------ Client-Side UMAP Projection ---------------------- */
+
+function setUmapUI({ badge, badgeState, progressPct, telemetry }) {
+  if (badge !== undefined && els.umapStatusBadge) {
+    els.umapStatusBadge.textContent = badge;
+    els.umapStatusBadge.classList.remove('is-running', 'is-ready', 'is-error');
+    if (badgeState === 'running') {
+      els.umapStatusBadge.classList.add('is-running');
+    } else if (badgeState === 'ready') {
+      els.umapStatusBadge.classList.add('is-ready');
+    } else if (badgeState === 'error') {
+      els.umapStatusBadge.classList.add('is-error');
+    }
+  }
+  if (progressPct !== undefined && els.umapProgressBar) {
+    const clamped = Math.max(0, Math.min(100, Number(progressPct) || 0));
+    els.umapProgressBar.style.width = `${clamped}%`;
+  }
+  if (telemetry !== undefined && els.umapTelemetry) {
+    els.umapTelemetry.textContent = telemetry;
+  }
+}
+
+function syncUmapControlsUI() {
+  const cfg = state.umapConfig;
+  if (els.umapSpaceClusteringBtn) {
+    els.umapSpaceClusteringBtn.classList.toggle('is-active', cfg.space === 'clustering');
+  }
+  if (els.umapSpaceSearchBtn) {
+    els.umapSpaceSearchBtn.classList.toggle('is-active', cfg.space === 'search');
+  }
+  if (els.umapDim3dBtn) {
+    els.umapDim3dBtn.classList.toggle('is-active', cfg.nComponents === 3);
+  }
+  if (els.umapDim2dBtn) {
+    els.umapDim2dBtn.classList.toggle('is-active', cfg.nComponents === 2);
+  }
+  if (els.umapMetricCosineBtn) {
+    els.umapMetricCosineBtn.classList.toggle('is-active', cfg.metric === 'cosine');
+  }
+  if (els.umapMetricEuclideanBtn) {
+    els.umapMetricEuclideanBtn.classList.toggle('is-active', cfg.metric === 'euclidean');
+  }
+  if (els.umapNeighborsSlider) {
+    els.umapNeighborsSlider.value = String(cfg.nNeighbors);
+  }
+  if (els.umapNeighborsVal) {
+    els.umapNeighborsVal.textContent = String(cfg.nNeighbors);
+  }
+  if (els.umapMindistSlider) {
+    els.umapMindistSlider.value = String(cfg.minDist);
+  }
+  if (els.umapMindistVal) {
+    els.umapMindistVal.textContent = cfg.minDist.toFixed(2);
+  }
+  if (els.umapSpreadSlider) {
+    els.umapSpreadSlider.value = String(cfg.spread);
+  }
+  if (els.umapSpreadVal) {
+    els.umapSpreadVal.textContent = cfg.spread.toFixed(1);
+  }
+  if (els.umapReseedBtn) {
+    els.umapReseedBtn.textContent = `Seed ${cfg.seed}`;
+    els.umapReseedBtn.title = `Pick a new random seed (current: ${cfg.seed})`;
+  }
+}
+
+function applyUmapCoords(coords3d) {
+  if (!coords3d || !sceneCtx.ready) return;
+  const nodes = sceneCtx.nodeRecords;
+  const count = Math.min(nodes.length, Math.floor(coords3d.length / 3));
+  for (let i = 0; i < count; i++) {
+    const rec = nodes[i];
+    if (!rec) continue;
+    if (!rec.umapPos) {
+      rec.umapPos = rec.semanticPos.clone();
+    }
+    const x = coords3d[i * 3];
+    const y = coords3d[i * 3 + 1];
+    const z = coords3d[i * 3 + 2];
+    if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) {
+      rec.umapPos.set(x, y, z);
+    }
+  }
+}
+
+function cancelActiveUmapRun() {
+  state.umapRunToken++;
+  if (state.umapDebounceId !== null) {
+    clearTimeout(state.umapDebounceId);
+    state.umapDebounceId = null;
+  }
+  if (state.umapWorker) {
+    try {
+      state.umapWorker.terminate();
+    } catch (_) {
+      // Ignore worker termination errors
+    }
+    state.umapWorker = null;
+  }
+  if (state.umapFallbackRafId !== null) {
+    cancelAnimationFrame(state.umapFallbackRafId);
+    state.umapFallbackRafId = null;
+  }
+  state.umapRunning = false;
+  state.umapPendingKey = null;
+}
+
+function runMainThreadUmapFallback(token, cacheKey, sourceSlice, numDocs, dim, dtype, effectiveSpace, options) {
+  if (token !== state.umapRunToken) return;
+  try {
+    const t0 = performance.now();
+    const vectorCopy = new Float32Array(sourceSlice);
+    const umap = new UMAP(options);
+    const meta = umap.initializeFit(vectorCopy, numDocs, dim);
+    if (token !== state.umapRunToken) return;
+
+    applyUmapCoords(umap.getNormalizedCoords3D());
+    const totalEpochs = meta?.totalEpochs || 0;
+    const initMethod = meta?.initMethod || 'spectral';
+
+    if (totalEpochs <= 0) {
+      state.umapRunning = false;
+      state.umapPendingKey = null;
+      state.umapLastKey = cacheKey;
+      const elapsed = (performance.now() - t0).toFixed(0);
+      setUmapUI({
+        badge: 'Ready',
+        badgeState: 'ready',
+        progressPct: 100,
+        telemetry: `${dim}d ${dtype} · ${effectiveSpace} · ${options.nComponents}D ${options.metric} · 0/0 ep · ${elapsed} ms · seed ${options.seed} · ${initMethod} (main)`,
+      });
+      return;
+    }
+
+    setUmapUI({
+      badge: 'Running',
+      badgeState: 'running',
+      progressPct: 8,
+      telemetry: `${dim}d ${dtype} · ${effectiveSpace} · ${options.nComponents}D ${options.metric} · init ${initMethod} (${(performance.now() - t0).toFixed(0)} ms, main)`,
+    });
+
+    const tick = () => {
+      if (token !== state.umapRunToken) return;
+      state.umapFallbackRafId = null;
+      try {
+        const stepRes = umap.step(8);
+        applyUmapCoords(umap.getNormalizedCoords3D());
+        const elapsedMs = performance.now() - t0;
+        if (stepRes.done) {
+          state.umapRunning = false;
+          state.umapPendingKey = null;
+          state.umapLastKey = cacheKey;
+          setUmapUI({
+            badge: 'Ready',
+            badgeState: 'ready',
+            progressPct: 100,
+            telemetry: `${dim}d ${dtype} · ${effectiveSpace} · ${options.nComponents}D ${options.metric} · ${stepRes.epoch}/${stepRes.totalEpochs} ep · ${elapsedMs.toFixed(0)} ms · seed ${options.seed} · ${initMethod} (main)`,
+          });
+        } else {
+          const pct = Math.min(
+            99,
+            Math.max(8, Math.round((stepRes.epoch / Math.max(1, stepRes.totalEpochs)) * 100))
+          );
+          setUmapUI({
+            badge: 'Running',
+            badgeState: 'running',
+            progressPct: pct,
+            telemetry: `${dim}d ${dtype} · ${effectiveSpace} · ${options.nComponents}D ${options.metric} · epoch ${stepRes.epoch}/${stepRes.totalEpochs} · ${elapsedMs.toFixed(0)} ms · seed ${options.seed} (main)`,
+          });
+          state.umapFallbackRafId = requestAnimationFrame(tick);
+        }
+      } catch (stepErr) {
+        state.umapRunning = false;
+        state.umapPendingKey = null;
+        setUmapUI({
+          badge: 'Error',
+          badgeState: 'error',
+          progressPct: 0,
+          telemetry: `UMAP error: ${stepErr?.message || String(stepErr)}`,
+        });
+      }
+    };
+
+    state.umapFallbackRafId = requestAnimationFrame(tick);
+  } catch (err) {
+    state.umapRunning = false;
+    state.umapPendingKey = null;
+    setUmapUI({
+      badge: 'Error',
+      badgeState: 'error',
+      progressPct: 0,
+      telemetry: `UMAP error: ${err?.message || String(err)}`,
+    });
+  }
+}
+
+function runClientUmap({ force = false } = {}) {
+  if (!state.activeBlob || state.docs.length === 0) {
+    setUmapUI({
+      badge: 'Idle',
+      badgeState: 'idle',
+      progressPct: 0,
+      telemetry: 'Waiting for active vector blob…',
+    });
+    return;
+  }
+
+  const blob = state.activeBlob;
+  const numDocs = blob.header?.numDocs ?? state.docs.length;
+  const dim = blob.header?.dim ?? state.activeDim;
+  const dtype = blob.header?.dtype ?? state.activeDtype;
+  const cfg = state.umapConfig;
+
+  let effectiveSpace = cfg.space;
+  let matrix = effectiveSpace === 'search' ? blob.searchVectors : blob.clusteringVectors;
+  if (!matrix) {
+    if (blob.clusteringVectors) {
+      effectiveSpace = 'clustering';
+      matrix = blob.clusteringVectors;
+    } else if (blob.searchVectors) {
+      effectiveSpace = 'search';
+      matrix = blob.searchVectors;
+    }
+  }
+
+  const expectedLen = numDocs * dim;
+  if (!matrix || matrix.length < expectedLen) {
+    setUmapUI({
+      badge: 'Error',
+      badgeState: 'error',
+      progressPct: 0,
+      telemetry: 'Active vector blob has no compatible vector matrix.',
+    });
+    return;
+  }
+
+  const cacheKey = [
+    dim,
+    dtype,
+    numDocs,
+    effectiveSpace,
+    cfg.metric,
+    cfg.nComponents,
+    cfg.nNeighbors,
+    cfg.minDist.toFixed(2),
+    cfg.spread.toFixed(2),
+    cfg.seed,
+  ].join('|');
+
+  if (!force && state.umapLastKey === cacheKey && !state.umapRunning) {
+    return;
+  }
+  if (!force && state.umapRunning && state.umapPendingKey === cacheKey) {
+    return;
+  }
+
+  cancelActiveUmapRun();
+  const token = state.umapRunToken;
+  state.umapLastKey = null;
+  state.umapRunning = true;
+  state.umapPendingKey = cacheKey;
+
+  const sourceSlice = matrix.length === expectedLen ? matrix : matrix.subarray(0, expectedLen);
+  const options = {
+    nComponents: cfg.nComponents,
+    nNeighbors: cfg.nNeighbors,
+    minDist: cfg.minDist,
+    spread: cfg.spread,
+    metric: cfg.metric,
+    seed: cfg.seed,
+  };
+
+  setUmapUI({
+    badge: 'Running',
+    badgeState: 'running',
+    progressPct: 4,
+    telemetry: `Projecting ${numDocs} docs (${dim}d ${dtype} · ${effectiveSpace} · ${cfg.nComponents}D ${cfg.metric})…`,
+  });
+
+  if (typeof Worker === 'undefined') {
+    runMainThreadUmapFallback(token, cacheKey, sourceSlice, numDocs, dim, dtype, effectiveSpace, options);
+    return;
+  }
+
+  let worker;
+  try {
+    worker = new Worker(new URL('./umap_worker.js', import.meta.url), { type: 'module' });
+  } catch (err) {
+    console.warn('UMAP Worker construction failed; falling back to main thread:', err);
+    runMainThreadUmapFallback(token, cacheKey, sourceSlice, numDocs, dim, dtype, effectiveSpace, options);
+    return;
+  }
+
+  state.umapWorker = worker;
+  let receivedAnyMessage = false;
+  let runMeta = null;
+
+  worker.onmessage = (event) => {
+    if (token !== state.umapRunToken) return;
+    const msg = event.data;
+    if (!msg || msg.runId !== token) return;
+    receivedAnyMessage = true;
+
+    if (msg.type === 'init') {
+      runMeta = msg.meta || null;
+      if (msg.coords3d) applyUmapCoords(msg.coords3d);
+      const totalEpochs = runMeta?.totalEpochs ?? 0;
+      const initMethod = runMeta?.initMethod || 'spectral';
+      const elapsed = Number.isFinite(msg.elapsedMs) ? msg.elapsedMs.toFixed(0) : '0';
+      setUmapUI({
+        badge: 'Running',
+        badgeState: 'running',
+        progressPct: totalEpochs > 0 ? 8 : 100,
+        telemetry: `${dim}d ${dtype} · ${effectiveSpace} · ${cfg.nComponents}D ${cfg.metric} · init ${initMethod} (${elapsed} ms) · seed ${cfg.seed}`,
+      });
+    } else if (msg.type === 'progress') {
+      if (msg.coords3d) applyUmapCoords(msg.coords3d);
+      const totalEpochs = Math.max(1, msg.totalEpochs ?? runMeta?.totalEpochs ?? 1);
+      const epoch = msg.epoch ?? 0;
+      const pct = Math.min(99, Math.max(8, Math.round((epoch / totalEpochs) * 100)));
+      const elapsed = Number.isFinite(msg.elapsedMs) ? msg.elapsedMs.toFixed(0) : '0';
+      setUmapUI({
+        badge: 'Running',
+        badgeState: 'running',
+        progressPct: pct,
+        telemetry: `${dim}d ${dtype} · ${effectiveSpace} · ${cfg.nComponents}D ${cfg.metric} · ${epoch}/${totalEpochs} ep · ${elapsed} ms · seed ${cfg.seed}`,
+      });
+    } else if (msg.type === 'done') {
+      if (msg.meta) runMeta = msg.meta;
+      if (msg.coords3d) applyUmapCoords(msg.coords3d);
+      state.umapRunning = false;
+      state.umapPendingKey = null;
+      state.umapLastKey = cacheKey;
+      if (state.umapWorker === worker) {
+        try {
+          worker.terminate();
+        } catch (_) {
+          // Ignore worker termination errors
+        }
+        state.umapWorker = null;
+      }
+      const totalEpochs = msg.totalEpochs ?? runMeta?.totalEpochs ?? 0;
+      const epoch = msg.epoch ?? totalEpochs;
+      const initMethod = runMeta?.initMethod || 'spectral';
+      const elapsed = Number.isFinite(msg.elapsedMs) ? msg.elapsedMs.toFixed(0) : '0';
+      setUmapUI({
+        badge: 'Ready',
+        badgeState: 'ready',
+        progressPct: 100,
+        telemetry: `${dim}d ${dtype} · ${effectiveSpace} · ${cfg.nComponents}D ${cfg.metric} · ${epoch}/${totalEpochs} ep · ${elapsed} ms · seed ${cfg.seed} · ${initMethod}`,
+      });
+    } else if (msg.type === 'error') {
+      state.umapRunning = false;
+      state.umapPendingKey = null;
+      if (state.umapWorker === worker) {
+        try {
+          worker.terminate();
+        } catch (_) {
+          // Ignore worker termination errors
+        }
+        state.umapWorker = null;
+      }
+      setUmapUI({
+        badge: 'Error',
+        badgeState: 'error',
+        progressPct: 0,
+        telemetry: `UMAP error: ${msg.message || 'Unknown worker error'}`,
+      });
+    }
+  };
+
+  worker.onerror = (err) => {
+    if (token !== state.umapRunToken) return;
+    err?.preventDefault?.();
+    if (state.umapWorker === worker) {
+      try {
+        worker.terminate();
+      } catch (_) {
+        // Ignore worker termination errors
+      }
+      state.umapWorker = null;
+    }
+    if (!receivedAnyMessage) {
+      console.warn('UMAP Worker errored before init; falling back to main thread:', err);
+      runMainThreadUmapFallback(token, cacheKey, sourceSlice, numDocs, dim, dtype, effectiveSpace, options);
+    } else {
+      state.umapRunning = false;
+      state.umapPendingKey = null;
+      setUmapUI({
+        badge: 'Error',
+        badgeState: 'error',
+        progressPct: 0,
+        telemetry: `UMAP worker error: ${err?.message || 'execution failed'}`,
+      });
+    }
+  };
+
+  try {
+    // CRITICAL: clone vectors so transferring vectorCopy.buffer never detaches state.activeBlob buffers
+    const vectorCopy = new Float32Array(sourceSlice);
+    worker.postMessage(
+      {
+        type: 'run',
+        runId: token,
+        vectors: vectorCopy,
+        numDocs,
+        dim,
+        options,
+        emitEvery: 6,
+      },
+      [vectorCopy.buffer]
+    );
+  } catch (postErr) {
+    console.warn('UMAP Worker postMessage failed; falling back to main thread:', postErr);
+    if (state.umapWorker === worker) {
+      try {
+        worker.terminate();
+      } catch (_) {
+        // Ignore worker termination errors
+      }
+      state.umapWorker = null;
+    }
+    runMainThreadUmapFallback(token, cacheKey, sourceSlice, numDocs, dim, dtype, effectiveSpace, options);
+  }
+}
+
+function scheduleUmapRun() {
+  if (state.umapDebounceId !== null) {
+    clearTimeout(state.umapDebounceId);
+  }
+  state.umapDebounceId = setTimeout(() => {
+    state.umapDebounceId = null;
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: false });
+    }
+  }, 120);
+}
+
+function setLayoutMode(mode) {
+  state.layoutMode = mode;
+  els.layoutSemanticBtn.classList.toggle('is-active', mode === 'semantic');
+  els.layoutUmapBtn.classList.toggle('is-active', mode === 'umap');
+  els.layoutForceBtn.classList.toggle('is-active', mode === 'force');
+  els.umapControls.classList.toggle('hidden', mode !== 'umap');
+
+  if (mode !== 'umap') {
+    if (state.umapRunning || state.umapDebounceId !== null) {
+      cancelActiveUmapRun();
+      setUmapUI({
+        badge: 'Idle',
+        badgeState: 'idle',
+        progressPct: 0,
+        telemetry: 'Switch to Live UMAP to project active vector blob',
+      });
+    }
+  }
+
+  if (mode === 'force') {
+    state.forceAlpha = 1.0;
+    for (const rec of sceneCtx.nodeRecords) {
+      rec.forcePos.copy(rec.currentPos);
+      rec.forceVel.set(0, 0, 0);
+    }
+  } else if (mode === 'umap') {
+    runClientUmap({ force: false });
   }
 }
 
@@ -2430,21 +2984,103 @@ function wireEventListeners() {
   els.clearClusterBtn.addEventListener('click', () => setClusterFilter(null));
 
   // Layout & Scene Toggles
-  els.layoutSemanticBtn.addEventListener('click', () => {
-    state.layoutMode = 'semantic';
-    els.layoutSemanticBtn.classList.add('is-active');
-    els.layoutForceBtn.classList.remove('is-active');
+  els.layoutSemanticBtn.addEventListener('click', () => setLayoutMode('semantic'));
+  els.layoutUmapBtn.addEventListener('click', () => setLayoutMode('umap'));
+  els.layoutForceBtn.addEventListener('click', () => setLayoutMode('force'));
+
+  // Client-Side UMAP Controls
+  els.umapSpaceClusteringBtn.addEventListener('click', () => {
+    if (els.umapSpaceClusteringBtn.disabled) return;
+    state.umapConfig.space = 'clustering';
+    syncUmapControlsUI();
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: false });
+    }
+  });
+  els.umapSpaceSearchBtn.addEventListener('click', () => {
+    if (els.umapSpaceSearchBtn.disabled) return;
+    state.umapConfig.space = 'search';
+    syncUmapControlsUI();
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: false });
+    }
   });
 
-  els.layoutForceBtn.addEventListener('click', () => {
-    state.layoutMode = 'force';
-    state.forceAlpha = 1.0;
-    for (const rec of sceneCtx.nodeRecords) {
-      rec.forcePos.copy(rec.currentPos);
-      rec.forceVel.set(0, 0, 0);
+  els.umapDim3dBtn.addEventListener('click', () => {
+    state.umapConfig.nComponents = 3;
+    syncUmapControlsUI();
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: false });
     }
-    els.layoutForceBtn.classList.add('is-active');
-    els.layoutSemanticBtn.classList.remove('is-active');
+  });
+  els.umapDim2dBtn.addEventListener('click', () => {
+    state.umapConfig.nComponents = 2;
+    syncUmapControlsUI();
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: false });
+    }
+  });
+
+  els.umapMetricCosineBtn.addEventListener('click', () => {
+    state.umapConfig.metric = 'cosine';
+    syncUmapControlsUI();
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: false });
+    }
+  });
+  els.umapMetricEuclideanBtn.addEventListener('click', () => {
+    state.umapConfig.metric = 'euclidean';
+    syncUmapControlsUI();
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: false });
+    }
+  });
+
+  els.umapNeighborsSlider.addEventListener('input', () => {
+    const val = Number(els.umapNeighborsSlider.value);
+    state.umapConfig.nNeighbors = val;
+    els.umapNeighborsVal.textContent = String(val);
+    scheduleUmapRun();
+  });
+
+  els.umapMindistSlider.addEventListener('input', () => {
+    const val = Number(els.umapMindistSlider.value);
+    state.umapConfig.minDist = val;
+    els.umapMindistVal.textContent = val.toFixed(2);
+    scheduleUmapRun();
+  });
+
+  els.umapSpreadSlider.addEventListener('input', () => {
+    const val = Number(els.umapSpreadSlider.value);
+    state.umapConfig.spread = val;
+    els.umapSpreadVal.textContent = val.toFixed(1);
+    scheduleUmapRun();
+  });
+
+  els.umapRerunBtn.addEventListener('click', () => {
+    if (state.umapDebounceId !== null) {
+      clearTimeout(state.umapDebounceId);
+      state.umapDebounceId = null;
+    }
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: true });
+    }
+  });
+
+  els.umapReseedBtn.addEventListener('click', () => {
+    if (state.umapDebounceId !== null) {
+      clearTimeout(state.umapDebounceId);
+      state.umapDebounceId = null;
+    }
+    let nextSeed = Math.floor(1 + Math.random() * 9999);
+    if (nextSeed === state.umapConfig.seed) {
+      nextSeed = (nextSeed % 9999) + 1;
+    }
+    state.umapConfig.seed = nextSeed;
+    syncUmapControlsUI();
+    if (state.layoutMode === 'umap') {
+      runClientUmap({ force: true });
+    }
   });
 
   const bindToggle = (btn, prop) => {
@@ -2504,6 +3140,8 @@ function wireEventListeners() {
     loadAndActivateBlob(DEFAULT_DIM, DEFAULT_DTYPE, { allowFallback: true });
   });
 
+  window.addEventListener('beforeunload', cancelActiveUmapRun);
+
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -2522,6 +3160,7 @@ async function bootstrap() {
   initThreeScene();
   wireEventListeners();
   syncSwitcherUI();
+  syncUmapControlsUI();
 
   // Start collapsed on narrow viewports so 3D graph is visible immediately
   if (window.innerWidth <= 900) {
