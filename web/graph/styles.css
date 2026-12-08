@@ -953,6 +953,10 @@ body {
   flex-direction: column;
 }
 
+.inspector-body > * {
+  flex-shrink: 0;
+}
+
 .insp-title {
   margin: 0;
   font-size: 17px;
@@ -1025,17 +1029,19 @@ body {
 }
 
 .insp-excerpt {
+  flex-shrink: 0;
   margin: 12px 0 14px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: rgba(7, 11, 20, 0.56);
-  color: var(--text-secondary);
-  font-size: 12.5px;
-  line-height: 1.55;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-word;
-  max-height: 148px;
+  min-height: 112px;
+  max-height: 280px;
   overflow-y: auto;
 }
 
@@ -1585,5 +1591,9 @@ body {
     right: 10px;
     width: auto;
     bottom: 10px;
+  }
+  .insp-excerpt {
+    min-height: 112px;
+    max-height: 240px;
   }
 }

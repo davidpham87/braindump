@@ -189,8 +189,8 @@ def extract_clean_org_text(doc: OrgDocument) -> str:
     return "\n".join(collapsed)
 
 
-def make_excerpt(clean_text: str, title: str, max_chars: int = 240) -> str:
-    """Create a readable plain-text excerpt from cleaned document text."""
+def make_excerpt(clean_text: str, title: str, max_chars: int = 600) -> str:
+    """Create a readable multi-line plain-text excerpt from cleaned document text."""
     lines: List[str] = []
     in_fence = False
     title_norm = title.strip().lower()
@@ -202,21 +202,23 @@ def make_excerpt(clean_text: str, title: str, max_chars: int = 240) -> str:
         if in_fence or not s:
             continue
         if s.startswith("#"):
-            heading = s.lstrip("#").strip()
+            heading = re.sub(r"[ \t]+", " ", s.lstrip("#")).strip()
             if not lines and heading.lower() == title_norm:
                 continue
-            lines.append(heading)
+            if heading:
+                lines.append(heading)
         else:
             # Strip simple LaTeX wrapper environments for cleaner UI display
             if s.startswith(("\\begin{", "\\end{", "\\footnotesize")):
                 continue
             s = re.sub(r"\\paragraph\{([^}]+)\}", r"\1:", s)
             s = re.sub(r"\\(?:emph|textbf|textit)\{([^}]+)\}", r"\1", s)
-            s = re.sub(r"^[-+*]\s+(?:\[[ Xx-]\]\s+)?", "", s)
+            s = re.sub(r"^[-+*]\s+(?:\[[ Xx-]\]\s+)?", "• ", s)
+            s = re.sub(r"[ \t]+", " ", s).strip()
             if s:
                 lines.append(s)
 
-    joined = re.sub(r"\s+", " ", " ".join(lines)).strip()
+    joined = "\n".join(lines).strip()
     if len(joined) <= max_chars:
         return joined
     cut = joined[:max_chars].rsplit(" ", 1)[0].strip()
