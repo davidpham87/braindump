@@ -134,29 +134,39 @@ def build_prod(root: Path, skip_embed: bool = False) -> None:
     py = str(_venv_python(root))
     mkdocs_bin = _find_mkdocs(root)
 
-    # 1. Update Org See also sections (tags + backlinks + semantic neighbors)
+    # 1. Incrementally compute embeddings + semantic_neighbors.json for new/modified .org docs
+    if skip_embed:
+        print("\n==> Step 1/8: Skipped incremental embedding (--skip-embed)", flush=True)
+    else:
+        _run_step(
+            "Step 1/8: Incrementally embed changed/new .org docs & update semantic_neighbors.json",
+            [py, "scripts/embed_documents.py", "--root", str(root), "--skip-blobs"],
+            cwd=root,
+        )
+
+    # 2. Update Org See also sections (tags + backlinks + semantic neighbors)
     _run_step(
-        "Step 1/7: Merge tags, backlinks & semantic neighbors into .org files",
+        "Step 2/8: Merge tags, backlinks & semantic neighbors into .org files",
         [sys.executable, "scripts/update_tags.py", "--root", str(root)],
         cwd=root,
     )
 
-    # 2. Convert Org -> Obsidian/MkDocs Markdown and verify
+    # 3. Convert Org -> Obsidian/MkDocs Markdown and verify
     _run_step(
-        "Step 2/7: Convert .org -> docs-md/ and verify links/frontmatter",
+        "Step 3/8: Convert .org -> docs-md/ and verify links/frontmatter",
         [sys.executable, "scripts/convert_to_obsidian.py", "--root", str(root), "--verify"],
         cwd=root,
     )
 
-    # 3. Build static MkDocs site -> docs/
+    # 4. Build static MkDocs site -> docs/
     _run_step(
-        "Step 3/7: Build static MkDocs site into docs/",
+        "Step 4/8: Build static MkDocs site into docs/",
         [mkdocs_bin, "build", "--clean"],
         cwd=root,
     )
 
-    # 4. Copy canonical web/graph/ assets -> docs/graph/
-    print("\n==> Step 4/7: Copy canonical web/graph/ assets -> docs/graph/", flush=True)
+    # 5. Copy canonical web/graph/ assets -> docs/graph/
+    print("\n==> Step 5/8: Copy canonical web/graph/ assets -> docs/graph/", flush=True)
     src_graph = root / "web" / "graph"
     dst_graph = root / "docs" / "graph"
     dst_graph.mkdir(parents=True, exist_ok=True)
@@ -167,27 +177,23 @@ def build_prod(root: Path, skip_embed: bool = False) -> None:
         shutil.copy2(src, dst_graph / fname)
         print(f"    Copied {src.relative_to(root)} -> {(dst_graph / fname).relative_to(root)}")
 
-    # 5 & 6. Sync blobs (with resolved live docs/ URLs) and regenerate benchmark
+    # 6 & 7. Sync blobs (with resolved live docs/ URLs) and regenerate benchmark
     if skip_embed:
-        print("\n==> Step 5-6/7: Skipped embedding/benchmark sync (--skip-embed)", flush=True)
+        print("\n==> Step 6-7/8: Skipped blob/benchmark sync (--skip-embed)", flush=True)
     else:
-        npz_path = root / "data" / "embeddings_768d.npz"
-        embed_cmd = [py, "scripts/embed_documents.py", "--root", str(root)]
-        if npz_path.is_file():
-            embed_cmd.append("--from-npz")
         _run_step(
-            "Step 5/7: Sync BDVB vector blobs & live docs/ URLs from embeddings",
-            embed_cmd,
+            "Step 6/8: Sync BDVB vector blobs & live docs/ URLs from embeddings",
+            [py, "scripts/embed_documents.py", "--root", str(root), "--from-npz"],
             cwd=root,
         )
         _run_step(
-            "Step 6/7: Regenerate vector compression & recall benchmark",
+            "Step 7/8: Regenerate vector compression & recall benchmark",
             [py, "scripts/benchmark_vectors.py", "--root", str(root)],
             cwd=root,
         )
 
-    # 7. Verify production output completeness
-    print("\n==> Step 7/7: Verify production site output", flush=True)
+    # 8. Verify production output completeness
+    print("\n==> Step 8/8: Verify production site output", flush=True)
     verify_production_output(root)
     print(f"\nProduction build completed successfully in {time.perf_counter() - t_total:.2f}s.", flush=True)
 

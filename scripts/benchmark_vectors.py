@@ -159,7 +159,7 @@ def render_benchmark_markdown(data: Dict[str, Any]) -> str:
         "`bundle_bytes` measures the complete 2-space BDVB v1 payload (`meta` JSON + `search` block + "
         "`clustering` block), matching the actual `.bin.gz` files served to the browser.",
         "",
-        "## 1. Vector-Only Matrix Size Across Compressors (1 Matrix, 75 Docs)",
+        f"## 1. Vector-Only Matrix Size Across Compressors (1 Matrix, {num_docs} Docs)",
         "",
         "| Config | Raw | Gzip | Zlib | Brotli | Zstd | LZMA | B/Doc (Raw) | B/Doc (Gz) | Ratio vs 768d FP32 Raw |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -183,9 +183,9 @@ def render_benchmark_markdown(data: Dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## 2. Full BDVB v1 Bundle Size & Latency (2 Vector Spaces + Metadata JSON, 75 Docs)",
+            f"## 2. Full BDVB v1 Bundle Size & Latency (2 Vector Spaces + Metadata JSON, {num_docs} Docs)",
             "",
-            "| Config | Raw | Gzip | Zlib | Brotli | Zstd | LZMA | Bundle Ratio (Gz vs 768d Raw) | Encode (ms) | Decode (ms) | Scan 75 Docs (ms) | Pre-built Blob |",
+            f"| Config | Raw | Gzip | Zlib | Brotli | Zstd | LZMA | Bundle Ratio (Gz vs 768d Raw) | Encode (ms) | Decode (ms) | Scan {num_docs} Docs (ms) | Pre-built Blob |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |",
         ]
     )
@@ -240,7 +240,7 @@ def render_benchmark_markdown(data: Dict[str, Any]) -> str:
             "plus gzipped document metadata (~`370 B/doc` for rich excerpts, tags, clusters, and links; "
             "around `~370 KB` at 1k docs or `~3.7 MB` at 10k docs).",
             "",
-            "| Config | 75 Docs (Vec Gz) | 75 Docs (Full Bundle Gz) | 1,000 Docs (Vec Gz) | 10,000 Docs (Vec Gz) | Est. 10k Docs (2-Space + Meta Gz) |",
+            f"| Config | {num_docs} Docs (Vec Gz) | {num_docs} Docs (Full Bundle Gz) | 1,000 Docs (Vec Gz) | 10,000 Docs (Vec Gz) | Est. 10k Docs (2-Space + Meta Gz) |",
             "| --- | ---: | ---: | ---: | ---: | ---: |",
         ]
     )

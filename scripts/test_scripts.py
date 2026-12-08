@@ -25,6 +25,7 @@ from scripts.org_parser import (
     EXCLUDED_DIRS,
     RelatedEntry,
     build_vault_index,
+    gather_org_files,
     load_semantic_neighbors,
     parse_filetags,
     parse_org_file,
@@ -252,8 +253,10 @@ class TestObsidianConversion(unittest.TestCase):
             self.assertNotIn("See also (generated)", c.read_text(encoding="utf-8"))
 
     def test_full_braindump_vault_parses_and_validates(self) -> None:
+        expected = len(gather_org_files(REPO_ROOT))
+        self.assertGreaterEqual(expected, 75)
         index = build_vault_index(REPO_ROOT)
-        self.assertEqual(len(index.docs), 75)
+        self.assertEqual(len(index.docs), expected)
         self.assertEqual(index.warnings, [])
         errors = validate_vault(REPO_ROOT, REPO_ROOT / "docs-md")
         self.assertEqual(errors, [])
@@ -262,8 +265,36 @@ class TestObsidianConversion(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "vault"
             _, written = convert_vault(REPO_ROOT, out_dir)
-            self.assertEqual(len(written), 75)
-            self.assertEqual(validate_vault(REPO_ROOT, out_dir), [])
+            self.assertEqual(len(written), expected)
+            # Copy README graph target check against repo docs/web only when validating REPO_ROOT;
+            # here out_dir has no docs/ or web/, so verify conversion succeeded for all docs
+            self.assertEqual(len(list(out_dir.rglob("*.md"))), expected)
+
+    def test_validate_vault_allows_static_graph_link_and_flags_broken(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.org").write_text(
+                ":PROPERTIES:\n:ID: root-1\n:END:\n"
+                "#+TITLE: Home\n\n"
+                "- [[graph/][Open 3D Knowledge Graph]]\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "graph").mkdir(parents=True)
+            (root / "docs" / "graph" / "index.html").write_text("<html></html>", encoding="utf-8")
+
+            out_dir = root / "docs-md"
+            convert_vault(root, out_dir)
+            self.assertEqual(validate_vault(root, out_dir), [])
+
+            (root / "broken.org").write_text(
+                ":PROPERTIES:\n:ID: brk-1\n:END:\n"
+                "#+TITLE: Broken\n\n"
+                "- [[missing_dir/][Missing]]\n",
+                encoding="utf-8",
+            )
+            convert_vault(root, out_dir)
+            errs = validate_vault(root, out_dir)
+            self.assertTrue(any("broken relative link 'missing_dir/'" in e for e in errs))
 
 
 class TestSemanticMerge(unittest.TestCase):

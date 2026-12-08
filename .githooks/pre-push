@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${BRAINDUMP_SKIP_HOOK:-0}" = "1" ]; then
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+BASE_REF=""
+if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+  BASE_REF='@{u}'
+elif git rev-parse --verify origin/master >/dev/null 2>&1; then
+  BASE_REF='origin/master'
+elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+  BASE_REF='HEAD~1'
+fi
+
+if [ -n "$BASE_REF" ]; then
+  CHANGED_FILES="$(git diff --name-only "$BASE_REF"...HEAD 2>/dev/null || true)"
+else
+  CHANGED_FILES="$(git ls-files '*.org' 'web/graph/*' 'mkdocs.yml')"
+fi
+
+NEEDS_REBUILD=0
+while IFS= read -r path; do
+  [ -z "$path" ] && continue
+  case "$path" in
+    *.org|web/graph/*|mkdocs.yml)
+      NEEDS_REBUILD=1
+      break
+      ;;
+  esac
+done <<< "$CHANGED_FILES"
+
+if [ "$NEEDS_REBUILD" -eq 0 ]; then
+  exit 0
+fi
+
+echo "[pre-push] Detected changes to .org, web/graph/, or mkdocs.yml — recalculating index and links..."
+if [ -x ".venv/bin/python" ]; then
+  make prod && make check
+else
+  make docs && make check
+fi
+
+if [ -n "$(git status --porcelain)" ]; then
+  echo "" >&2
+  echo "[pre-push] Recalculation updated repository artifacts:" >&2
+  git status --short >&2
+  echo "" >&2
+  echo "Review and commit these updated files before pushing (or set BRAINDUMP_SKIP_HOOK=1 to bypass)." >&2
+  exit 1
+fi

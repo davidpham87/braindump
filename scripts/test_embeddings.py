@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import gzip
+import io
 import json
 import lzma
 import re
@@ -18,6 +19,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.org_parser import gather_org_files  # noqa: E402
 
 try:
     import numpy as np
@@ -280,34 +283,104 @@ class TestVectorBlob(unittest.TestCase):
 
 
 class TestGeneratedArtifacts(unittest.TestCase):
+    def _expected_doc_count(self) -> int:
+        count = len(gather_org_files(REPO_ROOT))
+        self.assertGreaterEqual(count, 75)
+        return count
+
     @unittest.skipUnless(HAS_NUMPY, "Requires numpy installed (e.g., .venv/bin/python)")
     def test_embeddings_768d_npz_valid(self) -> None:
+        expected_n = self._expected_doc_count()
         npz_path = REPO_ROOT / "data" / "embeddings_768d.npz"
         self.assertTrue(npz_path.exists(), f"Missing {npz_path}")
 
         npz = np.load(npz_path, allow_pickle=False)
-        for key in ("rel_paths", "clustering_768", "search_768"):
+        for key in ("rel_paths", "content_hashes", "clustering_768", "search_768"):
             self.assertIn(key, npz.files)
 
         rel_paths = list(npz["rel_paths"].tolist())
-        self.assertEqual(len(rel_paths), 75)
-        self.assertEqual(len(set(rel_paths)), 75)
+        content_hashes = [str(h) for h in npz["content_hashes"].tolist()]
+        self.assertEqual(len(rel_paths), expected_n)
+        self.assertEqual(len(set(rel_paths)), expected_n)
+        self.assertEqual(len(content_hashes), expected_n)
+        self.assertTrue(all(len(h) == 64 for h in content_hashes))
 
         for key in ("clustering_768", "search_768"):
             mat = npz[key]
-            self.assertEqual(mat.shape, (75, 768))
+            self.assertEqual(mat.shape, (expected_n, 768))
             self.assertTrue(np.isfinite(mat).all(), f"Non-finite values in {key}")
             norms = np.linalg.norm(mat, axis=1)
-            np.testing.assert_allclose(norms, np.ones(75, dtype=mat.dtype), atol=1e-4)
+            np.testing.assert_allclose(norms, np.ones(expected_n, dtype=mat.dtype), atol=1e-4)
+
+    @unittest.skipUnless(HAS_NUMPY, "Requires numpy installed (e.g., .venv/bin/python)")
+    def test_incremental_embedding_reuses_unchanged_docs(self) -> None:
+        from scripts import embed_documents
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            notes = [
+                ("a.org", "id-a", "Alpha", "First note on functional programming."),
+                ("b.org", "id-b", "Beta", "Second note on statistical traps."),
+                ("c.org", "id-c", "Gamma", "Third note on DevOps tooling."),
+                ("d.org", "id-d", "Delta", "Fourth note on graph algorithms."),
+                ("e.org", "id-e", "Epsilon", "Fifth note on Clojure macros."),
+                ("f.org", "id-f", "Zeta", "Sixth note on ONNX inference."),
+            ]
+            for fname, uid, title, body in notes:
+                (root / fname).write_text(
+                    f":PROPERTIES:\n:ID: {uid}\n:END:\n#+TITLE: {title}\n\n* {title}\n{body}\n",
+                    encoding="utf-8",
+                )
+
+            data_dir = root / "data"
+            data_dir.mkdir(parents=True)
+            expected_paths = sorted(n[0] for n in notes)
+            c_vecs = _deterministic_unit_vectors(len(notes), 768, seed=101)
+            s_vecs = _deterministic_unit_vectors(len(notes), 768, seed=202)
+            # Build exact content hashes via embed_documents helper
+            from scripts.org_parser import build_vault_index
+
+            idx = build_vault_index(root, include_semantic=False)
+            hashes = []
+            for doc in idx.docs:
+                clean = embed_documents.extract_clean_org_text(doc)
+                cp = embed_documents.format_clustering_prompt(doc, clean)
+                sp = embed_documents.format_search_prompt(doc, clean)
+                hashes.append(embed_documents.compute_content_hash(cp, sp))
+
+            np.savez(
+                data_dir / "embeddings_768d.npz",
+                rel_paths=np.array(expected_paths),
+                content_hashes=np.array(hashes, dtype="<U64"),
+                clustering_768=c_vecs,
+                search_768=s_vecs,
+            )
+
+            buf = io.StringIO()
+            old_stdout = sys.stdout
+            sys.stdout = buf
+            try:
+                res = embed_documents.run_pipeline(
+                    root=root,
+                    forced_clusters=2,
+                    skip_blobs=True,
+                )
+            finally:
+                sys.stdout = old_stdout
+
+            self.assertIn("matched cached content hashes (0 re-embedded)", buf.getvalue())
+            self.assertEqual(res["num_docs"], len(notes))
+            self.assertTrue((data_dir / "semantic_neighbors.json").exists())
 
     def test_semantic_neighbors_json_valid(self) -> None:
+        expected_n = self._expected_doc_count()
         sem_path = REPO_ROOT / "data" / "semantic_neighbors.json"
         self.assertTrue(sem_path.exists(), f"Missing {sem_path}")
         data = json.loads(sem_path.read_text(encoding="utf-8"))
 
         clusters = data.get("clusters", {})
         neighbors = data.get("neighbors", {})
-        self.assertEqual(len(neighbors), 75)
+        self.assertEqual(len(neighbors), expected_n)
         self.assertGreaterEqual(len(clusters), 2)
 
         total_cluster_docs = 0
@@ -316,7 +389,7 @@ class TestGeneratedArtifacts(unittest.TestCase):
             self.assertTrue(cinfo["label"])
             self.assertRegex(cinfo["color"], r"^#[0-9a-fA-F]{6}$")
             total_cluster_docs += int(cinfo["count"])
-        self.assertEqual(total_cluster_docs, 75)
+        self.assertEqual(total_cluster_docs, expected_n)
 
         all_paths = set(neighbors.keys())
         for rel_path, entry in neighbors.items():
@@ -344,6 +417,7 @@ class TestGeneratedArtifacts(unittest.TestCase):
         "Requires numpy, brotli, and zstandard installed (e.g., .venv/bin/python)",
     )
     def test_all_nine_bdvb_blobs_valid(self) -> None:
+        expected_n = self._expected_doc_count()
         blobs_dir = REPO_ROOT / "docs" / "graph" / "blobs"
         graph_dir = REPO_ROOT / "docs" / "graph"
 
@@ -356,7 +430,7 @@ class TestGeneratedArtifacts(unittest.TestCase):
             hdr = dec["header"]
             self.assertEqual(hdr["version"], 1)
             self.assertEqual(hdr["flags"], 3)
-            self.assertEqual(hdr["num_docs"], 75)
+            self.assertEqual(hdr["num_docs"], expected_n)
             self.assertEqual(hdr["dim"], dim)
             self.assertEqual(hdr["dtype"], dtype)
 
@@ -364,7 +438,7 @@ class TestGeneratedArtifacts(unittest.TestCase):
             for vec_key in ("search_vectors", "clustering_vectors"):
                 mat = dec[vec_key]
                 self.assertIsNotNone(mat)
-                self.assertEqual(mat.shape, (75, dim))
+                self.assertEqual(mat.shape, (expected_n, dim))
                 self.assertTrue(np.isfinite(mat).all(), f"Non-finite in {blob_path.name} {vec_key}")
                 np.testing.assert_allclose(np.linalg.norm(mat, axis=1), 1.0, atol=norm_atol)
 
@@ -373,7 +447,7 @@ class TestGeneratedArtifacts(unittest.TestCase):
             self.assertEqual(meta["dtype"], dtype)
             cluster_ids = {int(c["id"]) for c in meta["clusters"]}
             docs = meta["docs"]
-            self.assertEqual(len(docs), 75)
+            self.assertEqual(len(docs), expected_n)
 
             for idx, doc in enumerate(docs):
                 self.assertEqual(doc["id"], idx)
@@ -396,10 +470,11 @@ class TestGeneratedArtifacts(unittest.TestCase):
                 self.assertEqual(len(doc["semantic_top5"]), 5)
                 for n_id, n_score in doc["semantic_top5"]:
                     self.assertNotEqual(n_id, idx)
-                    self.assertTrue(0 <= n_id < 75)
+                    self.assertTrue(0 <= n_id < expected_n)
                     self.assertTrue(-1.0 <= float(n_score) <= 1.0)
 
     def test_benchmark_json_and_markdown_valid(self) -> None:
+        expected_n = self._expected_doc_count()
         bench_path = REPO_ROOT / "docs" / "graph" / "blobs" / "benchmark.json"
         md_path = REPO_ROOT / "docs" / "graph" / "BENCHMARK.md"
         self.assertTrue(bench_path.exists(), f"Missing {bench_path}")
@@ -408,7 +483,7 @@ class TestGeneratedArtifacts(unittest.TestCase):
         data = json.loads(bench_path.read_text(encoding="utf-8"))
         self.assertEqual(data["model"], "google/embeddinggemma-2")
         self.assertEqual(data["onnx_model"], "onnx-community/embeddinggemma-2-ONNX")
-        self.assertEqual(data["num_docs"], 75)
+        self.assertEqual(data["num_docs"], expected_n)
         self.assertEqual(data["baseline"], {"dim": 768, "dtype": "float32"})
         self.assertEqual(data["dimensions"], list(ALL_DIMS))
         self.assertEqual(data["dtypes"], list(ALL_DTYPES))

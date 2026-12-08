@@ -44,3 +44,9 @@ test:
 	python3 -m unittest discover -s scripts -p "test_scripts.py" -v
 	node --test scripts/test_vector_search.mjs
 	@if [ -x .venv/bin/python ]; then .venv/bin/python -m unittest scripts/test_embeddings.py -v; fi
+
+.PHONY: install-hooks
+install-hooks:
+	git config core.hooksPath .githooks
+	chmod +x .githooks/pre-push
+	@echo "Installed git hooks from .githooks/ (set BRAINDUMP_SKIP_HOOK=1 to bypass)."
