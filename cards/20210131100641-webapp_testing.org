@@ -116,5 +116,8 @@ Using [[https://github.com/tatut/clj-chrome-devtools][clj-chrome-devtools]], you
 
 ** See also (generated)
 
-   - [[file:../decks/clojure.org][Clojure]]
-   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]]
+   - [[file:../decks/clojure.org][Clojure]] (similarity: 0.87)
+   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]] (similarity: 0.90)
+   - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.85)
+   - [[file:20200516171955-generative_testing.org][Generative Testing]] (similar: 0.85)
+   - [[file:20200517212936-postmortem.org][Postmortem]] (similar: 0.85)

@@ -104,6 +104,9 @@ operation remove stick (`r/map`) and keep only the healthy ones
 
 ## See also (generated)
 
-- [Applied Clojure](20200430155637-applied_clojure.md)
-- [Clojure](../decks/clojure.md)
+- [Applied Clojure](20200430155637-applied_clojure.md) *(similarity: 0.91)*
+- [Clojure](../decks/clojure.md) *(similarity: 0.90)*
 - [core.async](20200430155819-core_async.md)
+- [Clojure for the brave and the true](20200430160432-clojure_for_the_brave_and_the_true.md) *(similar: 0.92)*
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.91)*
+- [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.90)*

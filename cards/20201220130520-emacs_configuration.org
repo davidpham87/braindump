@@ -63,6 +63,10 @@ When working with conda, install [[https://docs.conda.io/en/latest/miniconda.htm
 
    - [[file:20200430154352-cli_arguments.org][CLI Arguments]]
    - [[file:../decks/clojure.org][Clojure]]
-   - [[file:general.org][General Skills]]
+   - [[file:general.org][General Skills]] (similarity: 0.90)
    - [[file:python.org][Python]]
    - [[file:unix.org][UNIX]]
+   - [[file:20200505164639-cider.org][cider]] (similar: 0.88)
+   - [[file:202005291001-starting_scripting_clojure.org][Starting Scripting Clojure]] (similar: 0.86)
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.86)
+   - [[file:20200514114627-tools_deps.org][Clojure tools.deps]] (similar: 0.84)

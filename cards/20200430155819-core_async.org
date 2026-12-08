@@ -79,6 +79,9 @@
 
 ** See also (generated)
 
-   - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
-   - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20200430155637-applied_clojure.org][Applied Clojure]] (similarity: 0.91)
+   - [[file:../decks/clojure.org][Clojure]] (similarity: 0.92)
    - [[file:../README.org][Home for ideas for my Zettelkasten]]
+   - [[file:20200430160432-clojure_for_the_brave_and_the_true.org][Clojure for the brave and the true]] (similar: 0.91)
+   - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.88)
+   - [[file:20200524185034-clojure_functional_programming_principles.org][Clojure Functional Programming Principles]] (similar: 0.88)

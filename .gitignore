@@ -7,4 +7,6 @@ org-roam.db
 *.pdf
 __pycache__/
 *.pyc
+.venv/
+.cache/
 

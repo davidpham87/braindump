@@ -48,3 +48,12 @@
 ** Links
    - [[id:7ba45811-ac2e-4d42-b28b-0659fbd9e700][ansible]]
    - [[id:0befe780-b37e-400c-b15d-04406646f532][programming]]
+
+
+** See also (generated)
+
+   - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.87)
+   - [[file:continuing_education.org][Continuing Education]] (similar: 0.86)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.84)
+   - [[file:20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.84)
+   - [[file:../decks/index.org][Index]] (similar: 0.84)

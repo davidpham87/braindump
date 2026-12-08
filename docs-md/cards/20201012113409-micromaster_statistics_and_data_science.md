@@ -639,7 +639,10 @@ Unique MLE if using the canonical link function.
 
 ## See also (generated)
 
-- [ETHZ](20200430153912-ethz.md)
-- [Index](../decks/index.md)
+- [ETHZ](20200430153912-ethz.md) *(similarity: 0.82)*
+- [Index](../decks/index.md) *(similarity: 0.81)*
 - [Python](python.md)
 - [R CRAN](r_cran.md)
+- [Micromaster Statistics and Data Science: Social Science and Machine Learning](20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.md) *(similar: 0.89)*
+- [Statistical Traps](20220427105143-statistical_traps.md) *(similar: 0.81)*
+- [Continuing Education](continuing_education.md) *(similar: 0.80)*

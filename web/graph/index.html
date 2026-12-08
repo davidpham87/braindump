@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dark-observatory 3D Knowledge Graph and client-side Matryoshka Vector Search Explorer for David's Brain Dump, powered by EmbeddingGemma 2 and Three.js.">
+  <title>3D Knowledge Observatory — David's Brain Dump</title>
+  <link rel="icon" href="../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/examples/jsm/controls/OrbitControls.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="graph-canvas" aria-label="Interactive 3D Knowledge Graph"></canvas>
+
+  <!-- Top Observatory Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button id="toggle-controls-btn" class="icon-btn" type="button" title="Toggle Controls Panel" aria-label="Toggle Controls Panel" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+      </button>
+      <a class="brand" href="../" title="Return to David's Brain Dump">
+        <img class="brand-logo" src="../images/logo.svg" alt="Brain Dump logo" width="24" height="24">
+        <div class="brand-text">
+          <h1 class="brand-title">Brain Dump Observatory</h1>
+          <span class="brand-subtitle">EmbeddingGemma 2 · 3D Vector Space</span>
+        </div>
+      </a>
+      <a class="nav-pill" href="../" title="Back to compiled notes">← Notes</a>
+    </div>
+
+    <div class="topbar-right">
+      <div id="telemetry-bar" class="telemetry-bar" aria-label="Vector Blob Telemetry">
+        <span id="pill-config" class="telemetry-pill telemetry-accent">256d · int8</span>
+        <span id="pill-gzip" class="telemetry-pill" title="Compressed blob size">Gzip —</span>
+        <span id="pill-raw" class="telemetry-pill hide-sm" title="Uncompressed binary payload size">Raw —</span>
+        <span id="pill-decode" class="telemetry-pill" title="Decompress + decode latency">Decode —</span>
+        <span id="pill-scan" class="telemetry-pill" title="Last naive brute-force scan latency">Scan —</span>
+        <span id="pill-counts" class="telemetry-pill hide-md" title="Documents and clusters">— docs · — clusters</span>
+      </div>
+
+      <button id="open-benchmark-btn" class="action-pill" type="button" title="Open Compression & Recall Benchmark Dashboard">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/><path d="M7 16l4-5 4 3 5-7"/>
+        </svg>
+        <span>Benchmark</span>
+      </button>
+
+      <button id="toggle-inspector-btn" class="icon-btn mobile-only" type="button" title="Toggle Document Inspector" aria-label="Toggle Document Inspector">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Loading / Error Banner -->
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+    <div id="status-spinner" class="spinner" aria-hidden="true"></div>
+    <div class="status-copy">
+      <strong id="status-title">Loading Vector Observatory…</strong>
+      <span id="status-detail">Fetching compressed BDVB binary embeddings</span>
+    </div>
+    <button id="retry-load-btn" class="btn-secondary hidden" type="button">Retry</button>
+  </div>
+
+  <!-- Left Control & Search Panel -->
+  <aside id="controls-panel" class="glass-panel controls-panel" aria-label="Search and Graph Controls">
+    <div class="panel-sticky-search">
+      <form id="search-form" class="search-box" autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="search-input" type="search" placeholder="Search notes, tags, concepts…" aria-label="Search knowledge graph">
+        <button id="search-clear-btn" class="search-clear hidden" type="button" title="Clear search" aria-label="Clear search">×</button>
+      </form>
+
+      <div class="search-mode-row">
+        <div class="segmented-control compact" role="group" aria-label="Search Mode">
+          <button id="mode-hybrid-btn" class="seg-btn is-active" type="button" data-search-mode="hybrid" title="Instant zero-download lexical + centroid vector search">Hybrid</button>
+          <button id="mode-neural-btn" class="seg-btn" type="button" data-search-mode="neural" disabled title="Load EmbeddingGemma 2 below to embed free-text queries in browser">Neural</button>
+        </div>
+        <span id="search-meta" class="mono-muted">Type to scan</span>
+      </div>
+
+      <div id="search-results-wrap" class="search-results-wrap hidden">
+        <ul id="search-results-list" class="search-results-list" role="listbox" aria-label="Search results"></ul>
+      </div>
+    </div>
+
+    <div class="panel-scroll">
+      <!-- Browser Neural Embedder -->
+      <section class="panel-section">
+        <div class="section-head">
+          <h2 class="section-title">In-Browser Neural Query</h2>
+          <span id="embedder-device-badge" class="status-badge hidden">Ready</span>
+        </div>
+        <button id="load-embedder-btn" class="btn-neural" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span>Load EmbeddingGemma 2 (WebGPU/WASM)</span>
+        </button>
+        <div id="embedder-progress-wrap" class="embedder-progress-wrap hidden">
+          <div class="progress-track">
+            <div id="embedder-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="embedder-progress-text" class="progress-caption">Initializing ONNX runtime…</p>
+        </div>
+      </section>
+
+      <!-- Matryoshka Dimension & Quantization Switcher -->
+      <section class="panel-section">
+        <div class="section-head">
+          <h2 class="section-title">Vector Blob (Matryoshka)</h2>
+          <span id="blob-loading-tag" class="mono-muted hidden">Loading…</span>
+        </div>
+        <div class="switcher-group">
+          <span class="switcher-label">Dimension</span>
+          <div id="dim-switcher" class="chip-grid cols-4" role="group" aria-label="Matryoshka dimension">
+            <button class="choice-chip" type="button" data-dim="128">128d</button>
+            <button class="choice-chip is-active" type="button" data-dim="256">256d</button>
+            <button class="choice-chip" type="button" data-dim="512">512d</button>
+            <button class="choice-chip" type="button" data-dim="768">768d</button>
+          </div>
+        </div>
+        <div class="switcher-group">
+          <span class="switcher-label">Precision</span>
+          <div id="dtype-switcher" class="chip-grid cols-3" role="group" aria-label="Quantization precision">
+            <button class="choice-chip is-active" type="button" data-dtype="int8">int8</button>
+            <button class="choice-chip" type="button" data-dtype="float16">float16</button>
+            <button class="choice-chip" type="button" data-dtype="float32" disabled title="FP32 baseline stored at 768d">float32</button>
+          </div>
+        </div>
+        <p id="blob-telemetry-detail" class="telemetry-detail">Waiting for vector blob…</p>
+      </section>
+
+      <!-- Clusters -->
+      <section class="panel-section">
+        <div class="section-head">
+          <h2 class="section-title">Semantic Clusters</h2>
+          <button id="clear-cluster-btn" class="link-btn hidden" type="button">Show All</button>
+        </div>
+        <div id="cluster-chips" class="cluster-chips" role="group" aria-label="Cluster filter chips"></div>
+      </section>
+
+      <!-- Scene & Layout Toggles -->
+      <section class="panel-section">
+        <div class="section-head">
+          <h2 class="section-title">3D Projection &amp; Layers</h2>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="3D Graph Layout">
+          <button id="layout-semantic-btn" class="seg-btn is-active" type="button" data-layout="semantic">Semantic 3D</button>
+          <button id="layout-force-btn" class="seg-btn" type="button" data-layout="force">Force 3D</button>
+        </div>
+
+        <div class="toggle-grid">
+          <button id="toggle-existing-btn" class="toggle-chip is-on" type="button" aria-pressed="true">
+            <span class="swatch swatch-gold"></span>
+            <span>Existing Links</span>
+          </button>
+          <button id="toggle-semantic-btn" class="toggle-chip is-on" type="button" aria-pressed="true">
+            <span class="swatch swatch-cyan"></span>
+            <span>Semantic Top-5</span>
+          </button>
+          <button id="toggle-halos-btn" class="toggle-chip is-on" type="button" aria-pressed="true">
+            <span class="swatch swatch-halo"></span>
+            <span>Cluster Halos</span>
+          </button>
+          <button id="toggle-labels-btn" class="toggle-chip is-on" type="button" aria-pressed="true">
+            <span class="swatch swatch-label"></span>
+            <span>3D Labels</span>
+          </button>
+          <button id="toggle-autorotate-btn" class="toggle-chip" type="button" aria-pressed="false">
+            <span class="swatch swatch-rotate"></span>
+            <span>Auto-Rotate</span>
+          </button>
+        </div>
+
+        <div class="action-row">
+          <button id="reset-camera-btn" class="btn-secondary" type="button">Reset Camera</button>
+          <button id="panel-benchmark-btn" class="btn-secondary" type="button">Benchmark Dashboard</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Right Document Inspector Drawer -->
+  <aside id="inspector-panel" class="glass-panel inspector-panel is-closed" aria-label="Document Inspector" aria-hidden="true">
+    <div class="inspector-header">
+      <div class="inspector-badges">
+        <span id="insp-category" class="cat-badge">cards</span>
+        <button id="insp-cluster" class="cluster-badge" type="button" title="Filter by this cluster"></button>
+      </div>
+      <button id="close-inspector-btn" class="icon-btn" type="button" title="Close Inspector (Esc)" aria-label="Close Inspector">×</button>
+    </div>
+
+    <div class="inspector-body">
+      <h2 id="insp-title" class="insp-title">Select a node</h2>
+
+      <div class="insp-actions-row">
+        <div id="insp-open-link-slot"></div>
+        <span id="insp-path-meta" class="mono-muted"></span>
+      </div>
+
+      <div id="insp-tags" class="insp-tags"></div>
+      <p id="insp-excerpt" class="insp-excerpt"></p>
+
+      <div class="inspector-tabs" role="tablist">
+        <button id="tab-merged-btn" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-merged-pane">
+          Merged Links <span id="insp-merged-count" class="count-pill">0</span>
+        </button>
+        <button id="tab-live-search-btn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-live-search-pane">
+          Live Naive Search
+        </button>
+      </div>
+
+      <div id="tab-merged-pane" class="tab-pane is-active" role="tabpanel">
+        <ul id="insp-merged-list" class="neighbor-list"></ul>
+      </div>
+
+      <div id="tab-live-search-pane" class="tab-pane" role="tabpanel" hidden>
+        <div class="live-search-controls">
+          <div class="segmented-control compact" role="group" aria-label="Vector Space">
+            <button id="space-clustering-btn" class="seg-btn is-active" type="button" data-space="clustering">Clustering</button>
+            <button id="space-search-btn" class="seg-btn" type="button" data-space="search">Search</button>
+          </div>
+          <label class="k-slider-wrap" for="live-k-slider">
+            <span>K = <strong id="live-k-value">8</strong></span>
+            <input id="live-k-slider" type="range" min="3" max="15" value="8" step="1">
+          </label>
+        </div>
+        <div id="live-search-meta" class="live-search-meta mono-muted"></div>
+        <ul id="insp-live-list" class="neighbor-list"></ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Bottom Legend -->
+  <div id="graph-legend" class="graph-legend" aria-label="Graph Legend">
+    <span class="legend-item" title="Cards (sphere)"><i class="shape-dot shape-sphere"></i>Cards</span>
+    <span class="legend-item" title="Decks (octahedron)"><i class="shape-dot shape-diamond"></i>Decks</span>
+    <span class="legend-item" title="Blog (icosahedron)"><i class="shape-dot shape-hex"></i>Blog</span>
+    <span class="legend-item" title="Root (torus knot)"><i class="shape-dot shape-ring"></i>Root</span>
+    <span class="legend-sep"></span>
+    <span class="legend-item"><i class="line-dot line-gold"></i>Existing</span>
+    <span class="legend-item"><i class="line-dot line-cyan"></i>Semantic</span>
+    <span class="legend-item"><i class="line-dot line-emerald"></i>Both</span>
+  </div>
+
+  <!-- Hover Tooltip -->
+  <div id="hover-tooltip" class="hover-tooltip hidden" role="tooltip">
+    <div id="tooltip-title" class="tooltip-title"></div>
+    <div class="tooltip-meta">
+      <span id="tooltip-cluster" class="tooltip-cluster"></span>
+      <span id="tooltip-category" class="tooltip-cat"></span>
+    </div>
+    <div id="tooltip-tags" class="tooltip-tags"></div>
+    <div id="tooltip-links" class="tooltip-links"></div>
+  </div>
+
+  <!-- Benchmark Dashboard Modal -->
+  <div id="benchmark-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="benchmark-modal-title">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="benchmark-modal-title">Matryoshka &amp; Quantization Benchmark</h2>
+          <p id="benchmark-subtitle" class="modal-subtitle">Client-side binary blob footprint vs. retrieval fidelity</p>
+        </div>
+        <button id="close-benchmark-btn" class="icon-btn" type="button" title="Close Benchmark Modal (Esc)" aria-label="Close Benchmark Modal">×</button>
+      </div>
+
+      <div id="benchmark-body" class="modal-body">
+        <div id="benchmark-status" class="benchmark-status">
+          <p id="benchmark-status-text">Loading benchmark metrics from <code>blobs/benchmark.json</code>…</p>
+          <button id="benchmark-reload-btn" class="btn-secondary hidden" type="button">Reload Benchmark</button>
+        </div>
+
+        <div id="benchmark-content" class="benchmark-content hidden">
+          <div id="bench-kpi-row" class="bench-kpi-row"></div>
+
+          <div class="bench-charts-grid">
+            <div class="bench-card">
+              <div class="bench-card-head">
+                <h3>Blob Size by Dimension &amp; Quantization</h3>
+                <select id="chart-size-metric" class="bench-select" aria-label="Size chart metric">
+                  <option value="bundle_gzip">Bundle Gzip (KB)</option>
+                  <option value="bundle_brotli">Bundle Brotli (KB)</option>
+                  <option value="bundle_raw">Bundle Raw (KB)</option>
+                  <option value="vec_gzip">Vectors-Only Gzip (KB)</option>
+                </select>
+              </div>
+              <div id="chart-size-container" class="svg-chart-wrap"></div>
+            </div>
+
+            <div class="bench-card">
+              <div class="bench-card-head">
+                <h3>Quality Fidelity vs. 768d FP32</h3>
+                <select id="chart-quality-metric" class="bench-select" aria-label="Quality chart metric">
+                  <option value="top5_recall_clustering">Top-5 Recall (Clustering)</option>
+                  <option value="top5_ndcg_clustering">Top-5 NDCG (Clustering)</option>
+                  <option value="spearman_rho_clustering">Spearman ρ (Clustering)</option>
+                  <option value="top5_recall_search">Top-5 Recall (Search)</option>
+                </select>
+              </div>
+              <div id="chart-quality-container" class="svg-chart-wrap"></div>
+            </div>
+          </div>
+
+          <div class="bench-card">
+            <div class="bench-card-head">
+              <h3>Full Compression &amp; Accuracy Matrix</h3>
+              <span class="mono-muted">Click an available row to load it live in the 3D observatory</span>
+            </div>
+            <div id="bench-table-wrap" class="bench-table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

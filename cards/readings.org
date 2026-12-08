@@ -76,3 +76,12 @@
 ** TODO The Finance Curse: How global finance is making us all poorer
 
 ** SICP
+
+
+** See also (generated)
+
+   - [[file:20200501201607-quotes.org][Quotes]] (similar: 0.85)
+   - [[file:../todo.org][TODO]] (similar: 0.85)
+   - [[file:20200430190921-design.org][Design]] (similar: 0.85)
+   - [[file:20220104113109-how_to_solve_it.org][How to Solve it]] (similar: 0.84)
+   - [[file:continuing_education.org][Continuing Education]] (similar: 0.84)

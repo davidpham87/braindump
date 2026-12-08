@@ -216,8 +216,8 @@
 
 ** See also (generated)
 
-   - [[file:../cards/20200430155637-applied_clojure.org][Applied Clojure]]
-   - [[file:../cards/20200430155819-core_async.org][core.async]]
+   - [[file:../cards/20200430155637-applied_clojure.org][Applied Clojure]] (similarity: 0.92)
+   - [[file:../cards/20200430155819-core_async.org][core.async]] (similarity: 0.92)
    - [[file:../README.org][Home for ideas for my Zettelkasten]]
    - [[file:../cards/20200430141226-life_in_dynamic_typing.org][Life In Dynamic Typing]]
    - [[file:../cards/20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]]
@@ -225,4 +225,6 @@
    - [[file:../cards/20200501201607-quotes.org][Quotes]]
    - [[file:../cards/20200430154647-shadow_cljs.org][shadow-cljs]]
    - [[file:../cards/20200430235013-specs.org][Specs]]
-   - [[file:../cards/20200504204808-why_clojure.org][Why Clojure?]]
+   - [[file:../cards/20200504204808-why_clojure.org][Why Clojure?]] (similarity: 0.91)
+   - [[file:../cards/20200430160432-clojure_for_the_brave_and_the_true.org][Clojure for the brave and the true]] (similar: 0.92)
+   - [[file:../cards/20200524185034-clojure_functional_programming_principles.org][Clojure Functional Programming Principles]] (similar: 0.91)

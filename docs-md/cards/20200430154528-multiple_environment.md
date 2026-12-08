@@ -28,3 +28,8 @@ id: 96e7c4e0-37a8-477a-aaa7-46800c733ed1
 - [CLI Arguments](20200430154352-cli_arguments.md)
 - [Clojure](../decks/clojure.md)
 - [Materiala](20200503165952-materiala.md)
+- [shadow-cljs](20200430154647-shadow_cljs.md) *(similar: 0.88)*
+- [Clojure - How to get started](../blog/20210329211501-clojure_how_to_get_started.md) *(similar: 0.87)*
+- [Clojure tools.deps](20200514114627-tools_deps.md) *(similar: 0.87)*
+- [ClojureCLR](20211020-clojureclr.md) *(similar: 0.86)*
+- [Starting Scripting Clojure](202005291001-starting_scripting_clojure.md) *(similar: 0.85)*

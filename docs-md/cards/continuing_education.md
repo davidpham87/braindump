@@ -39,3 +39,11 @@ Not necessary thanks to ClojureScript.
 ## DONE edx
 
 - [x] Finish Micro Master in statistics and Data Science.
+
+## See also (generated)
+
+- [Learning tips](20200505111243-learning_tips.md) *(similar: 0.86)*
+- [Index](../decks/index.md) *(similar: 0.86)*
+- [TODO](../todo.md) *(similar: 0.86)*
+- [Readings](readings.md) *(similar: 0.84)*
+- [Computer Science Interview](20200521223909-computer_science_interview.md) *(similar: 0.83)*

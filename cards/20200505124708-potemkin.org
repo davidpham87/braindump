@@ -29,3 +29,8 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.86)
+   - [[file:20200505125105-medley.org][medley]] (similar: 0.84)
+   - [[file:20200514114627-tools_deps.org][Clojure tools.deps]] (similar: 0.84)
+   - [[file:20200517212936-postmortem.org][Postmortem]] (similar: 0.84)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.84)

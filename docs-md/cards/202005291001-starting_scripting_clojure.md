@@ -146,3 +146,8 @@ and have fun with it.
 
 - [Clojure](../decks/clojure.md)
 - [Index](../decks/index.md)
+- [Clojure - How to get started](../blog/20210329211501-clojure_how_to_get_started.md) *(similar: 0.89)*
+- [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.89)*
+- [Clojure toolkit](20200505124946-clj_toolkit.md) *(similar: 0.88)*
+- [Rich Hickey](20200504213225-rich_hickey.md) *(similar: 0.87)*
+- [Mastering Clojure Macro](20200430155438-mastering_clojure_macro.md) *(similar: 0.87)*

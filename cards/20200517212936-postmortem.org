@@ -19,4 +19,8 @@ A tiny value-oriented debugging tool for Clojure(Script), powered by transducers
 
 ** See also (generated)
 
-   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.88)
+   - [[file:20200514104809-clojure_debug.org][Clojure Debug]] (similar: 0.90)
+   - [[file:20200505125105-medley.org][medley]] (similar: 0.87)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.86)
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.86)

@@ -17,4 +17,8 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
-   - [[file:20200504213225-rich_hickey.org][Rich Hickey]]
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similarity: 0.94)
+   - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.91)
+   - [[file:20200505112138-clojure_reducers.org][Parallel Programming in Clojure with Reducers]] (similar: 0.91)
+   - [[file:20200524185034-clojure_functional_programming_principles.org][Clojure Functional Programming Principles]] (similar: 0.90)
+   - [[file:20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.89)

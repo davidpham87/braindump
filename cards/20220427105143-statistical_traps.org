@@ -45,3 +45,8 @@ http://www.intuitivebiostatistics.com/
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]]
    - [[file:r_cran.org][R CRAN]]
+   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]] (similar: 0.84)
+   - [[file:20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org][Micromaster Statistics and Data Science: Social Science and Machine Learning]] (similar: 0.84)
+   - [[file:20220104115124-bad_science.org][Bad Science]] (similar: 0.84)
+   - [[file:20220103-skepticism.org][Scientific Method: Skepticism]] (similar: 0.82)
+   - [[file:20220104113109-how_to_solve_it.org][How to Solve it]] (similar: 0.82)

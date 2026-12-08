@@ -106,3 +106,12 @@
 ** Kafka Rest
 
    HTTP server to Create Kafka application with Rest endpoint.
+
+
+** See also (generated)
+
+   - [[file:../todo.org][TODO]] (similar: 0.80)
+   - [[file:devops.org][Devops]] (similar: 0.79)
+   - [[file:continuing_education.org][Continuing Education]] (similar: 0.78)
+   - [[file:../decks/index.org][Index]] (similar: 0.78)
+   - [[file:20200430155637-applied_clojure.org][Applied Clojure]] (similar: 0.77)

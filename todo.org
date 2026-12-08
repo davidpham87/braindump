@@ -58,3 +58,8 @@
 
    - [[file:cards/20200501163355-goals.org][Goals]]
    - [[file:cards/20200430235013-specs.org][Specs]]
+   - [[file:decks/clojure.org][Clojure]] (similar: 0.88)
+   - [[file:README.org][Home for ideas for my Zettelkasten]] (similar: 0.87)
+   - [[file:cards/continuing_education.org][Continuing Education]] (similar: 0.86)
+   - [[file:cards/20200503222619-org_roam_clj.org][Org-roam-clj: Org-roam extension with Clojure]] (similar: 0.85)
+   - [[file:cards/20200430155819-core_async.org][core.async]] (similar: 0.85)

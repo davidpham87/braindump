@@ -45,5 +45,9 @@ The wasm part of tensorflow js provides incredible performance boost.
 
 ## See also (generated)
 
-- [Clojure](../decks/clojure.md)
+- [Clojure](../decks/clojure.md) *(similarity: 0.86)*
 - [shadow-cljs](20200430154647-shadow_cljs.md)
+- [Parallel Programming in Clojure with Reducers](20200505112138-clojure_reducers.md) *(similar: 0.86)*
+- [David Nolen](20200430141609-david_nolen.md) *(similar: 0.86)*
+- [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.85)*
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.85)*

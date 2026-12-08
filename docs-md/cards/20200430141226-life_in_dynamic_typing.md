@@ -35,6 +35,10 @@ and `:post` assertions in your code.
 
 ## See also (generated)
 
-- [Clojure](../decks/clojure.md)
+- [Clojure](../decks/clojure.md) *(similarity: 0.88)*
 - [David Nolen](20200430141609-david_nolen.md)
 - [shadow-cljs](20200430154647-shadow_cljs.md)
+- [Clojure Functional Programming Principles](20200524185034-clojure_functional_programming_principles.md) *(similar: 0.89)*
+- [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.89)*
+- [Specs](20200430235013-specs.md) *(similar: 0.89)*
+- [Mastering Clojure Macro](20200430155438-mastering_clojure_macro.md) *(similar: 0.89)*

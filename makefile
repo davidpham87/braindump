@@ -2,6 +2,23 @@
 http:
 	cd docs && python3 -m http.server 8000
 
+.PHONY: graph
+graph:
+	@echo "Serving 3D Knowledge Graph at http://localhost:8000/graph/"
+	cd docs && python3 -m http.server 8000
+
+.PHONY: embed
+embed:
+	.venv/bin/python scripts/embed_documents.py
+
+.PHONY: benchmark
+benchmark:
+	.venv/bin/python scripts/benchmark_vectors.py
+
+.PHONY: prod
+prod:
+	python3 scripts/build_prod.py
+
 .PHONY: tags
 tags:
 	python3 scripts/update_tags.py
@@ -24,4 +41,6 @@ check:
 
 .PHONY: test
 test:
-	python3 -m unittest discover -s scripts -p "test_*.py" -v
+	python3 -m unittest discover -s scripts -p "test_scripts.py" -v
+	node --test scripts/test_vector_search.mjs
+	@if [ -x .venv/bin/python ]; then .venv/bin/python -m unittest scripts/test_embeddings.py -v; fi

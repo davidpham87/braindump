@@ -39,4 +39,8 @@
 
 ** See also (generated)
 
-   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.88)
+   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]] (similar: 0.87)
+   - [[file:20200505125105-medley.org][medley]] (similar: 0.86)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.85)
+   - [[file:20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.85)

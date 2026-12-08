@@ -17,4 +17,8 @@
 
 ** See also (generated)
 
-   - [[file:devops.org][Devops]]
+   - [[file:devops.org][Devops]] (similarity: 0.88)
+   - [[file:20200505093245-ansible.org][Ansible]] (similar: 0.85)
+   - [[file:20200505112918-nginx.org][nginx]] (similar: 0.81)
+   - [[file:../todo.org][TODO]] (similar: 0.79)
+   - [[file:website.org][Website]] (similar: 0.78)

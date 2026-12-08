@@ -40,3 +40,12 @@
 ** DONE edx
 CLOSED: [2022-01-04 Di 16:47]
    - [X] Finish Micro Master in statistics and Data Science.
+
+
+** See also (generated)
+
+   - [[file:20200505111243-learning_tips.org][Learning tips]] (similar: 0.86)
+   - [[file:../decks/index.org][Index]] (similar: 0.86)
+   - [[file:../todo.org][TODO]] (similar: 0.86)
+   - [[file:readings.org][Readings]] (similar: 0.84)
+   - [[file:20200521223909-computer_science_interview.org][Computer Science Interview]] (similar: 0.83)

@@ -107,3 +107,12 @@
 Don't judge the quality of the decision by its outcom, but by the information
 available at the time of decision. (Anonymous)
 #+end_quote
+
+
+** See also (generated)
+
+   - [[file:readings.org][Readings]] (similar: 0.85)
+   - [[file:20220104113109-how_to_solve_it.org][How to Solve it]] (similar: 0.84)
+   - [[file:20220104115124-bad_science.org][Bad Science]] (similar: 0.83)
+   - [[file:20200505111243-learning_tips.org][Learning tips]] (similar: 0.83)
+   - [[file:20200521223909-computer_science_interview.org][Computer Science Interview]] (similar: 0.83)

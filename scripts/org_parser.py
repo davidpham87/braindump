@@ -7,15 +7,17 @@ or external Clojure dependencies.
 
 from __future__ import annotations
 
+import json
+import math
 import os
 import re
 import shlex
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 
-EXCLUDED_DIRS = {".git", "docs", "docs-md", "scripts", "__pycache__", ".obsidian"}
+EXCLUDED_DIRS = {".git", "docs", "docs-md", "scripts", "__pycache__", ".obsidian", "data", ".venv", "web"}
 SEE_ALSO_TITLE = "See also (generated)"
 
 # Regex patterns
@@ -79,6 +81,15 @@ class OrgDocument:
     body_lines: List[str] = field(default_factory=list)
     see_also_range: Optional[Tuple[int, int]] = None  # (start_idx, end_idx) in raw_lines
     warnings: List[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class RelatedEntry:
+    """A related document entry with provenance sources and optional semantic score."""
+
+    doc: OrgDocument
+    sources: Tuple[str, ...]
+    score: Optional[float] = None
 
 
 def normalize_tag_key(value: str) -> str:
@@ -304,6 +315,48 @@ def gather_org_files(root: Path) -> List[Path]:
     return sorted(result)
 
 
+def load_semantic_neighbors(path: Path) -> Dict[str, List[Tuple[str, float]]]:
+    """Load semantic top-K neighbors from a JSON file matching data/semantic_neighbors.json.
+
+    Returns {} gracefully if path does not exist or has empty neighbors.
+    """
+    if not path.exists() or not path.is_file():
+        return {}
+    raw = path.read_text(encoding="utf-8").strip()
+    if not raw:
+        return {}
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        return {}
+    neighbors = data.get("neighbors")
+    if not isinstance(neighbors, dict) or not neighbors:
+        return {}
+
+    result: Dict[str, List[Tuple[str, float]]] = {}
+    for src_rel, entry in neighbors.items():
+        if not isinstance(src_rel, str) or not isinstance(entry, dict):
+            continue
+        top_k = entry.get("top_k")
+        if not isinstance(top_k, list):
+            continue
+        items: List[Tuple[str, float]] = []
+        for item in top_k:
+            if not isinstance(item, dict):
+                continue
+            target_rel = item.get("rel_path")
+            raw_score = item.get("score")
+            if isinstance(target_rel, str) and target_rel and raw_score is not None:
+                try:
+                    score = float(raw_score)
+                except (TypeError, ValueError):
+                    continue
+                if math.isfinite(score):
+                    items.append((target_rel, score))
+        if items:
+            result[src_rel] = items
+    return result
+
+
 @dataclass
 class VaultIndex:
     """Cross-file index of all parsed Org documents in the vault."""
@@ -315,6 +368,7 @@ class VaultIndex:
     by_key: Dict[str, List[OrgDocument]]
     backlinks: Dict[str, List[OrgDocument]]
     warnings: List[str] = field(default_factory=list)
+    semantic_neighbors: Dict[str, List[Tuple[str, float]]] = field(default_factory=dict)
 
     def resolve_link(self, source_doc: OrgDocument, link: OrgLink) -> Optional[OrgDocument]:
         """Resolve an internal OrgLink (id: or file:) to a target OrgDocument."""
@@ -328,26 +382,74 @@ class VaultIndex:
             return self.by_path.get(rel)
         return None
 
-    def related_docs(self, doc: OrgDocument) -> List[OrgDocument]:
-        """Compute related documents via tags->aliases/titles + incoming backlinks."""
-        related: Dict[str, OrgDocument] = {}
+    def related_entries(self, doc: OrgDocument) -> List[RelatedEntry]:
+        """Compute related documents with provenance from tags, backlinks, and semantic top-5."""
+        docs_by_rel: Dict[str, OrgDocument] = {}
+        sources_by_rel: Dict[str, Set[str]] = {}
+        scores_by_rel: Dict[str, float] = {}
 
         # 1. Documents matched by this doc's filetags against other docs' titles/aliases
         for tag in doc.tags:
             key = normalize_tag_key(tag)
             for candidate in self.by_key.get(key, []):
                 if candidate.rel_path != doc.rel_path:
-                    related[candidate.rel_path] = candidate
+                    docs_by_rel[candidate.rel_path] = candidate
+                    sources_by_rel.setdefault(candidate.rel_path, set()).add("tag")
 
         # 2. Documents that link to this doc (backlinks from body, excluding generated See also)
         for src in self.backlinks.get(doc.rel_path, []):
             if src.rel_path != doc.rel_path:
-                related[src.rel_path] = src
+                docs_by_rel[src.rel_path] = src
+                sources_by_rel.setdefault(src.rel_path, set()).add("backlink")
 
-        return sorted(related.values(), key=lambda d: (d.title.lower(), d.rel_path))
+        # 3. Semantic top-5 neighbors resolved via self.by_path
+        semantic_candidates: Dict[str, Tuple[OrgDocument, float]] = {}
+        for target_rel, score in self.semantic_neighbors.get(doc.rel_path, []):
+            if target_rel == doc.rel_path:
+                continue
+            target_doc = self.by_path.get(target_rel)
+            if target_doc is None:
+                continue
+            f_score = float(score)
+            if target_rel not in semantic_candidates or f_score > semantic_candidates[target_rel][1]:
+                semantic_candidates[target_rel] = (target_doc, f_score)
+
+        top_semantic = sorted(
+            semantic_candidates.items(),
+            key=lambda item: (-item[1][1], item[1][0].title.lower(), item[0]),
+        )[:5]
+
+        for target_rel, (target_doc, f_score) in top_semantic:
+            docs_by_rel[target_rel] = target_doc
+            sources_by_rel.setdefault(target_rel, set()).add("semantic")
+            scores_by_rel[target_rel] = f_score
+
+        entries: List[RelatedEntry] = []
+        for rel_path, target_doc in docs_by_rel.items():
+            src_set = sources_by_rel[rel_path]
+            canonical_sources = tuple(
+                src for src in ("tag", "backlink", "semantic") if src in src_set
+            )
+            score = scores_by_rel.get(rel_path)
+            entries.append(RelatedEntry(doc=target_doc, sources=canonical_sources, score=score))
+
+        def _sort_key(entry: RelatedEntry) -> Tuple[int, float, str, str]:
+            if "tag" in entry.sources or "backlink" in entry.sources:
+                return (0, 0.0, entry.doc.title.lower(), entry.doc.rel_path)
+            return (1, -(entry.score or 0.0), entry.doc.title.lower(), entry.doc.rel_path)
+
+        return sorted(entries, key=_sort_key)
+
+    def related_docs(self, doc: OrgDocument) -> List[OrgDocument]:
+        """Compute related documents via tags->aliases/titles + incoming backlinks + semantic."""
+        return [entry.doc for entry in self.related_entries(doc)]
 
 
-def build_vault_index(root: Path) -> VaultIndex:
+def build_vault_index(
+    root: Path,
+    semantic_path: Optional[Path] = None,
+    include_semantic: bool = True,
+) -> VaultIndex:
     """Parse all .org files under root and build the VaultIndex."""
     root = root.resolve()
     org_paths = gather_org_files(root)
@@ -379,6 +481,16 @@ def build_vault_index(root: Path) -> VaultIndex:
         for k in keys:
             by_key.setdefault(k, []).append(doc)
 
+    semantic_neighbors: Dict[str, List[Tuple[str, float]]] = {}
+    if include_semantic:
+        resolved_semantic = (
+            semantic_path
+            if semantic_path is not None
+            else (root / "data" / "semantic_neighbors.json")
+        )
+        if resolved_semantic.exists():
+            semantic_neighbors = load_semantic_neighbors(resolved_semantic)
+
     # Compute backlinks from non-generated body links (both id: and file:)
     backlinks: Dict[str, List[OrgDocument]] = {}
     index = VaultIndex(
@@ -389,6 +501,7 @@ def build_vault_index(root: Path) -> VaultIndex:
         by_key=by_key,
         backlinks=backlinks,
         warnings=warnings,
+        semantic_neighbors=semantic_neighbors,
     )
 
     for doc in docs:

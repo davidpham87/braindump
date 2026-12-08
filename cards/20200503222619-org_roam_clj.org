@@ -39,3 +39,8 @@ Library for extending org-roam.
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
+   - [[file:../README.org][Home for ideas for my Zettelkasten]] (similar: 0.91)
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.86)
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.86)
+   - [[file:../todo.org][TODO]] (similar: 0.85)
+   - [[file:20200503165952-materiala.org][Materiala]] (similar: 0.85)

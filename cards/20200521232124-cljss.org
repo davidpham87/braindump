@@ -22,4 +22,8 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
-   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]]
+   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]] (similarity: 0.85)
+   - [[file:20220308142758-tailwindcss.org][tailwindcss]] (similar: 0.88)
+   - [[file:20200505125105-medley.org][medley]] (similar: 0.87)
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.87)
+   - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.86)

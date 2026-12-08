@@ -31,6 +31,10 @@ My own tools for linking mkdocs and marginalia. See [[https://github.com/davidph
 
 ** See also (generated)
 
-   - [[file:20200430154352-cli_arguments.org][CLI Arguments]]
+   - [[file:20200430154352-cli_arguments.org][CLI Arguments]] (similarity: 0.84)
    - [[file:20200430154528-multiple_environment.org][Multiple Environment]]
    - [[file:../todo.org][TODO]]
+   - [[file:20200514114627-tools_deps.org][Clojure tools.deps]] (similar: 0.88)
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.88)
+   - [[file:20200503222619-org_roam_clj.org][Org-roam-clj: Org-roam extension with Clojure]] (similar: 0.85)
+   - [[file:../README.org][Home for ideas for my Zettelkasten]] (similar: 0.84)

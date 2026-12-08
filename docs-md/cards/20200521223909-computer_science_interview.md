@@ -27,3 +27,11 @@ id: c0750d7b-002e-4081-8849-3787c9896e91
 ### Source
 
 - https://threadreaderapp.com/thread/1263309093457944576.html
+
+## See also (generated)
+
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.84)*
+- [Continuing Education](continuing_education.md) *(similar: 0.83)*
+- [Learning tips](20200505111243-learning_tips.md) *(similar: 0.83)*
+- [Readings](readings.md) *(similar: 0.83)*
+- [Quotes](20200501201607-quotes.md) *(similar: 0.83)*

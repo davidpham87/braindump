@@ -114,3 +114,8 @@ https://github.com/juxt/tick
 - [Clojure](../decks/clojure.md)
 - [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md)
 - [Python](python.md)
+- [ClojureCuda](20201003150521-clojurecuda.md) *(similar: 0.88)*
+- [clojurecl](20201003214304-clojurecl.md) *(similar: 0.87)*
+- [JNA](20201011155722-jna.md) *(similar: 0.87)*
+- [Index](../decks/index.md) *(similar: 0.86)*
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.86)*

@@ -139,3 +139,8 @@
 
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:../decks/index.org][Index]]
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.89)
+   - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.89)
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.88)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.87)
+   - [[file:20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.87)

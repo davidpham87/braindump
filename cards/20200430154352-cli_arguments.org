@@ -26,6 +26,9 @@
 
 ** See also (generated)
 
-   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.85)
    - [[file:20200503165952-materiala.org][Materiala]]
-   - [[file:20200430154528-multiple_environment.org][Multiple Environment]]
+   - [[file:20200430154528-multiple_environment.org][Multiple Environment]] (similarity: 0.85)
+   - [[file:20200514114627-tools_deps.org][Clojure tools.deps]] (similar: 0.88)
+   - [[file:20200514104809-clojure_debug.org][Clojure Debug]] (similar: 0.86)
+   - [[file:20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.85)

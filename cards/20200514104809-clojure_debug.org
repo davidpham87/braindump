@@ -21,4 +21,8 @@
 
 ** See also (generated)
 
-   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.87)
+   - [[file:20200517212936-postmortem.org][Postmortem]] (similar: 0.90)
+   - [[file:../decks/clojure.org][Clojure]] (similar: 0.87)
+   - [[file:20200430155819-core_async.org][core.async]] (similar: 0.87)
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.87)

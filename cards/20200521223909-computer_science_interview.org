@@ -22,3 +22,12 @@
 
 *** Source
     - https://threadreaderapp.com/thread/1263309093457944576.html
+
+
+** See also (generated)
+
+   - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.84)
+   - [[file:continuing_education.org][Continuing Education]] (similar: 0.83)
+   - [[file:20200505111243-learning_tips.org][Learning tips]] (similar: 0.83)
+   - [[file:readings.org][Readings]] (similar: 0.83)
+   - [[file:20200501201607-quotes.org][Quotes]] (similar: 0.83)

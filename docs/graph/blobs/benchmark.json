@@ -1,0 +1,504 @@
+{
+  "model": "google/embeddinggemma-2",
+  "onnx_model": "onnx-community/embeddinggemma-2-ONNX",
+  "backend": "onnx:q8",
+  "num_docs": 75,
+  "baseline": {
+    "dim": 768,
+    "dtype": "float32"
+  },
+  "dimensions": [
+    128,
+    256,
+    512,
+    768
+  ],
+  "dtypes": [
+    "float32",
+    "float16",
+    "int8"
+  ],
+  "compressors": [
+    "raw",
+    "gzip",
+    "zlib",
+    "brotli",
+    "zstd",
+    "lzma"
+  ],
+  "results": [
+    {
+      "dim": 128,
+      "dtype": "float32",
+      "vector_only_bytes": {
+        "raw": 38400,
+        "gzip": 35754,
+        "zlib": 35742,
+        "brotli": 35512,
+        "zstd": 35708,
+        "lzma": 35808
+      },
+      "bundle_bytes": {
+        "raw": 151592,
+        "gzip": 91660,
+        "zlib": 91648,
+        "brotli": 86295,
+        "zstd": 89680,
+        "lzma": 88120
+      },
+      "bytes_per_doc_raw": 512.0,
+      "bytes_per_doc_gzip": 476.72,
+      "projected_gzip_kb_1k_docs": 465.55,
+      "projected_gzip_mb_10k_docs": 4.546,
+      "compression_ratio_vs_768_fp32_raw": 6.44,
+      "top5_recall_clustering": 0.6933,
+      "top5_recall_search": 0.6133,
+      "top5_ndcg_clustering": 0.9932,
+      "spearman_rho_clustering": 0.9283,
+      "mae_cosine_clustering": 0.085041,
+      "max_abs_cosine_err_clustering": 0.160665,
+      "encode_ms": 11.204,
+      "decode_ms": 3.377,
+      "naive_scan_75_docs_ms": 0.0094
+    },
+    {
+      "dim": 128,
+      "dtype": "float16",
+      "vector_only_bytes": {
+        "raw": 19200,
+        "gzip": 17885,
+        "zlib": 17873,
+        "brotli": 17096,
+        "zstd": 17834,
+        "lzma": 17560
+      },
+      "bundle_bytes": {
+        "raw": 113192,
+        "gzip": 55929,
+        "zlib": 55917,
+        "brotli": 50536,
+        "zstd": 53794,
+        "lzma": 51736
+      },
+      "bytes_per_doc_raw": 256.0,
+      "bytes_per_doc_gzip": 238.47,
+      "projected_gzip_kb_1k_docs": 232.88,
+      "projected_gzip_mb_10k_docs": 2.274,
+      "compression_ratio_vs_768_fp32_raw": 12.88,
+      "top5_recall_clustering": 0.696,
+      "top5_recall_search": 0.6133,
+      "top5_ndcg_clustering": 0.9932,
+      "spearman_rho_clustering": 0.9283,
+      "mae_cosine_clustering": 0.085068,
+      "max_abs_cosine_err_clustering": 0.16064,
+      "encode_ms": 11.636,
+      "decode_ms": 2.409,
+      "naive_scan_75_docs_ms": 0.0096
+    },
+    {
+      "dim": 128,
+      "dtype": "int8",
+      "vector_only_bytes": {
+        "raw": 9900,
+        "gzip": 7625,
+        "zlib": 7613,
+        "brotli": 7350,
+        "zstd": 7570,
+        "lzma": 7556
+      },
+      "bundle_bytes": {
+        "raw": 94588,
+        "gzip": 36056,
+        "zlib": 36044,
+        "brotli": 30484,
+        "zstd": 33848,
+        "lzma": 32124
+      },
+      "bytes_per_doc_raw": 132.0,
+      "bytes_per_doc_gzip": 101.67,
+      "projected_gzip_kb_1k_docs": 99.28,
+      "projected_gzip_mb_10k_docs": 0.97,
+      "compression_ratio_vs_768_fp32_raw": 30.22,
+      "top5_recall_clustering": 0.68,
+      "top5_recall_search": 0.608,
+      "top5_ndcg_clustering": 0.993,
+      "spearman_rho_clustering": 0.9275,
+      "mae_cosine_clustering": 0.084679,
+      "max_abs_cosine_err_clustering": 0.160565,
+      "encode_ms": 10.388,
+      "decode_ms": 2.511,
+      "naive_scan_75_docs_ms": 0.0095
+    },
+    {
+      "dim": 256,
+      "dtype": "float32",
+      "vector_only_bytes": {
+        "raw": 76800,
+        "gzip": 71374,
+        "zlib": 71362,
+        "brotli": 70726,
+        "zstd": 71275,
+        "lzma": 71388
+      },
+      "bundle_bytes": {
+        "raw": 228392,
+        "gzip": 162925,
+        "zlib": 162913,
+        "brotli": 157076,
+        "zstd": 161104,
+        "lzma": 159184
+      },
+      "bytes_per_doc_raw": 1024.0,
+      "bytes_per_doc_gzip": 951.65,
+      "projected_gzip_kb_1k_docs": 929.35,
+      "projected_gzip_mb_10k_docs": 9.076,
+      "compression_ratio_vs_768_fp32_raw": 3.23,
+      "top5_recall_clustering": 0.8267,
+      "top5_recall_search": 0.8107,
+      "top5_ndcg_clustering": 0.9981,
+      "spearman_rho_clustering": 0.9848,
+      "mae_cosine_clustering": 0.017312,
+      "max_abs_cosine_err_clustering": 0.052175,
+      "encode_ms": 16.046,
+      "decode_ms": 4.5,
+      "naive_scan_75_docs_ms": 0.01
+    },
+    {
+      "dim": 256,
+      "dtype": "float16",
+      "vector_only_bytes": {
+        "raw": 38400,
+        "gzip": 35584,
+        "zlib": 35572,
+        "brotli": 33985,
+        "zstd": 35488,
+        "lzma": 34844
+      },
+      "bundle_bytes": {
+        "raw": 151592,
+        "gzip": 91355,
+        "zlib": 91343,
+        "brotli": 85342,
+        "zstd": 89197,
+        "lzma": 86336
+      },
+      "bytes_per_doc_raw": 512.0,
+      "bytes_per_doc_gzip": 474.45,
+      "projected_gzip_kb_1k_docs": 463.33,
+      "projected_gzip_mb_10k_docs": 4.525,
+      "compression_ratio_vs_768_fp32_raw": 6.47,
+      "top5_recall_clustering": 0.8267,
+      "top5_recall_search": 0.8107,
+      "top5_ndcg_clustering": 0.9981,
+      "spearman_rho_clustering": 0.9848,
+      "mae_cosine_clustering": 0.017321,
+      "max_abs_cosine_err_clustering": 0.052159,
+      "encode_ms": 11.192,
+      "decode_ms": 3.371,
+      "naive_scan_75_docs_ms": 0.0101
+    },
+    {
+      "dim": 256,
+      "dtype": "int8",
+      "vector_only_bytes": {
+        "raw": 19500,
+        "gzip": 14696,
+        "zlib": 14684,
+        "brotli": 14222,
+        "zstd": 14554,
+        "lzma": 14552
+      },
+      "bundle_bytes": {
+        "raw": 113788,
+        "gzip": 50440,
+        "zlib": 50428,
+        "brotli": 44692,
+        "zstd": 48500,
+        "lzma": 46416
+      },
+      "bytes_per_doc_raw": 260.0,
+      "bytes_per_doc_gzip": 195.95,
+      "projected_gzip_kb_1k_docs": 191.35,
+      "projected_gzip_mb_10k_docs": 1.869,
+      "compression_ratio_vs_768_fp32_raw": 15.68,
+      "top5_recall_clustering": 0.8267,
+      "top5_recall_search": 0.8213,
+      "top5_ndcg_clustering": 0.9981,
+      "spearman_rho_clustering": 0.9844,
+      "mae_cosine_clustering": 0.016961,
+      "max_abs_cosine_err_clustering": 0.052295,
+      "encode_ms": 10.105,
+      "decode_ms": 2.723,
+      "naive_scan_75_docs_ms": 0.0132
+    },
+    {
+      "dim": 512,
+      "dtype": "float32",
+      "vector_only_bytes": {
+        "raw": 153600,
+        "gzip": 143076,
+        "zlib": 143064,
+        "brotli": 141398,
+        "zstd": 142880,
+        "lzma": 142704
+      },
+      "bundle_bytes": {
+        "raw": 381992,
+        "gzip": 306293,
+        "zlib": 306281,
+        "brotli": 298507,
+        "zstd": 305018,
+        "lzma": 301608
+      },
+      "bytes_per_doc_raw": 2048.0,
+      "bytes_per_doc_gzip": 1907.68,
+      "projected_gzip_kb_1k_docs": 1862.97,
+      "projected_gzip_mb_10k_docs": 18.193,
+      "compression_ratio_vs_768_fp32_raw": 1.61,
+      "top5_recall_clustering": 0.928,
+      "top5_recall_search": 0.9227,
+      "top5_ndcg_clustering": 0.9997,
+      "spearman_rho_clustering": 0.9969,
+      "mae_cosine_clustering": 0.004026,
+      "max_abs_cosine_err_clustering": 0.01589,
+      "encode_ms": 30.97,
+      "decode_ms": 5.207,
+      "naive_scan_75_docs_ms": 0.0117
+    },
+    {
+      "dim": 512,
+      "dtype": "float16",
+      "vector_only_bytes": {
+        "raw": 76800,
+        "gzip": 71177,
+        "zlib": 71165,
+        "brotli": 67988,
+        "zstd": 70957,
+        "lzma": 69792
+      },
+      "bundle_bytes": {
+        "raw": 228392,
+        "gzip": 162528,
+        "zlib": 162516,
+        "brotli": 151645,
+        "zstd": 160379,
+        "lzma": 156076
+      },
+      "bytes_per_doc_raw": 1024.0,
+      "bytes_per_doc_gzip": 949.03,
+      "projected_gzip_kb_1k_docs": 926.78,
+      "projected_gzip_mb_10k_docs": 9.051,
+      "compression_ratio_vs_768_fp32_raw": 3.24,
+      "top5_recall_clustering": 0.928,
+      "top5_recall_search": 0.9227,
+      "top5_ndcg_clustering": 0.9997,
+      "spearman_rho_clustering": 0.9969,
+      "mae_cosine_clustering": 0.004022,
+      "max_abs_cosine_err_clustering": 0.015969,
+      "encode_ms": 17.101,
+      "decode_ms": 3.547,
+      "naive_scan_75_docs_ms": 0.0116
+    },
+    {
+      "dim": 512,
+      "dtype": "int8",
+      "vector_only_bytes": {
+        "raw": 38700,
+        "gzip": 28292,
+        "zlib": 28280,
+        "brotli": 27260,
+        "zstd": 27771,
+        "lzma": 27780
+      },
+      "bundle_bytes": {
+        "raw": 152188,
+        "gzip": 78204,
+        "zlib": 78192,
+        "brotli": 71785,
+        "zstd": 76327,
+        "lzma": 73608
+      },
+      "bytes_per_doc_raw": 516.0,
+      "bytes_per_doc_gzip": 377.23,
+      "projected_gzip_kb_1k_docs": 368.39,
+      "projected_gzip_mb_10k_docs": 3.598,
+      "compression_ratio_vs_768_fp32_raw": 8.14,
+      "top5_recall_clustering": 0.9307,
+      "top5_recall_search": 0.9227,
+      "top5_ndcg_clustering": 0.9998,
+      "spearman_rho_clustering": 0.9967,
+      "mae_cosine_clustering": 0.003946,
+      "max_abs_cosine_err_clustering": 0.016035,
+      "encode_ms": 14.397,
+      "decode_ms": 3.717,
+      "naive_scan_75_docs_ms": 0.0117
+    },
+    {
+      "dim": 768,
+      "dtype": "float32",
+      "vector_only_bytes": {
+        "raw": 230400,
+        "gzip": 214423,
+        "zlib": 214411,
+        "brotli": 211777,
+        "zstd": 214228,
+        "lzma": 211772
+      },
+      "bundle_bytes": {
+        "raw": 535592,
+        "gzip": 448989,
+        "zlib": 448977,
+        "brotli": 439237,
+        "zstd": 448243,
+        "lzma": 443524
+      },
+      "bytes_per_doc_raw": 3072.0,
+      "bytes_per_doc_gzip": 2858.97,
+      "projected_gzip_kb_1k_docs": 2791.97,
+      "projected_gzip_mb_10k_docs": 27.265,
+      "compression_ratio_vs_768_fp32_raw": 1.07,
+      "top5_recall_clustering": 1.0,
+      "top5_recall_search": 1.0,
+      "top5_ndcg_clustering": 1.0,
+      "spearman_rho_clustering": 1.0,
+      "mae_cosine_clustering": 0.0,
+      "max_abs_cosine_err_clustering": 0.0,
+      "encode_ms": 36.485,
+      "decode_ms": 6.466,
+      "naive_scan_75_docs_ms": 0.0138
+    },
+    {
+      "dim": 768,
+      "dtype": "float16",
+      "vector_only_bytes": {
+        "raw": 115200,
+        "gzip": 106706,
+        "zlib": 106694,
+        "brotli": 101826,
+        "zstd": 106429,
+        "lzma": 104664
+      },
+      "bundle_bytes": {
+        "raw": 305192,
+        "gzip": 233590,
+        "zlib": 233578,
+        "brotli": 219393,
+        "zstd": 231582,
+        "lzma": 225768
+      },
+      "bytes_per_doc_raw": 1536.0,
+      "bytes_per_doc_gzip": 1422.75,
+      "projected_gzip_kb_1k_docs": 1389.4,
+      "projected_gzip_mb_10k_docs": 13.568,
+      "compression_ratio_vs_768_fp32_raw": 2.16,
+      "top5_recall_clustering": 1.0,
+      "top5_recall_search": 1.0,
+      "top5_ndcg_clustering": 1.0,
+      "spearman_rho_clustering": 1.0,
+      "mae_cosine_clustering": 3.8e-05,
+      "max_abs_cosine_err_clustering": 0.000168,
+      "encode_ms": 21.118,
+      "decode_ms": 5.244,
+      "naive_scan_75_docs_ms": 0.0132
+    },
+    {
+      "dim": 768,
+      "dtype": "int8",
+      "vector_only_bytes": {
+        "raw": 57900,
+        "gzip": 41728,
+        "zlib": 41716,
+        "brotli": 40197,
+        "zstd": 40731,
+        "lzma": 40808
+      },
+      "bundle_bytes": {
+        "raw": 190588,
+        "gzip": 105636,
+        "zlib": 105624,
+        "brotli": 98242,
+        "zstd": 103638,
+        "lzma": 100308
+      },
+      "bytes_per_doc_raw": 772.0,
+      "bytes_per_doc_gzip": 556.37,
+      "projected_gzip_kb_1k_docs": 543.33,
+      "projected_gzip_mb_10k_docs": 5.306,
+      "compression_ratio_vs_768_fp32_raw": 5.52,
+      "top5_recall_clustering": 0.984,
+      "top5_recall_search": 0.9893,
+      "top5_ndcg_clustering": 1.0,
+      "spearman_rho_clustering": 0.9999,
+      "mae_cosine_clustering": 0.000601,
+      "max_abs_cosine_err_clustering": 0.002991,
+      "encode_ms": 13.668,
+      "decode_ms": 3.617,
+      "naive_scan_75_docs_ms": 0.0139
+    }
+  ],
+  "blobs_manifest": [
+    {
+      "dim": 128,
+      "dtype": "float16",
+      "file": "blobs/vectors_128d_float16.bin.gz",
+      "gzip_bytes": 55929,
+      "raw_bytes": 113192
+    },
+    {
+      "dim": 128,
+      "dtype": "int8",
+      "file": "blobs/vectors_128d_int8.bin.gz",
+      "gzip_bytes": 36056,
+      "raw_bytes": 94588
+    },
+    {
+      "dim": 256,
+      "dtype": "float16",
+      "file": "blobs/vectors_256d_float16.bin.gz",
+      "gzip_bytes": 91355,
+      "raw_bytes": 151592
+    },
+    {
+      "dim": 256,
+      "dtype": "int8",
+      "file": "blobs/vectors_256d_int8.bin.gz",
+      "gzip_bytes": 50440,
+      "raw_bytes": 113788
+    },
+    {
+      "dim": 512,
+      "dtype": "float16",
+      "file": "blobs/vectors_512d_float16.bin.gz",
+      "gzip_bytes": 162528,
+      "raw_bytes": 228392
+    },
+    {
+      "dim": 512,
+      "dtype": "int8",
+      "file": "blobs/vectors_512d_int8.bin.gz",
+      "gzip_bytes": 78204,
+      "raw_bytes": 152188
+    },
+    {
+      "dim": 768,
+      "dtype": "float16",
+      "file": "blobs/vectors_768d_float16.bin.gz",
+      "gzip_bytes": 233590,
+      "raw_bytes": 305192
+    },
+    {
+      "dim": 768,
+      "dtype": "float32",
+      "file": "blobs/vectors_768d_float32.bin.gz",
+      "gzip_bytes": 448989,
+      "raw_bytes": 535592
+    },
+    {
+      "dim": 768,
+      "dtype": "int8",
+      "file": "blobs/vectors_768d_int8.bin.gz",
+      "gzip_bytes": 105636,
+      "raw_bytes": 190588
+    }
+  ]
+}

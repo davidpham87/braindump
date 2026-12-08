@@ -22,4 +22,8 @@ org2gfm [OPTION] FILE
 
 ** See also (generated)
 
-   - [[file:../README.org][Home for ideas for my Zettelkasten]]
+   - [[file:../README.org][Home for ideas for my Zettelkasten]] (similarity: 0.81)
+   - [[file:20200503222619-org_roam_clj.org][Org-roam-clj: Org-roam extension with Clojure]] (similar: 0.82)
+   - [[file:20200501163355-goals.org][Goals]] (similar: 0.81)
+   - [[file:general.org][General Skills]] (similar: 0.80)
+   - [[file:unix.org][UNIX]] (similar: 0.80)

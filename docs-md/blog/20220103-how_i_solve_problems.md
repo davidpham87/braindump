@@ -37,4 +37,8 @@ perfect solution).
 
 ## See also (generated)
 
-- [Scientific Method: Skepticism](../cards/20220103-skepticism.md)
+- [Scientific Method: Skepticism](../cards/20220103-skepticism.md) *(similarity: 0.92)*
+- [How to Solve it](../cards/20220104113109-how_to_solve_it.md) *(similar: 0.93)*
+- [Bad Science](../cards/20220104115124-bad_science.md) *(similar: 0.89)*
+- [Statistical Traps](../cards/20220427105143-statistical_traps.md) *(similar: 0.84)*
+- [Design](../cards/20200430190921-design.md) *(similar: 0.82)*

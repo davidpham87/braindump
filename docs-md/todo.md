@@ -68,3 +68,8 @@ Use multipass and Ansible to simulate networks and kubernetes.
 
 - [Goals](cards/20200501163355-goals.md)
 - [Specs](cards/20200430235013-specs.md)
+- [Clojure](decks/clojure.md) *(similar: 0.88)*
+- [Home for ideas for my Zettelkasten](README.md) *(similar: 0.87)*
+- [Continuing Education](cards/continuing_education.md) *(similar: 0.86)*
+- [Org-roam-clj: Org-roam extension with Clojure](cards/20200503222619-org_roam_clj.md) *(similar: 0.85)*
+- [core.async](cards/20200430155819-core_async.md) *(similar: 0.85)*

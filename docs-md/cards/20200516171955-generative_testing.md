@@ -146,4 +146,8 @@ insure that your implementation is correct.
 
 ## See also (generated)
 
-- [Specs](20200430235013-specs.md)
+- [Specs](20200430235013-specs.md) *(similarity: 0.92)*
+- [Clojure](../decks/clojure.md) *(similar: 0.89)*
+- [Life In Dynamic Typing](20200430141226-life_in_dynamic_typing.md) *(similar: 0.88)*
+- [Clojure Functional Programming Principles](20200524185034-clojure_functional_programming_principles.md) *(similar: 0.86)*
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.86)*
