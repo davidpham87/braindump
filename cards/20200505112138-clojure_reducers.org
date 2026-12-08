@@ -90,9 +90,9 @@
    - [[id:8a25f159-fa4a-4bdb-9ad2-1db6731b4a75][Clojure for the brave and the true]]
    - [[id:ab553c45-6dc8-4971-a1d4-925cc51a0152][Applied Clojure]]
 
+
 ** See also (generated)
 
    - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:20200430155819-core_async.org][core.async]]
-

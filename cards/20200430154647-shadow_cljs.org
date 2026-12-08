@@ -94,8 +94,11 @@ configuration.
    - [[https://shadow-cljs.github.io/docs/UsersGuide.html][shadow-cljs]]
    - [[https://clojurescript.org/][cljs]]
 
+
 ** See also (generated)
 
+   - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
    - [[file:20200505112918-nginx.org][nginx]]
 
 

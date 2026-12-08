@@ -5,3 +5,6 @@
 org-roam.db
 *.tex
 *.pdf
+__pycache__/
+*.pyc
+

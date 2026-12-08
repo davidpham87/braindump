@@ -21,9 +21,3 @@
     + [ ] Understand middleman gh-page for blog.
     + [ ] Links org files.
     + [ ] Publish summaries.
-
-
-** See also (generated)
-
-   - 
-

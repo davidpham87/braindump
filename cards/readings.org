@@ -76,9 +76,3 @@
 ** TODO The Finance Curse: How global finance is making us all poorer
 
 ** SICP
-
-
-** See also (generated)
-
-   - 
-

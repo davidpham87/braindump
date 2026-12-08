@@ -39,8 +39,10 @@
      correct home environment to make conda mode work. Installed in
      =/usr/lib/miniconda3=.
 
+
 ** See also (generated)
 
    - [[file:20200430153912-ethz.org][ETHZ]]
+   - [[file:20200505111243-learning_tips.org][Learning tips]]
+   - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:r_cran.org][R CRAN]]
-

@@ -14,9 +14,3 @@
      ={} \;= for the place holder of the find results.
    + [ ] Grep
    + [ ] cron (scheduling).
-
-
-** See also (generated)
-
-   - 
-

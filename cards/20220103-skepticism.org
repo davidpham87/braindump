@@ -53,5 +53,9 @@
 
 ** See also (generated)
 
+   - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
+   - [[file:20220104115124-bad_science.org][Bad Science]]
    - [[file:20200430190921-design.org][Design]]
-
+   - [[file:20220104113109-how_to_solve_it.org][How to Solve it]]
+   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]]
+   - [[file:20200502122138-simple_made_easy.org][Simple Made Easy]]

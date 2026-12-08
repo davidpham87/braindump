@@ -24,5 +24,4 @@
 
 ** See also (generated)
 
-   - 
-
+   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]]

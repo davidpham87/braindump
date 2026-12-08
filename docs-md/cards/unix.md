@@ -1,14 +1,20 @@
+---
+title: UNIX
+aliases:
+  - linux
+  - unix
+tags:
+  - tooling
+  - tool
+id: ad215bf7-b067-41f4-8593-d59351e8a87d
+---
+
 # Unix command learning
 
--   [x] find command: options are: `-name ("*.cpp" or ".c")`,
-    `-type (f, d)`, `-mtime`, use `+/-[:digit:]` for saying "more or
-    less \[:digit:\] time", escaped parentheses `\( \)`,
-    `-a(nd) or -o(r) ! (negation)`. The `-exec` option passes the result
-    to the following instruction (like ls -s) with `{} \;` for the place
-    holder of the find results.
--   [ ] Grep
--   [ ] cron (scheduling).
-
-## See also (generated)
-
--   
+- [x] find command: options are: `-name ("*.cpp" or ".c")`, `-type (f, d)`,
+    `-mtime`, use `+/-[:digit:]` for saying "more or less [:digit:] time",
+    escaped parentheses `\( \)`, `-a(nd) or -o(r) ! (negation)`. The `-exec`
+    option passes the result to the following instruction (like ls -s) with
+    `{} \;` for the place holder of the find results.
+- [ ] Grep
+- [ ] cron (scheduling).

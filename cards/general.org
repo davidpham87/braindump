@@ -80,4 +80,3 @@
    - [[file:20201220130520-emacs_configuration.org][emacs]]
    - [[file:20200503165952-materiala.org][Materiala]]
    - [[file:20200430154528-multiple_environment.org][Multiple Environment]]
-

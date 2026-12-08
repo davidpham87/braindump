@@ -66,4 +66,3 @@ When working with conda, install [[https://docs.conda.io/en/latest/miniconda.htm
    - [[file:general.org][General Skills]]
    - [[file:python.org][Python]]
    - [[file:unix.org][UNIX]]
-
