@@ -4,7 +4,7 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-08T21:01:36Z",
+  "generated_at": "2026-12-08T22:19:54Z",
   "clusters": {
     "0": {
       "id": 0,

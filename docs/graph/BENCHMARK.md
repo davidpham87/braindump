@@ -2,7 +2,7 @@
 
 - **Corpus**: `75` Org-roam notes (`2,775` unique pairwise comparisons)
 - **Model**: `google/embeddinggemma-2` (`onnx-community/embeddinggemma-2-ONNX`, backend `onnx:q8`)
-- **Baseline**: `768d float32` L2-normalized vectors (`230,400` B single-matrix raw; `553,336` B full 2-space BDVB raw)
+- **Baseline**: `768d float32` L2-normalized vectors (`230,400` B single-matrix raw; `553,356` B full 2-space BDVB raw)
 - **Binary Format**: `BDVB` v1 (20-byte header + UTF-8 JSON metadata + aligned `search` & `clustering` vector blocks)
 
 > **Measurement convention**: `vector_only_bytes` measures one packed vector block (`clustering` matrix, `N × D`, including per-row `int8` float32 scales + 4-byte alignment) so `bytes_per_doc_*` and `projected_gzip_*` reflect pure per-document vector storage. `bundle_bytes` measures the complete 2-space BDVB v1 payload (`meta` JSON + `search` block + `clustering` block), matching the actual `.bin.gz` files served to the browser.
@@ -28,18 +28,18 @@
 
 | Config | Raw | Gzip | Zlib | Brotli | Zstd | LZMA | Bundle Ratio (Gz vs 768d Raw) | Encode (ms) | Decode (ms) | Scan 75 Docs (ms) | Pre-built Blob |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| `128d float32` | 169,336 B (165.4 KB) | 98,551 B (96.2 KB) | 98,539 B | 92,932 B | 97,036 B | 95,304 B | 5.61× | 8.29 | 1.70 | 0.0044 | Sweep only |
-| `128d float16` | 130,936 B (127.9 KB) | 62,818 B (61.3 KB) | 62,806 B | 57,119 B | 61,135 B | 58,860 B | 8.81× | 6.65 | 1.59 | 0.0045 | Yes |
-| `128d int8` | 112,336 B (109.7 KB) | 42,741 B (41.7 KB) | 42,729 B | 37,049 B | 41,207 B | 39,280 B | 12.95× | 5.89 | 1.55 | 0.0046 | Yes |
-| `256d float32` | 246,136 B (240.4 KB) | 169,825 B (165.8 KB) | 169,813 B | 163,708 B | 168,516 B | 166,636 B | 3.26× | 11.66 | 2.06 | 0.0049 | Sweep only |
-| `256d float16` | 169,336 B (165.4 KB) | 98,250 B (95.9 KB) | 98,238 B | 91,956 B | 96,658 B | 93,480 B | 5.63× | 8.18 | 1.81 | 0.0049 | Yes |
-| `256d int8` | 131,536 B (128.5 KB) | 57,184 B (55.8 KB) | 57,172 B | 51,316 B | 55,968 B | 53,588 B | 9.68× | 6.60 | 1.69 | 0.0051 | Yes |
-| `512d float32` | 399,736 B (390.4 KB) | 313,192 B (305.9 KB) | 313,180 B | 305,165 B | 312,411 B | 308,916 B | 1.77× | 18.22 | 2.76 | 0.0062 | Sweep only |
-| `512d float16` | 246,136 B (240.4 KB) | 169,399 B (165.4 KB) | 169,387 B | 158,277 B | 167,856 B | 163,228 B | 3.27× | 11.32 | 2.26 | 0.0059 | Yes |
-| `512d int8` | 169,936 B (166.0 KB) | 84,931 B (82.9 KB) | 84,919 B | 78,312 B | 83,805 B | 80,752 B | 6.52× | 7.98 | 1.95 | 0.0062 | Yes |
-| `768d float32` | 553,336 B (540.4 KB) | 455,920 B (445.2 KB) | 455,908 B | 445,887 B | 455,630 B | 450,908 B | 1.21× | 24.96 | 3.46 | 0.0072 | Yes |
-| `768d float16` | 322,936 B (315.4 KB) | 240,388 B (234.8 KB) | 240,376 B | 226,036 B | 239,094 B | 232,936 B | 2.30× | 14.46 | 2.69 | 0.0068 | Yes |
-| `768d int8` | 208,336 B (203.5 KB) | 112,363 B (109.7 KB) | 112,351 B | 104,912 B | 111,432 B | 107,484 B | 4.92× | 9.32 | 2.21 | 0.0074 | Yes |
+| `128d float32` | 169,356 B (165.4 KB) | 98,533 B (96.2 KB) | 98,521 B | 92,901 B | 97,011 B | 95,380 B | 5.62× | 5.82 | 1.30 | 0.0028 | Sweep only |
+| `128d float16` | 130,956 B (127.9 KB) | 62,805 B (61.3 KB) | 62,793 B | 57,087 B | 61,125 B | 58,904 B | 8.81× | 4.63 | 1.19 | 0.0029 | Yes |
+| `128d int8` | 112,356 B (109.7 KB) | 42,730 B (41.7 KB) | 42,718 B | 37,036 B | 41,187 B | 39,308 B | 12.95× | 4.12 | 1.19 | 0.0030 | Yes |
+| `256d float32` | 246,156 B (240.4 KB) | 169,812 B (165.8 KB) | 169,800 B | 163,731 B | 168,506 B | 166,644 B | 3.26× | 8.28 | 1.60 | 0.0032 | Sweep only |
+| `256d float16` | 169,356 B (165.4 KB) | 98,237 B (95.9 KB) | 98,225 B | 91,917 B | 96,646 B | 93,464 B | 5.63× | 5.74 | 1.35 | 0.0034 | Yes |
+| `256d int8` | 131,556 B (128.5 KB) | 57,172 B (55.8 KB) | 57,160 B | 51,327 B | 55,957 B | 53,584 B | 9.68× | 4.67 | 1.31 | 0.0034 | Yes |
+| `512d float32` | 399,756 B (390.4 KB) | 313,179 B (305.8 KB) | 313,167 B | 305,142 B | 312,404 B | 308,708 B | 1.77× | 13.00 | 2.17 | 0.0043 | Sweep only |
+| `512d float16` | 246,156 B (240.4 KB) | 169,389 B (165.4 KB) | 169,377 B | 158,273 B | 167,851 B | 163,248 B | 3.27× | 7.96 | 1.69 | 0.0042 | Yes |
+| `512d int8` | 169,956 B (166.0 KB) | 84,920 B (82.9 KB) | 84,908 B | 78,262 B | 83,799 B | 80,744 B | 6.52× | 5.68 | 1.56 | 0.0040 | Yes |
+| `768d float32` | 553,356 B (540.4 KB) | 455,905 B (445.2 KB) | 455,893 B | 445,879 B | 455,638 B | 451,284 B | 1.21× | 17.85 | 2.73 | 0.0051 | Yes |
+| `768d float16` | 322,956 B (315.4 KB) | 240,375 B (234.7 KB) | 240,363 B | 226,035 B | 239,046 B | 232,936 B | 2.30× | 10.22 | 2.01 | 0.0044 | Yes |
+| `768d int8` | 208,356 B (203.5 KB) | 112,353 B (109.7 KB) | 112,341 B | 104,909 B | 111,378 B | 107,472 B | 4.93× | 6.68 | 1.77 | 0.0052 | Yes |
 
 ## 3. Retrieval & Geometric Fidelity vs. 768d FP32 Ground Truth
 
@@ -70,19 +70,19 @@ Vector-only projections scale linearly from `bytes_per_doc_gzip`. For full 2-spa
 | `256d float32` | 69.7 KB | 165.8 KB | 929.4 KB | 9.08 MB | ~21.6 MB |
 | `256d float16` | 34.8 KB | 95.9 KB | 463.4 KB | 4.53 MB | ~12.5 MB |
 | `256d int8` | 14.3 KB | 55.8 KB | 191.3 KB | 1.87 MB | ~7.3 MB |
-| `512d float32` | 139.7 KB | 305.9 KB | 1863.0 KB | 18.19 MB | ~39.8 MB |
+| `512d float32` | 139.7 KB | 305.8 KB | 1863.0 KB | 18.19 MB | ~39.8 MB |
 | `512d float16` | 69.5 KB | 165.4 KB | 926.7 KB | 9.05 MB | ~21.5 MB |
 | `512d int8` | 27.6 KB | 82.9 KB | 368.4 KB | 3.60 MB | ~10.8 MB |
 | `768d float32` | 209.4 KB | 445.2 KB | 2791.9 KB | 27.27 MB | ~58.0 MB |
-| `768d float16` | 104.2 KB | 234.8 KB | 1389.5 KB | 13.57 MB | ~30.6 MB |
+| `768d float16` | 104.2 KB | 234.7 KB | 1389.5 KB | 13.57 MB | ~30.6 MB |
 | `768d int8` | 40.8 KB | 109.7 KB | 543.4 KB | 5.31 MB | ~14.3 MB |
 
 ## 5. Engineering Recommendations
 
 1. **Default Browser Payload — `256d int8` (Best Overall Sweet Spot)**:
-   - Shrinks single-matrix vector payload from `230,400` B (`768d fp32` raw) down to `14,694` B gzipped (`195.9` B/doc, **15.68×** reduction), and full 2-space BDVB bundle to `57,184` B (`55.8 KB`).
+   - Shrinks single-matrix vector payload from `230,400` B (`768d fp32` raw) down to `14,694` B gzipped (`195.9` B/doc, **15.68×** reduction), and full 2-space BDVB bundle to `57,172` B (`55.8 KB`).
    - Preserves **81.9%** clustering Recall@5, **81.9%** search Recall@5, `NDCG@5 = 0.9981`, and `Spearman ρ = 0.9845` (`MAE = 0.0170`).
-   - Scales cleanly to `191.3 KB` at 1,000 docs and `1.87 MB` at 10,000 docs (vectors-only gzip), decoding in `~1.69 ms`.
+   - Scales cleanly to `191.3 KB` at 1,000 docs and `1.87 MB` at 10,000 docs (vectors-only gzip), decoding in `~1.31 ms`.
 
 2. **High-Precision Option — `512d int8` (Near-Lossless Ranking at 8× Savings)**:
    - Doubles vector width to 512d while staying in `int8`: `28,294` B vectors-only gzip (`377.2` B/doc, **8.14×** compression) and `82.9 KB` full BDVB bundle.
@@ -94,4 +94,4 @@ Vector-only projections scale linearly from `bytes_per_doc_gzip`. For full 2-spa
 
 4. **Full-Dimension Reference (`768d int8` & `768d float16`) & Wire Compression Takeaways**:
    - `int8` delivers almost all the savings *before* entropy coding: across all dimensions, `int8` quantization cuts raw vector bytes by nearly `4×` with `< 0.001` cosine MAE at `768d` (`98.4%` Recall@5 at `768d int8`, `100.0%` exact Recall@5 at `768d float16`).
-   - Because quantized unit-sphere residuals still carry high mantissa/byte entropy, `gzip` removes `~7–28%` of raw vector bytes (`float32` ~`7%`, `int8` ~`25–28%`), while `brotli`, `zstd`, and `lzma` yield an additional `~5–10%` over `gzip` on `int8` bundles (e.g., `256d int8` full bundle: `57,184` B gzip vs `51,316` B brotli vs `55,968` B zstd). Shipping `.bin.gz` gives universal zero-dependency browser decoding via native `DecompressionStream('gzip')` with near-optimal size.
+   - Because quantized unit-sphere residuals still carry high mantissa/byte entropy, `gzip` removes `~7–28%` of raw vector bytes (`float32` ~`7%`, `int8` ~`25–28%`), while `brotli`, `zstd`, and `lzma` yield an additional `~5–10%` over `gzip` on `int8` bundles (e.g., `256d int8` full bundle: `57,172` B gzip vs `51,327` B brotli vs `55,957` B zstd). Shipping `.bin.gz` gives universal zero-dependency browser decoding via native `DecompressionStream('gzip')` with near-optimal size.

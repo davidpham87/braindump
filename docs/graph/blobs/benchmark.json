@@ -39,12 +39,12 @@
         "lzma": 35736
       },
       "bundle_bytes": {
-        "raw": 169336,
-        "gzip": 98551,
-        "zlib": 98539,
-        "brotli": 92932,
-        "zstd": 97036,
-        "lzma": 95304
+        "raw": 169356,
+        "gzip": 98533,
+        "zlib": 98521,
+        "brotli": 92901,
+        "zstd": 97011,
+        "lzma": 95380
       },
       "bytes_per_doc_raw": 512.0,
       "bytes_per_doc_gzip": 476.71,
@@ -57,9 +57,9 @@
       "spearman_rho_clustering": 0.9273,
       "mae_cosine_clustering": 0.085152,
       "max_abs_cosine_err_clustering": 0.160665,
-      "encode_ms": 8.291,
-      "decode_ms": 1.696,
-      "naive_scan_75_docs_ms": 0.0044
+      "encode_ms": 5.82,
+      "decode_ms": 1.301,
+      "naive_scan_75_docs_ms": 0.0028
     },
     {
       "dim": 128,
@@ -73,12 +73,12 @@
         "lzma": 17560
       },
       "bundle_bytes": {
-        "raw": 130936,
-        "gzip": 62818,
-        "zlib": 62806,
-        "brotli": 57119,
-        "zstd": 61135,
-        "lzma": 58860
+        "raw": 130956,
+        "gzip": 62805,
+        "zlib": 62793,
+        "brotli": 57087,
+        "zstd": 61125,
+        "lzma": 58904
       },
       "bytes_per_doc_raw": 256.0,
       "bytes_per_doc_gzip": 238.51,
@@ -91,9 +91,9 @@
       "spearman_rho_clustering": 0.9274,
       "mae_cosine_clustering": 0.085183,
       "max_abs_cosine_err_clustering": 0.16064,
-      "encode_ms": 6.647,
-      "decode_ms": 1.592,
-      "naive_scan_75_docs_ms": 0.0045
+      "encode_ms": 4.628,
+      "decode_ms": 1.19,
+      "naive_scan_75_docs_ms": 0.0029
     },
     {
       "dim": 128,
@@ -107,12 +107,12 @@
         "lzma": 7564
       },
       "bundle_bytes": {
-        "raw": 112336,
-        "gzip": 42741,
-        "zlib": 42729,
-        "brotli": 37049,
-        "zstd": 41207,
-        "lzma": 39280
+        "raw": 112356,
+        "gzip": 42730,
+        "zlib": 42718,
+        "brotli": 37036,
+        "zstd": 41187,
+        "lzma": 39308
       },
       "bytes_per_doc_raw": 132.0,
       "bytes_per_doc_gzip": 101.65,
@@ -125,9 +125,9 @@
       "spearman_rho_clustering": 0.9266,
       "mae_cosine_clustering": 0.08478,
       "max_abs_cosine_err_clustering": 0.160565,
-      "encode_ms": 5.893,
-      "decode_ms": 1.553,
-      "naive_scan_75_docs_ms": 0.0046
+      "encode_ms": 4.119,
+      "decode_ms": 1.191,
+      "naive_scan_75_docs_ms": 0.003
     },
     {
       "dim": 256,
@@ -141,12 +141,12 @@
         "lzma": 71300
       },
       "bundle_bytes": {
-        "raw": 246136,
-        "gzip": 169825,
-        "zlib": 169813,
-        "brotli": 163708,
-        "zstd": 168516,
-        "lzma": 166636
+        "raw": 246156,
+        "gzip": 169812,
+        "zlib": 169800,
+        "brotli": 163731,
+        "zstd": 168506,
+        "lzma": 166644
       },
       "bytes_per_doc_raw": 1024.0,
       "bytes_per_doc_gzip": 951.72,
@@ -159,9 +159,9 @@
       "spearman_rho_clustering": 0.9848,
       "mae_cosine_clustering": 0.01733,
       "max_abs_cosine_err_clustering": 0.052175,
-      "encode_ms": 11.663,
-      "decode_ms": 2.064,
-      "naive_scan_75_docs_ms": 0.0049
+      "encode_ms": 8.283,
+      "decode_ms": 1.602,
+      "naive_scan_75_docs_ms": 0.0032
     },
     {
       "dim": 256,
@@ -175,12 +175,12 @@
         "lzma": 34848
       },
       "bundle_bytes": {
-        "raw": 169336,
-        "gzip": 98250,
-        "zlib": 98238,
-        "brotli": 91956,
-        "zstd": 96658,
-        "lzma": 93480
+        "raw": 169356,
+        "gzip": 98237,
+        "zlib": 98225,
+        "brotli": 91917,
+        "zstd": 96646,
+        "lzma": 93464
       },
       "bytes_per_doc_raw": 512.0,
       "bytes_per_doc_gzip": 474.55,
@@ -193,9 +193,9 @@
       "spearman_rho_clustering": 0.9848,
       "mae_cosine_clustering": 0.017339,
       "max_abs_cosine_err_clustering": 0.052159,
-      "encode_ms": 8.178,
-      "decode_ms": 1.807,
-      "naive_scan_75_docs_ms": 0.0049
+      "encode_ms": 5.739,
+      "decode_ms": 1.354,
+      "naive_scan_75_docs_ms": 0.0034
     },
     {
       "dim": 256,
@@ -209,12 +209,12 @@
         "lzma": 14544
       },
       "bundle_bytes": {
-        "raw": 131536,
-        "gzip": 57184,
-        "zlib": 57172,
-        "brotli": 51316,
-        "zstd": 55968,
-        "lzma": 53588
+        "raw": 131556,
+        "gzip": 57172,
+        "zlib": 57160,
+        "brotli": 51327,
+        "zstd": 55957,
+        "lzma": 53584
       },
       "bytes_per_doc_raw": 260.0,
       "bytes_per_doc_gzip": 195.92,
@@ -227,9 +227,9 @@
       "spearman_rho_clustering": 0.9845,
       "mae_cosine_clustering": 0.016977,
       "max_abs_cosine_err_clustering": 0.052295,
-      "encode_ms": 6.604,
-      "decode_ms": 1.688,
-      "naive_scan_75_docs_ms": 0.0051
+      "encode_ms": 4.667,
+      "decode_ms": 1.31,
+      "naive_scan_75_docs_ms": 0.0034
     },
     {
       "dim": 512,
@@ -243,12 +243,12 @@
         "lzma": 142456
       },
       "bundle_bytes": {
-        "raw": 399736,
-        "gzip": 313192,
-        "zlib": 313180,
-        "brotli": 305165,
-        "zstd": 312411,
-        "lzma": 308916
+        "raw": 399756,
+        "gzip": 313179,
+        "zlib": 313167,
+        "brotli": 305142,
+        "zstd": 312404,
+        "lzma": 308708
       },
       "bytes_per_doc_raw": 2048.0,
       "bytes_per_doc_gzip": 1907.69,
@@ -261,9 +261,9 @@
       "spearman_rho_clustering": 0.9969,
       "mae_cosine_clustering": 0.004043,
       "max_abs_cosine_err_clustering": 0.01589,
-      "encode_ms": 18.221,
-      "decode_ms": 2.758,
-      "naive_scan_75_docs_ms": 0.0062
+      "encode_ms": 13.003,
+      "decode_ms": 2.175,
+      "naive_scan_75_docs_ms": 0.0043
     },
     {
       "dim": 512,
@@ -277,12 +277,12 @@
         "lzma": 69780
       },
       "bundle_bytes": {
-        "raw": 246136,
-        "gzip": 169399,
-        "zlib": 169387,
-        "brotli": 158277,
-        "zstd": 167856,
-        "lzma": 163228
+        "raw": 246156,
+        "gzip": 169389,
+        "zlib": 169377,
+        "brotli": 158273,
+        "zstd": 167851,
+        "lzma": 163248
       },
       "bytes_per_doc_raw": 1024.0,
       "bytes_per_doc_gzip": 948.91,
@@ -295,9 +295,9 @@
       "spearman_rho_clustering": 0.9969,
       "mae_cosine_clustering": 0.004037,
       "max_abs_cosine_err_clustering": 0.015969,
-      "encode_ms": 11.316,
-      "decode_ms": 2.264,
-      "naive_scan_75_docs_ms": 0.0059
+      "encode_ms": 7.963,
+      "decode_ms": 1.692,
+      "naive_scan_75_docs_ms": 0.0042
     },
     {
       "dim": 512,
@@ -311,12 +311,12 @@
         "lzma": 27788
       },
       "bundle_bytes": {
-        "raw": 169936,
-        "gzip": 84931,
-        "zlib": 84919,
-        "brotli": 78312,
-        "zstd": 83805,
-        "lzma": 80752
+        "raw": 169956,
+        "gzip": 84920,
+        "zlib": 84908,
+        "brotli": 78262,
+        "zstd": 83799,
+        "lzma": 80744
       },
       "bytes_per_doc_raw": 516.0,
       "bytes_per_doc_gzip": 377.25,
@@ -328,10 +328,10 @@
       "top5_ndcg_clustering": 0.9997,
       "spearman_rho_clustering": 0.9967,
       "mae_cosine_clustering": 0.003966,
-      "max_abs_cosine_err_clustering": 0.016034,
-      "encode_ms": 7.983,
-      "decode_ms": 1.946,
-      "naive_scan_75_docs_ms": 0.0062
+      "max_abs_cosine_err_clustering": 0.016035,
+      "encode_ms": 5.684,
+      "decode_ms": 1.557,
+      "naive_scan_75_docs_ms": 0.004
     },
     {
       "dim": 768,
@@ -345,12 +345,12 @@
         "lzma": 213768
       },
       "bundle_bytes": {
-        "raw": 553336,
-        "gzip": 455920,
-        "zlib": 455908,
-        "brotli": 445887,
-        "zstd": 455630,
-        "lzma": 450908
+        "raw": 553356,
+        "gzip": 455905,
+        "zlib": 455893,
+        "brotli": 445879,
+        "zstd": 455638,
+        "lzma": 451284
       },
       "bytes_per_doc_raw": 3072.0,
       "bytes_per_doc_gzip": 2858.93,
@@ -363,9 +363,9 @@
       "spearman_rho_clustering": 1.0,
       "mae_cosine_clustering": 0.0,
       "max_abs_cosine_err_clustering": 0.0,
-      "encode_ms": 24.962,
-      "decode_ms": 3.46,
-      "naive_scan_75_docs_ms": 0.0072
+      "encode_ms": 17.853,
+      "decode_ms": 2.733,
+      "naive_scan_75_docs_ms": 0.0051
     },
     {
       "dim": 768,
@@ -379,11 +379,11 @@
         "lzma": 104676
       },
       "bundle_bytes": {
-        "raw": 322936,
-        "gzip": 240388,
-        "zlib": 240376,
-        "brotli": 226036,
-        "zstd": 239094,
+        "raw": 322956,
+        "gzip": 240375,
+        "zlib": 240363,
+        "brotli": 226035,
+        "zstd": 239046,
         "lzma": 232936
       },
       "bytes_per_doc_raw": 1536.0,
@@ -396,10 +396,10 @@
       "top5_ndcg_clustering": 1.0,
       "spearman_rho_clustering": 1.0,
       "mae_cosine_clustering": 3.8e-05,
-      "max_abs_cosine_err_clustering": 0.000169,
-      "encode_ms": 14.459,
-      "decode_ms": 2.693,
-      "naive_scan_75_docs_ms": 0.0068
+      "max_abs_cosine_err_clustering": 0.000168,
+      "encode_ms": 10.216,
+      "decode_ms": 2.014,
+      "naive_scan_75_docs_ms": 0.0044
     },
     {
       "dim": 768,
@@ -413,12 +413,12 @@
         "lzma": 40812
       },
       "bundle_bytes": {
-        "raw": 208336,
-        "gzip": 112363,
-        "zlib": 112351,
-        "brotli": 104912,
-        "zstd": 111432,
-        "lzma": 107484
+        "raw": 208356,
+        "gzip": 112353,
+        "zlib": 112341,
+        "brotli": 104909,
+        "zstd": 111378,
+        "lzma": 107472
       },
       "bytes_per_doc_raw": 772.0,
       "bytes_per_doc_gzip": 556.47,
@@ -431,9 +431,9 @@
       "spearman_rho_clustering": 0.9999,
       "mae_cosine_clustering": 0.000599,
       "max_abs_cosine_err_clustering": 0.002991,
-      "encode_ms": 9.321,
-      "decode_ms": 2.21,
-      "naive_scan_75_docs_ms": 0.0074
+      "encode_ms": 6.685,
+      "decode_ms": 1.773,
+      "naive_scan_75_docs_ms": 0.0052
     }
   ],
   "blobs_manifest": [
@@ -441,64 +441,64 @@
       "dim": 128,
       "dtype": "float16",
       "file": "blobs/vectors_128d_float16.bin.gz",
-      "gzip_bytes": 62818,
-      "raw_bytes": 130936
+      "gzip_bytes": 62805,
+      "raw_bytes": 130956
     },
     {
       "dim": 128,
       "dtype": "int8",
       "file": "blobs/vectors_128d_int8.bin.gz",
-      "gzip_bytes": 42741,
-      "raw_bytes": 112336
+      "gzip_bytes": 42730,
+      "raw_bytes": 112356
     },
     {
       "dim": 256,
       "dtype": "float16",
       "file": "blobs/vectors_256d_float16.bin.gz",
-      "gzip_bytes": 98250,
-      "raw_bytes": 169336
+      "gzip_bytes": 98237,
+      "raw_bytes": 169356
     },
     {
       "dim": 256,
       "dtype": "int8",
       "file": "blobs/vectors_256d_int8.bin.gz",
-      "gzip_bytes": 57184,
-      "raw_bytes": 131536
+      "gzip_bytes": 57172,
+      "raw_bytes": 131556
     },
     {
       "dim": 512,
       "dtype": "float16",
       "file": "blobs/vectors_512d_float16.bin.gz",
-      "gzip_bytes": 169399,
-      "raw_bytes": 246136
+      "gzip_bytes": 169389,
+      "raw_bytes": 246156
     },
     {
       "dim": 512,
       "dtype": "int8",
       "file": "blobs/vectors_512d_int8.bin.gz",
-      "gzip_bytes": 84931,
-      "raw_bytes": 169936
+      "gzip_bytes": 84920,
+      "raw_bytes": 169956
     },
     {
       "dim": 768,
       "dtype": "float16",
       "file": "blobs/vectors_768d_float16.bin.gz",
-      "gzip_bytes": 240388,
-      "raw_bytes": 322936
+      "gzip_bytes": 240375,
+      "raw_bytes": 322956
     },
     {
       "dim": 768,
       "dtype": "float32",
       "file": "blobs/vectors_768d_float32.bin.gz",
-      "gzip_bytes": 455920,
-      "raw_bytes": 553336
+      "gzip_bytes": 455905,
+      "raw_bytes": 553356
     },
     {
       "dim": 768,
       "dtype": "int8",
       "file": "blobs/vectors_768d_int8.bin.gz",
-      "gzip_bytes": 112363,
-      "raw_bytes": 208336
+      "gzip_bytes": 112353,
+      "raw_bytes": 208356
     }
   ]
 }
