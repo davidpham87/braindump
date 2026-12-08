@@ -31,3 +31,12 @@
 
   Alternative to select which version of java is used.
   https://gist.github.com/ricardozanini/fa65e485251913e1467837b1c5a8ed28
+
+
+** See also (generated)
+
+   - [[file:20200505093126-multipass.org][Multipass]] (similar: 0.88)
+   - [[file:20200505093245-ansible.org][Ansible]] (similar: 0.87)
+   - [[file:../todo.org][TODO]] (similar: 0.84)
+   - [[file:20200505112918-nginx.org][nginx]] (similar: 0.83)
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.81)

@@ -36,6 +36,10 @@ See org-roam-clj on how to use the library.
 
 ** See also (generated)
 
-   - [[file:blog/20200502171331-first_blog_ticket.org][First blog ticket]]
+   - [[file:blog/20200502171331-first_blog_ticket.org][First blog ticket]] (similarity: 0.86)
    - [[file:cards/20200430180442-org_mode.org][org mode]]
    - [[file:cards/readings.org][Readings]]
+   - [[file:cards/20200503222619-org_roam_clj.org][Org-roam-clj: Org-roam extension with Clojure]] (similar: 0.91)
+   - [[file:todo.org][TODO]] (similar: 0.87)
+   - [[file:cards/general.org][General Skills]] (similar: 0.85)
+   - [[file:decks/clojure.org][Clojure]] (similar: 0.85)

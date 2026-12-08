@@ -57,5 +57,9 @@
 
 ** See also (generated)
 
-   - [[file:20201220130520-emacs_configuration.org][emacs]]
+   - [[file:20201220130520-emacs_configuration.org][emacs]] (similarity: 0.88)
    - [[file:general.org][General Skills]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.87)
+   - [[file:20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.86)
+   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]] (similar: 0.85)
+   - [[file:202005291001-starting_scripting_clojure.org][Starting Scripting Clojure]] (similar: 0.85)

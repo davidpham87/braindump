@@ -28,4 +28,8 @@
 
 ** See also (generated)
 
-   - [[file:20220103-skepticism.org][Scientific Method: Skepticism]]
+   - [[file:20220103-skepticism.org][Scientific Method: Skepticism]] (similarity: 0.93)
+   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]] (similar: 0.89)
+   - [[file:20220104113109-how_to_solve_it.org][How to Solve it]] (similar: 0.88)
+   - [[file:20220427105143-statistical_traps.org][Statistical Traps]] (similar: 0.84)
+   - [[file:20200501201607-quotes.org][Quotes]] (similar: 0.83)

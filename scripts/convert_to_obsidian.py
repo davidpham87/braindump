@@ -446,16 +446,25 @@ def convert_body(doc: OrgDocument, index: VaultIndex, include_see_also: bool = T
         if emitted_see_also or not include_see_also:
             return
         emitted_see_also = True
-        related = index.related_docs(doc)
-        if not related:
+        entries = index.related_entries(doc)
+        if not entries:
             return
         if out and out[-1] != "":
             out.append("")
         out.append(f"## {SEE_ALSO_TITLE}")
         out.append("")
-        for rel_doc in related:
-            rel_path = _rel_md_path(doc.rel_path, rel_doc.rel_path)
-            out.append(f"- [{rel_doc.title}]({_encode_md_url(rel_path)})")
+        for entry in entries:
+            rel_path = _rel_md_path(doc.rel_path, entry.doc.rel_path)
+            rel_url = _encode_md_url(rel_path)
+            link = f"- [{entry.doc.title}]({rel_url})"
+            has_existing = "tag" in entry.sources or "backlink" in entry.sources
+            if "semantic" in entry.sources and entry.score is not None:
+                if has_existing:
+                    out.append(f"{link} *(similarity: {entry.score:.2f})*")
+                else:
+                    out.append(f"{link} *(similar: {entry.score:.2f})*")
+            else:
+                out.append(link)
 
     while i < n:
         line = lines[i]
@@ -643,9 +652,19 @@ def convert_document(doc: OrgDocument, index: VaultIndex, include_see_also: bool
     return f"{frontmatter}\n"
 
 
-def convert_vault(root: Path, output_dir: Path, include_see_also: bool = True) -> Tuple[VaultIndex, List[Path]]:
+def convert_vault(
+    root: Path,
+    output_dir: Path,
+    include_see_also: bool = True,
+    semantic_path: Optional[Path] = None,
+    include_semantic: bool = True,
+) -> Tuple[VaultIndex, List[Path]]:
     """Convert all .org files under root into output_dir."""
-    index = build_vault_index(root)
+    index = build_vault_index(
+        root,
+        semantic_path=semantic_path,
+        include_semantic=include_semantic,
+    )
     written: List[Path] = []
     for doc in index.docs:
         out_path = output_dir / Path(doc.rel_path).with_suffix(".md")
@@ -726,10 +745,19 @@ def validate_yaml_frontmatter(text: str, rel_path: str) -> List[str]:
     return errors
 
 
-def validate_vault(root: Path, output_dir: Path) -> List[str]:
+def validate_vault(
+    root: Path,
+    output_dir: Path,
+    semantic_path: Optional[Path] = None,
+    include_semantic: bool = True,
+) -> List[str]:
     """Validate all .org source files and generated Markdown files in output_dir."""
     errors: List[str] = []
-    index = build_vault_index(root)
+    index = build_vault_index(
+        root,
+        semantic_path=semantic_path,
+        include_semantic=include_semantic,
+    )
     errors.extend(index.warnings)
 
     md_link_re = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -786,6 +814,16 @@ def validate_vault(root: Path, output_dir: Path) -> List[str]:
     return errors
 
 
+def _resolve_semantic_arg(root: Path, semantic_file: Optional[Path]) -> Optional[Path]:
+    if semantic_file is None:
+        return None
+    if semantic_file.is_absolute():
+        return semantic_file
+    if semantic_file.exists():
+        return semantic_file.resolve()
+    return (root / semantic_file).resolve()
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Convert Org-roam .org notes to Obsidian & MkDocs Markdown."
@@ -798,6 +836,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         "--no-see-also",
         action="store_true",
         help="Do not auto-generate 'See also (generated)' sections",
+    )
+    parser.add_argument(
+        "--semantic-file",
+        type=Path,
+        default=None,
+        help="Path to semantic_neighbors.json (default: <root>/data/semantic_neighbors.json)",
+    )
+    parser.add_argument(
+        "--no-semantic",
+        action="store_true",
+        help="Disable semantic neighbors in generated 'See also (generated)' sections",
     )
     parser.add_argument(
         "--check",
@@ -813,26 +862,48 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     root = args.root.resolve()
     output_dir = (args.output if args.output.is_absolute() else root / args.output).resolve()
+    semantic_path = _resolve_semantic_arg(root, args.semantic_file)
+    include_semantic = not args.no_semantic
 
     if args.check:
-        errors = validate_vault(root, output_dir)
+        errors = validate_vault(
+            root,
+            output_dir,
+            semantic_path=semantic_path,
+            include_semantic=include_semantic,
+        )
         if errors:
             for err in errors:
                 print(f"ERROR: {err}", file=sys.stderr)
             print(f"Validation failed with {len(errors)} error(s).", file=sys.stderr)
             return 1
-        index = build_vault_index(root)
+        index = build_vault_index(
+            root,
+            semantic_path=semantic_path,
+            include_semantic=include_semantic,
+        )
         print(f"OK: verified {len(index.docs)} Org files and generated Markdown in {output_dir.relative_to(root) if output_dir.is_relative_to(root) else output_dir}")
         return 0
 
-    index, written = convert_vault(root, output_dir, include_see_also=not args.no_see_also)
+    index, written = convert_vault(
+        root,
+        output_dir,
+        include_see_also=not args.no_see_also,
+        semantic_path=semantic_path,
+        include_semantic=include_semantic,
+    )
     print(f"Converted {len(written)} .org files -> {output_dir}")
     if index.warnings:
         for w in index.warnings:
             print(f"WARNING: {w}", file=sys.stderr)
 
     if args.verify:
-        errors = validate_vault(root, output_dir)
+        errors = validate_vault(
+            root,
+            output_dir,
+            semantic_path=semantic_path,
+            include_semantic=include_semantic,
+        )
         if errors:
             for err in errors:
                 print(f"ERROR: {err}", file=sys.stderr)

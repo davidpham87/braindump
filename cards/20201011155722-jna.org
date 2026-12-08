@@ -238,4 +238,8 @@
 
 ** See also (generated)
 
-   - [[file:20201003150521-clojurecuda.org][ClojureCuda]]
+   - [[file:20201003150521-clojurecuda.org][ClojureCuda]] (similarity: 0.90)
+   - [[file:20201003214304-clojurecl.org][clojurecl]] (similar: 0.88)
+   - [[file:20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.87)
+   - [[file:20200505112138-clojure_reducers.org][Parallel Programming in Clojure with Reducers]] (similar: 0.85)
+   - [[file:cpp.org][C, C++]] (similar: 0.84)

@@ -19,3 +19,8 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.94)
+   - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.91)
+   - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.90)
+   - [[file:20200505112138-clojure_reducers.org][Parallel Programming in Clojure with Reducers]] (similar: 0.90)
+   - [[file:20200502122138-simple_made_easy.org][Simple Made Easy]] (similar: 0.89)

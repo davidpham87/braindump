@@ -93,6 +93,9 @@
 
 ** See also (generated)
 
-   - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
-   - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20200430155637-applied_clojure.org][Applied Clojure]] (similarity: 0.91)
+   - [[file:../decks/clojure.org][Clojure]] (similarity: 0.90)
    - [[file:20200430155819-core_async.org][core.async]]
+   - [[file:20200430160432-clojure_for_the_brave_and_the_true.org][Clojure for the brave and the true]] (similar: 0.92)
+   - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.91)
+   - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.90)

@@ -1,0 +1,2417 @@
+{
+  "model": "google/embeddinggemma-2",
+  "onnx_model": "onnx-community/embeddinggemma-2-ONNX",
+  "backend": "onnx",
+  "dim": 768,
+  "top_k": 5,
+  "generated_at": "2026-12-08T12:16:25Z",
+  "clusters": {
+    "0": {
+      "id": 0,
+      "label": "Clojure & Core Async",
+      "color": "#38bdf8",
+      "count": 15,
+      "centroid_doc_id": 72,
+      "centroid_rel_path": "decks/clojure.org"
+    },
+    "1": {
+      "id": 1,
+      "label": "Clojure Toolkit & Build",
+      "color": "#f59e0b",
+      "count": 12,
+      "centroid_doc_id": 33,
+      "centroid_rel_path": "cards/20200505124946-clj_toolkit.org"
+    },
+    "2": {
+      "id": 2,
+      "label": "ClojureScript & Clojure Toolkit",
+      "color": "#a78bfa",
+      "count": 9,
+      "centroid_doc_id": 9,
+      "centroid_rel_path": "cards/20200430154647-shadow_cljs.org"
+    },
+    "3": {
+      "id": 3,
+      "label": "Simplicity & Design",
+      "color": "#34d399",
+      "count": 7,
+      "centroid_doc_id": 15,
+      "centroid_rel_path": "cards/20200430190921-design.org"
+    },
+    "4": {
+      "id": 4,
+      "label": "Goals & Check",
+      "color": "#fb7185",
+      "count": 6,
+      "centroid_doc_id": 0,
+      "centroid_rel_path": "README.org"
+    },
+    "5": {
+      "id": 5,
+      "label": "Statistics & Data Science",
+      "color": "#60a5fa",
+      "count": 6,
+      "centroid_doc_id": 52,
+      "centroid_rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org"
+    },
+    "6": {
+      "id": 6,
+      "label": "Devops & Multipass",
+      "color": "#facc15",
+      "count": 6,
+      "centroid_doc_id": 65,
+      "centroid_rel_path": "cards/devops.org"
+    },
+    "7": {
+      "id": 7,
+      "label": "Neanderthal & Clojure Cuda",
+      "color": "#f472b6",
+      "count": 5,
+      "centroid_doc_id": 48,
+      "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
+    },
+    "8": {
+      "id": 8,
+      "label": "Emacs & Command",
+      "color": "#2dd4bf",
+      "count": 5,
+      "centroid_doc_id": 66,
+      "centroid_rel_path": "cards/general.org"
+    },
+    "9": {
+      "id": 9,
+      "label": "Skepticism & Problem Solving",
+      "color": "#fb923c",
+      "count": 4,
+      "centroid_doc_id": 3,
+      "centroid_rel_path": "blog/20220103-how_i_solve_problems.org"
+    }
+  },
+  "neighbors": {
+    "README.org": {
+      "cluster_id": 4,
+      "cluster_label": "Goals & Check",
+      "top_k": [
+        {
+          "rel_path": "cards/20200503222619-org_roam_clj.org",
+          "title": "Org-roam-clj: Org-roam extension with Clojure",
+          "score": 0.9127
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8748
+        },
+        {
+          "rel_path": "blog/20200502171331-first_blog_ticket.org",
+          "title": "First blog ticket",
+          "score": 0.8577
+        },
+        {
+          "rel_path": "cards/general.org",
+          "title": "General Skills",
+          "score": 0.8479
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8453
+        }
+      ]
+    },
+    "blog/20200502171331-first_blog_ticket.org": {
+      "cluster_id": 4,
+      "cluster_label": "Goals & Check",
+      "top_k": [
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8577
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.826
+        },
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.8228
+        },
+        {
+          "rel_path": "cards/20200505111243-learning_tips.org",
+          "title": "Learning tips",
+          "score": 0.8224
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8206
+        }
+      ]
+    },
+    "blog/20210329211501-clojure_how_to_get_started.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8887
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8873
+        },
+        {
+          "rel_path": "cards/202005291001-starting_scripting_clojure.org",
+          "title": "Starting Scripting Clojure",
+          "score": 0.8863
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8811
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8795
+        }
+      ]
+    },
+    "blog/20220103-how_i_solve_problems.org": {
+      "cluster_id": 9,
+      "cluster_label": "Skepticism & Problem Solving",
+      "top_k": [
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.9288
+        },
+        {
+          "rel_path": "cards/20220103-skepticism.org",
+          "title": "Scientific Method: Skepticism",
+          "score": 0.9199
+        },
+        {
+          "rel_path": "cards/20220104115124-bad_science.org",
+          "title": "Bad Science",
+          "score": 0.8923
+        },
+        {
+          "rel_path": "cards/20220427105143-statistical_traps.org",
+          "title": "Statistical Traps",
+          "score": 0.844
+        },
+        {
+          "rel_path": "cards/20200430190921-design.org",
+          "title": "Design",
+          "score": 0.8215
+        }
+      ]
+    },
+    "cards/20200430141226-life_in_dynamic_typing.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.8925
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8894
+        },
+        {
+          "rel_path": "cards/20200430235013-specs.org",
+          "title": "Specs",
+          "score": 0.8891
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8857
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8804
+        }
+      ]
+    },
+    "cards/20200430141609-david_nolen.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8995
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8885
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8873
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8821
+        },
+        {
+          "rel_path": "cards/20200502122138-simple_made_easy.org",
+          "title": "Simple Made Easy",
+          "score": 0.8748
+        }
+      ]
+    },
+    "cards/20200430153912-ethz.org": {
+      "cluster_id": 5,
+      "cluster_label": "Statistics & Data Science",
+      "top_k": [
+        {
+          "rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org",
+          "title": "Micromaster Statistics and Data Science: Social Science and Machine Learning",
+          "score": 0.8294
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8278
+        },
+        {
+          "rel_path": "cards/20220427105143-statistical_traps.org",
+          "title": "Statistical Traps",
+          "score": 0.8216
+        },
+        {
+          "rel_path": "cards/20201012113409-micromaster_statistics_and_data_science.org",
+          "title": "Micromaster Statistics and Data Science",
+          "score": 0.8208
+        },
+        {
+          "rel_path": "cards/r_cran.org",
+          "title": "R CRAN",
+          "score": 0.8203
+        }
+      ]
+    },
+    "cards/20200430154352-cli_arguments.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.8816
+        },
+        {
+          "rel_path": "cards/20200514104809-clojure_debug.org",
+          "title": "Clojure Debug",
+          "score": 0.8565
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8525
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8493
+        },
+        {
+          "rel_path": "cards/20200430154528-multiple_environment.org",
+          "title": "Multiple Environment",
+          "score": 0.8482
+        }
+      ]
+    },
+    "cards/20200430154528-multiple_environment.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.875
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.871
+        },
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.8654
+        },
+        {
+          "rel_path": "cards/20211020-clojureclr.org",
+          "title": "ClojureCLR",
+          "score": 0.8584
+        },
+        {
+          "rel_path": "cards/202005291001-starting_scripting_clojure.org",
+          "title": "Starting Scripting Clojure",
+          "score": 0.8507
+        }
+      ]
+    },
+    "cards/20200430154647-shadow_cljs.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20210131100641-webapp_testing.org",
+          "title": "Web App Testing",
+          "score": 0.9017
+        },
+        {
+          "rel_path": "cards/20200430154528-multiple_environment.org",
+          "title": "Multiple Environment",
+          "score": 0.875
+        },
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.8731
+        },
+        {
+          "rel_path": "cards/20200506224558-enlive.org",
+          "title": "Enlive",
+          "score": 0.8686
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.867
+        }
+      ]
+    },
+    "cards/20200430155438-mastering_clojure_macro.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.9093
+        },
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.8938
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.8916
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8909
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8894
+        }
+      ]
+    },
+    "cards/20200430155637-applied_clojure.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430160432-clojure_for_the_brave_and_the_true.org",
+          "title": "Clojure for the brave and the true",
+          "score": 0.9315
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.9237
+        },
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.9111
+        },
+        {
+          "rel_path": "cards/20200430155819-core_async.org",
+          "title": "core.async",
+          "score": 0.9099
+        },
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.9052
+        }
+      ]
+    },
+    "cards/20200430155819-core_async.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.9244
+        },
+        {
+          "rel_path": "cards/20200430160432-clojure_for_the_brave_and_the_true.org",
+          "title": "Clojure for the brave and the true",
+          "score": 0.9115
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.9099
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8846
+        },
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.877
+        }
+      ]
+    },
+    "cards/20200430160432-clojure_for_the_brave_and_the_true.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.9315
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.9207
+        },
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.9152
+        },
+        {
+          "rel_path": "cards/20200430155819-core_async.org",
+          "title": "core.async",
+          "score": 0.9115
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.9006
+        }
+      ]
+    },
+    "cards/20200430180442-org_mode.org": {
+      "cluster_id": 8,
+      "cluster_label": "Emacs & Command",
+      "top_k": [
+        {
+          "rel_path": "cards/20200503222619-org_roam_clj.org",
+          "title": "Org-roam-clj: Org-roam extension with Clojure",
+          "score": 0.8175
+        },
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8148
+        },
+        {
+          "rel_path": "cards/20200501163355-goals.org",
+          "title": "Goals",
+          "score": 0.8073
+        },
+        {
+          "rel_path": "cards/general.org",
+          "title": "General Skills",
+          "score": 0.8015
+        },
+        {
+          "rel_path": "cards/unix.org",
+          "title": "UNIX",
+          "score": 0.7978
+        }
+      ]
+    },
+    "cards/20200430190921-design.org": {
+      "cluster_id": 3,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/20200502122138-simple_made_easy.org",
+          "title": "Simple Made Easy",
+          "score": 0.9437
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8525
+        },
+        {
+          "rel_path": "cards/readings.org",
+          "title": "Readings",
+          "score": 0.8458
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8453
+        },
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.8331
+        }
+      ]
+    },
+    "cards/20200430235013-specs.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200516171955-generative_testing.org",
+          "title": "Generative Testing",
+          "score": 0.9229
+        },
+        {
+          "rel_path": "cards/20200430141226-life_in_dynamic_typing.org",
+          "title": "Life In Dynamic Typing",
+          "score": 0.8891
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8841
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8533
+        },
+        {
+          "rel_path": "cards/20200514104809-clojure_debug.org",
+          "title": "Clojure Debug",
+          "score": 0.8455
+        }
+      ]
+    },
+    "cards/20200501163355-goals.org": {
+      "cluster_id": 4,
+      "cluster_label": "Goals & Check",
+      "top_k": [
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8246
+        },
+        {
+          "rel_path": "blog/20200502171331-first_blog_ticket.org",
+          "title": "First blog ticket",
+          "score": 0.8203
+        },
+        {
+          "rel_path": "cards/20200503222619-org_roam_clj.org",
+          "title": "Org-roam-clj: Org-roam extension with Clojure",
+          "score": 0.8153
+        },
+        {
+          "rel_path": "cards/20200430180442-org_mode.org",
+          "title": "org mode",
+          "score": 0.8073
+        },
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8072
+        }
+      ]
+    },
+    "cards/20200501201607-quotes.org": {
+      "cluster_id": 3,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/readings.org",
+          "title": "Readings",
+          "score": 0.8515
+        },
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.8357
+        },
+        {
+          "rel_path": "cards/20220104115124-bad_science.org",
+          "title": "Bad Science",
+          "score": 0.8297
+        },
+        {
+          "rel_path": "cards/20200505111243-learning_tips.org",
+          "title": "Learning tips",
+          "score": 0.8294
+        },
+        {
+          "rel_path": "cards/20200521223909-computer_science_interview.org",
+          "title": "Computer Science Interview",
+          "score": 0.8272
+        }
+      ]
+    },
+    "cards/20200502122138-simple_made_easy.org": {
+      "cluster_id": 3,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430190921-design.org",
+          "title": "Design",
+          "score": 0.9437
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8914
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8748
+        },
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.8748
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8577
+        }
+      ]
+    },
+    "cards/20200503165952-materiala.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.881
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8794
+        },
+        {
+          "rel_path": "cards/20200503222619-org_roam_clj.org",
+          "title": "Org-roam-clj: Org-roam extension with Clojure",
+          "score": 0.8459
+        },
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8427
+        },
+        {
+          "rel_path": "cards/20200430154352-cli_arguments.org",
+          "title": "CLI Arguments",
+          "score": 0.8407
+        }
+      ]
+    },
+    "cards/20200503222619-org_roam_clj.org": {
+      "cluster_id": 4,
+      "cluster_label": "Goals & Check",
+      "top_k": [
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.9127
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.857
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8562
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.851
+        },
+        {
+          "rel_path": "cards/20200503165952-materiala.org",
+          "title": "Materiala",
+          "score": 0.8459
+        }
+      ]
+    },
+    "cards/20200504204808-why_clojure.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.9237
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.9131
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.9129
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.9103
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.9093
+        }
+      ]
+    },
+    "cards/20200504212017-edn_and_transit.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.8649
+        },
+        {
+          "rel_path": "cards/20200517212936-postmortem.org",
+          "title": "Postmortem",
+          "score": 0.8449
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8445
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.8444
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8379
+        }
+      ]
+    },
+    "cards/20200504213118-effective_programs_10_years_of_clojure.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.9446
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.9131
+        },
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.9085
+        },
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.8999
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8894
+        }
+      ]
+    },
+    "cards/20200504213225-rich_hickey.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.9446
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.9103
+        },
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.8995
+        },
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.8969
+        },
+        {
+          "rel_path": "cards/20200502122138-simple_made_easy.org",
+          "title": "Simple Made Easy",
+          "score": 0.8914
+        }
+      ]
+    },
+    "cards/20200505093126-multipass.org": {
+      "cluster_id": 6,
+      "cluster_label": "Devops & Multipass",
+      "top_k": [
+        {
+          "rel_path": "cards/devops.org",
+          "title": "Devops",
+          "score": 0.8822
+        },
+        {
+          "rel_path": "cards/20200505093245-ansible.org",
+          "title": "Ansible",
+          "score": 0.8459
+        },
+        {
+          "rel_path": "cards/20200505112918-nginx.org",
+          "title": "nginx",
+          "score": 0.8096
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.7917
+        },
+        {
+          "rel_path": "cards/website.org",
+          "title": "Website",
+          "score": 0.7807
+        }
+      ]
+    },
+    "cards/20200505093245-ansible.org": {
+      "cluster_id": 6,
+      "cluster_label": "Devops & Multipass",
+      "top_k": [
+        {
+          "rel_path": "cards/devops.org",
+          "title": "Devops",
+          "score": 0.8659
+        },
+        {
+          "rel_path": "cards/20200505093126-multipass.org",
+          "title": "Multipass",
+          "score": 0.8459
+        },
+        {
+          "rel_path": "cards/20200505111243-learning_tips.org",
+          "title": "Learning tips",
+          "score": 0.8171
+        },
+        {
+          "rel_path": "cards/20200430154528-multiple_environment.org",
+          "title": "Multiple Environment",
+          "score": 0.8139
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.7964
+        }
+      ]
+    },
+    "cards/20200505111243-learning_tips.org": {
+      "cluster_id": 3,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8707
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8612
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8427
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8418
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8415
+        }
+      ]
+    },
+    "cards/20200505112138-clojure_reducers.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430160432-clojure_for_the_brave_and_the_true.org",
+          "title": "Clojure for the brave and the true",
+          "score": 0.9152
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.9111
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.9085
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.9049
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8995
+        }
+      ]
+    },
+    "cards/20200505112918-nginx.org": {
+      "cluster_id": 6,
+      "cluster_label": "Devops & Multipass",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.8398
+        },
+        {
+          "rel_path": "cards/devops.org",
+          "title": "Devops",
+          "score": 0.8288
+        },
+        {
+          "rel_path": "cards/20200505093126-multipass.org",
+          "title": "Multipass",
+          "score": 0.8096
+        },
+        {
+          "rel_path": "cards/website.org",
+          "title": "Website",
+          "score": 0.8075
+        },
+        {
+          "rel_path": "cards/20200430154528-multiple_environment.org",
+          "title": "Multiple Environment",
+          "score": 0.7916
+        }
+      ]
+    },
+    "cards/20200505113402-high_performance_clojurescript.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.8638
+        },
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.861
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8561
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8475
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8472
+        }
+      ]
+    },
+    "cards/20200505124708-potemkin.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8577
+        },
+        {
+          "rel_path": "cards/20200505125105-medley.org",
+          "title": "medley",
+          "score": 0.8408
+        },
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.8383
+        },
+        {
+          "rel_path": "cards/20200517212936-postmortem.org",
+          "title": "Postmortem",
+          "score": 0.8377
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8375
+        }
+      ]
+    },
+    "cards/20200505124946-clj_toolkit.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.895
+        },
+        {
+          "rel_path": "cards/20200505125105-medley.org",
+          "title": "medley",
+          "score": 0.8892
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8836
+        },
+        {
+          "rel_path": "cards/20200506224558-enlive.org",
+          "title": "Enlive",
+          "score": 0.8827
+        },
+        {
+          "rel_path": "cards/20200517212936-postmortem.org",
+          "title": "Postmortem",
+          "score": 0.8812
+        }
+      ]
+    },
+    "cards/20200505125105-medley.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8892
+        },
+        {
+          "rel_path": "cards/20200517212936-postmortem.org",
+          "title": "Postmortem",
+          "score": 0.8738
+        },
+        {
+          "rel_path": "cards/20200521232124-cljss.org",
+          "title": "cljss",
+          "score": 0.8731
+        },
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.8727
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8673
+        }
+      ]
+    },
+    "cards/20200505164639-cider.org": {
+      "cluster_id": 8,
+      "cluster_label": "Emacs & Command",
+      "top_k": [
+        {
+          "rel_path": "cards/20201220130520-emacs_configuration.org",
+          "title": "emacs",
+          "score": 0.875
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8657
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8591
+        },
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.8541
+        },
+        {
+          "rel_path": "cards/202005291001-starting_scripting_clojure.org",
+          "title": "Starting Scripting Clojure",
+          "score": 0.8527
+        }
+      ]
+    },
+    "cards/20200506224558-enlive.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8827
+        },
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.8686
+        },
+        {
+          "rel_path": "cards/20200505125105-medley.org",
+          "title": "medley",
+          "score": 0.8637
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8517
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8489
+        }
+      ]
+    },
+    "cards/20200514104809-clojure_debug.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200517212936-postmortem.org",
+          "title": "Postmortem",
+          "score": 0.8997
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8723
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8711
+        },
+        {
+          "rel_path": "cards/20200430155819-core_async.org",
+          "title": "core.async",
+          "score": 0.8698
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8695
+        }
+      ]
+    },
+    "cards/20200514114627-tools_deps.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.895
+        },
+        {
+          "rel_path": "cards/20200430154352-cli_arguments.org",
+          "title": "CLI Arguments",
+          "score": 0.8816
+        },
+        {
+          "rel_path": "cards/20200503165952-materiala.org",
+          "title": "Materiala",
+          "score": 0.881
+        },
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.8731
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8713
+        }
+      ]
+    },
+    "cards/20200516171955-generative_testing.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430235013-specs.org",
+          "title": "Specs",
+          "score": 0.9229
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8875
+        },
+        {
+          "rel_path": "cards/20200430141226-life_in_dynamic_typing.org",
+          "title": "Life In Dynamic Typing",
+          "score": 0.8796
+        },
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.8646
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8631
+        }
+      ]
+    },
+    "cards/20200516210112-john_hughes.org": {
+      "cluster_id": 4,
+      "cluster_label": "Goals & Check",
+      "top_k": [
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.833
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.822
+        },
+        {
+          "rel_path": "blog/20200502171331-first_blog_ticket.org",
+          "title": "First blog ticket",
+          "score": 0.8171
+        },
+        {
+          "rel_path": "cards/20200501201607-quotes.org",
+          "title": "Quotes",
+          "score": 0.8165
+        },
+        {
+          "rel_path": "cards/20220104115124-bad_science.org",
+          "title": "Bad Science",
+          "score": 0.8106
+        }
+      ]
+    },
+    "cards/20200517205339-clojure_zippers.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8754
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8725
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8606
+        },
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.8598
+        },
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.8577
+        }
+      ]
+    },
+    "cards/20200517212936-postmortem.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/20200514104809-clojure_debug.org",
+          "title": "Clojure Debug",
+          "score": 0.8997
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8812
+        },
+        {
+          "rel_path": "cards/20200505125105-medley.org",
+          "title": "medley",
+          "score": 0.8738
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8621
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8604
+        }
+      ]
+    },
+    "cards/20200521223909-computer_science_interview.org": {
+      "cluster_id": 3,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8396
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8334
+        },
+        {
+          "rel_path": "cards/readings.org",
+          "title": "Readings",
+          "score": 0.8274
+        },
+        {
+          "rel_path": "cards/20200505111243-learning_tips.org",
+          "title": "Learning tips",
+          "score": 0.8274
+        },
+        {
+          "rel_path": "cards/20200501201607-quotes.org",
+          "title": "Quotes",
+          "score": 0.8272
+        }
+      ]
+    },
+    "cards/20200521232124-cljss.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20220308142758-tailwindcss.org",
+          "title": "tailwindcss",
+          "score": 0.8786
+        },
+        {
+          "rel_path": "cards/20200505125105-medley.org",
+          "title": "medley",
+          "score": 0.8731
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8671
+        },
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.8561
+        },
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.8541
+        }
+      ]
+    },
+    "cards/20200524185034-clojure_functional_programming_principles.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.9237
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.9148
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.9052
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8999
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8938
+        }
+      ]
+    },
+    "cards/202005291001-starting_scripting_clojure.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8863
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8851
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8803
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8738
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8677
+        }
+      ]
+    },
+    "cards/20200823205222-datascript.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.854
+        },
+        {
+          "rel_path": "cards/20200504212017-edn_and_transit.org",
+          "title": "edn and transit",
+          "score": 0.8358
+        },
+        {
+          "rel_path": "cards/20200505125105-medley.org",
+          "title": "medley",
+          "score": 0.8341
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8302
+        },
+        {
+          "rel_path": "cards/20200505113402-high_performance_clojurescript.org",
+          "title": "High Performance CLJS",
+          "score": 0.8298
+        }
+      ]
+    },
+    "cards/20201003150521-clojurecuda.org": {
+      "cluster_id": 7,
+      "cluster_label": "Neanderthal & Clojure Cuda",
+      "top_k": [
+        {
+          "rel_path": "cards/20201003214304-clojurecl.org",
+          "title": "clojurecl",
+          "score": 0.9114
+        },
+        {
+          "rel_path": "cards/20201011155722-jna.org",
+          "title": "JNA",
+          "score": 0.8977
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.8779
+        },
+        {
+          "rel_path": "cards/cpp.org",
+          "title": "C, C++",
+          "score": 0.876
+        },
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.8458
+        }
+      ]
+    },
+    "cards/20201003214304-clojurecl.org": {
+      "cluster_id": 7,
+      "cluster_label": "Neanderthal & Clojure Cuda",
+      "top_k": [
+        {
+          "rel_path": "cards/20201003150521-clojurecuda.org",
+          "title": "ClojureCuda",
+          "score": 0.9114
+        },
+        {
+          "rel_path": "cards/20201011155722-jna.org",
+          "title": "JNA",
+          "score": 0.8757
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.8721
+        },
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.8601
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.8555
+        }
+      ]
+    },
+    "cards/20201011155722-jna.org": {
+      "cluster_id": 7,
+      "cluster_label": "Neanderthal & Clojure Cuda",
+      "top_k": [
+        {
+          "rel_path": "cards/20201003150521-clojurecuda.org",
+          "title": "ClojureCuda",
+          "score": 0.8977
+        },
+        {
+          "rel_path": "cards/20201003214304-clojurecl.org",
+          "title": "clojurecl",
+          "score": 0.8757
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.8669
+        },
+        {
+          "rel_path": "cards/20200505112138-clojure_reducers.org",
+          "title": "Parallel Programming in Clojure with Reducers",
+          "score": 0.8455
+        },
+        {
+          "rel_path": "cards/cpp.org",
+          "title": "C, C++",
+          "score": 0.8374
+        }
+      ]
+    },
+    "cards/20201012113409-micromaster_statistics_and_data_science.org": {
+      "cluster_id": 5,
+      "cluster_label": "Statistics & Data Science",
+      "top_k": [
+        {
+          "rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org",
+          "title": "Micromaster Statistics and Data Science: Social Science and Machine Learning",
+          "score": 0.8856
+        },
+        {
+          "rel_path": "cards/20200430153912-ethz.org",
+          "title": "ETHZ",
+          "score": 0.8208
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8128
+        },
+        {
+          "rel_path": "cards/20220427105143-statistical_traps.org",
+          "title": "Statistical Traps",
+          "score": 0.8097
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.7977
+        }
+      ]
+    },
+    "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org": {
+      "cluster_id": 5,
+      "cluster_label": "Statistics & Data Science",
+      "top_k": [
+        {
+          "rel_path": "cards/20201012113409-micromaster_statistics_and_data_science.org",
+          "title": "Micromaster Statistics and Data Science",
+          "score": 0.8856
+        },
+        {
+          "rel_path": "cards/20220427105143-statistical_traps.org",
+          "title": "Statistical Traps",
+          "score": 0.8401
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8347
+        },
+        {
+          "rel_path": "cards/20200430153912-ethz.org",
+          "title": "ETHZ",
+          "score": 0.8294
+        },
+        {
+          "rel_path": "cards/r_cran.org",
+          "title": "R CRAN",
+          "score": 0.8234
+        }
+      ]
+    },
+    "cards/20201129163941-kafka.org": {
+      "cluster_id": 6,
+      "cluster_label": "Devops & Multipass",
+      "top_k": [
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8025
+        },
+        {
+          "rel_path": "cards/devops.org",
+          "title": "Devops",
+          "score": 0.7926
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.7754
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.7754
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.7743
+        }
+      ]
+    },
+    "cards/20201220130520-emacs_configuration.org": {
+      "cluster_id": 8,
+      "cluster_label": "Emacs & Command",
+      "top_k": [
+        {
+          "rel_path": "cards/general.org",
+          "title": "General Skills",
+          "score": 0.8953
+        },
+        {
+          "rel_path": "cards/20200505164639-cider.org",
+          "title": "cider",
+          "score": 0.875
+        },
+        {
+          "rel_path": "cards/202005291001-starting_scripting_clojure.org",
+          "title": "Starting Scripting Clojure",
+          "score": 0.8621
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8618
+        },
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.8433
+        }
+      ]
+    },
+    "cards/20210131100641-webapp_testing.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.9017
+        },
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8735
+        },
+        {
+          "rel_path": "cards/20200430141609-david_nolen.org",
+          "title": "David Nolen",
+          "score": 0.8548
+        },
+        {
+          "rel_path": "cards/20200516171955-generative_testing.org",
+          "title": "Generative Testing",
+          "score": 0.8547
+        },
+        {
+          "rel_path": "cards/20200517212936-postmortem.org",
+          "title": "Postmortem",
+          "score": 0.8452
+        }
+      ]
+    },
+    "cards/20210409170511-clojure_for_data_science.org": {
+      "cluster_id": 7,
+      "cluster_label": "Neanderthal & Clojure Cuda",
+      "top_k": [
+        {
+          "rel_path": "cards/20201003150521-clojurecuda.org",
+          "title": "ClojureCuda",
+          "score": 0.8779
+        },
+        {
+          "rel_path": "cards/20201003214304-clojurecl.org",
+          "title": "clojurecl",
+          "score": 0.8721
+        },
+        {
+          "rel_path": "cards/20201011155722-jna.org",
+          "title": "JNA",
+          "score": 0.8669
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8642
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8638
+        }
+      ]
+    },
+    "cards/20211020-clojureclr.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "cards/202005291001-starting_scripting_clojure.org",
+          "title": "Starting Scripting Clojure",
+          "score": 0.8631
+        },
+        {
+          "rel_path": "cards/20200430154528-multiple_environment.org",
+          "title": "Multiple Environment",
+          "score": 0.8584
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8581
+        },
+        {
+          "rel_path": "cards/20200514114627-tools_deps.org",
+          "title": "Clojure tools.deps",
+          "score": 0.8458
+        },
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.8456
+        }
+      ]
+    },
+    "cards/20220103-skepticism.org": {
+      "cluster_id": 9,
+      "cluster_label": "Skepticism & Problem Solving",
+      "top_k": [
+        {
+          "rel_path": "cards/20220104115124-bad_science.org",
+          "title": "Bad Science",
+          "score": 0.9299
+        },
+        {
+          "rel_path": "blog/20220103-how_i_solve_problems.org",
+          "title": "Problem Solving",
+          "score": 0.9199
+        },
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.886
+        },
+        {
+          "rel_path": "cards/20220427105143-statistical_traps.org",
+          "title": "Statistical Traps",
+          "score": 0.8241
+        },
+        {
+          "rel_path": "cards/20200501201607-quotes.org",
+          "title": "Quotes",
+          "score": 0.7945
+        }
+      ]
+    },
+    "cards/20220104113109-how_to_solve_it.org": {
+      "cluster_id": 9,
+      "cluster_label": "Skepticism & Problem Solving",
+      "top_k": [
+        {
+          "rel_path": "blog/20220103-how_i_solve_problems.org",
+          "title": "Problem Solving",
+          "score": 0.9288
+        },
+        {
+          "rel_path": "cards/20220103-skepticism.org",
+          "title": "Scientific Method: Skepticism",
+          "score": 0.886
+        },
+        {
+          "rel_path": "cards/20220104115124-bad_science.org",
+          "title": "Bad Science",
+          "score": 0.8788
+        },
+        {
+          "rel_path": "cards/readings.org",
+          "title": "Readings",
+          "score": 0.8444
+        },
+        {
+          "rel_path": "cards/20200501201607-quotes.org",
+          "title": "Quotes",
+          "score": 0.8357
+        }
+      ]
+    },
+    "cards/20220104115124-bad_science.org": {
+      "cluster_id": 9,
+      "cluster_label": "Skepticism & Problem Solving",
+      "top_k": [
+        {
+          "rel_path": "cards/20220103-skepticism.org",
+          "title": "Scientific Method: Skepticism",
+          "score": 0.9299
+        },
+        {
+          "rel_path": "blog/20220103-how_i_solve_problems.org",
+          "title": "Problem Solving",
+          "score": 0.8923
+        },
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.8788
+        },
+        {
+          "rel_path": "cards/20220427105143-statistical_traps.org",
+          "title": "Statistical Traps",
+          "score": 0.837
+        },
+        {
+          "rel_path": "cards/20200501201607-quotes.org",
+          "title": "Quotes",
+          "score": 0.8297
+        }
+      ]
+    },
+    "cards/20220308142758-tailwindcss.org": {
+      "cluster_id": 2,
+      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "top_k": [
+        {
+          "rel_path": "cards/20200521232124-cljss.org",
+          "title": "cljss",
+          "score": 0.8786
+        },
+        {
+          "rel_path": "cards/20200505124946-clj_toolkit.org",
+          "title": "Clojure toolkit",
+          "score": 0.8195
+        },
+        {
+          "rel_path": "cards/website.org",
+          "title": "Website",
+          "score": 0.8193
+        },
+        {
+          "rel_path": "cards/20200430154647-shadow_cljs.org",
+          "title": "shadow-cljs",
+          "score": 0.8172
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8159
+        }
+      ]
+    },
+    "cards/20220427105143-statistical_traps.org": {
+      "cluster_id": 5,
+      "cluster_label": "Statistics & Data Science",
+      "top_k": [
+        {
+          "rel_path": "blog/20220103-how_i_solve_problems.org",
+          "title": "Problem Solving",
+          "score": 0.844
+        },
+        {
+          "rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org",
+          "title": "Micromaster Statistics and Data Science: Social Science and Machine Learning",
+          "score": 0.8401
+        },
+        {
+          "rel_path": "cards/20220104115124-bad_science.org",
+          "title": "Bad Science",
+          "score": 0.837
+        },
+        {
+          "rel_path": "cards/20220103-skepticism.org",
+          "title": "Scientific Method: Skepticism",
+          "score": 0.8241
+        },
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.8233
+        }
+      ]
+    },
+    "cards/continuing_education.org": {
+      "cluster_id": 3,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/20200505111243-learning_tips.org",
+          "title": "Learning tips",
+          "score": 0.8612
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8562
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8553
+        },
+        {
+          "rel_path": "cards/readings.org",
+          "title": "Readings",
+          "score": 0.8366
+        },
+        {
+          "rel_path": "cards/20200521223909-computer_science_interview.org",
+          "title": "Computer Science Interview",
+          "score": 0.8334
+        }
+      ]
+    },
+    "cards/cpp.org": {
+      "cluster_id": 7,
+      "cluster_label": "Neanderthal & Clojure Cuda",
+      "top_k": [
+        {
+          "rel_path": "cards/20201003150521-clojurecuda.org",
+          "title": "ClojureCuda",
+          "score": 0.876
+        },
+        {
+          "rel_path": "cards/20201003214304-clojurecl.org",
+          "title": "clojurecl",
+          "score": 0.8506
+        },
+        {
+          "rel_path": "cards/20201011155722-jna.org",
+          "title": "JNA",
+          "score": 0.8374
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.8225
+        },
+        {
+          "rel_path": "cards/20200505113402-high_performance_clojurescript.org",
+          "title": "High Performance CLJS",
+          "score": 0.8201
+        }
+      ]
+    },
+    "cards/devops.org": {
+      "cluster_id": 6,
+      "cluster_label": "Devops & Multipass",
+      "top_k": [
+        {
+          "rel_path": "cards/20200505093126-multipass.org",
+          "title": "Multipass",
+          "score": 0.8822
+        },
+        {
+          "rel_path": "cards/20200505093245-ansible.org",
+          "title": "Ansible",
+          "score": 0.8659
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8378
+        },
+        {
+          "rel_path": "cards/20200505112918-nginx.org",
+          "title": "nginx",
+          "score": 0.8288
+        },
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8059
+        }
+      ]
+    },
+    "cards/general.org": {
+      "cluster_id": 8,
+      "cluster_label": "Emacs & Command",
+      "top_k": [
+        {
+          "rel_path": "cards/20201220130520-emacs_configuration.org",
+          "title": "emacs",
+          "score": 0.8953
+        },
+        {
+          "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
+          "title": "Mastering Clojure Macro",
+          "score": 0.8512
+        },
+        {
+          "rel_path": "cards/20200505164639-cider.org",
+          "title": "cider",
+          "score": 0.85
+        },
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8479
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8403
+        }
+      ]
+    },
+    "cards/python.org": {
+      "cluster_id": 5,
+      "cluster_label": "Statistics & Data Science",
+      "top_k": [
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8317
+        },
+        {
+          "rel_path": "cards/20201220130520-emacs_configuration.org",
+          "title": "emacs",
+          "score": 0.8244
+        },
+        {
+          "rel_path": "cards/r_cran.org",
+          "title": "R CRAN",
+          "score": 0.8205
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.813
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8065
+        }
+      ]
+    },
+    "cards/r_cran.org": {
+      "cluster_id": 5,
+      "cluster_label": "Statistics & Data Science",
+      "top_k": [
+        {
+          "rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org",
+          "title": "Micromaster Statistics and Data Science: Social Science and Machine Learning",
+          "score": 0.8234
+        },
+        {
+          "rel_path": "cards/python.org",
+          "title": "Python",
+          "score": 0.8205
+        },
+        {
+          "rel_path": "cards/20200430153912-ethz.org",
+          "title": "ETHZ",
+          "score": 0.8203
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8202
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8172
+        }
+      ]
+    },
+    "cards/readings.org": {
+      "cluster_id": 3,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/20200501201607-quotes.org",
+          "title": "Quotes",
+          "score": 0.8515
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8469
+        },
+        {
+          "rel_path": "cards/20200430190921-design.org",
+          "title": "Design",
+          "score": 0.8458
+        },
+        {
+          "rel_path": "cards/20220104113109-how_to_solve_it.org",
+          "title": "How to Solve it",
+          "score": 0.8444
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8366
+        }
+      ]
+    },
+    "cards/unix.org": {
+      "cluster_id": 8,
+      "cluster_label": "Emacs & Command",
+      "top_k": [
+        {
+          "rel_path": "cards/general.org",
+          "title": "General Skills",
+          "score": 0.8298
+        },
+        {
+          "rel_path": "cards/20201220130520-emacs_configuration.org",
+          "title": "emacs",
+          "score": 0.8
+        },
+        {
+          "rel_path": "cards/20200430180442-org_mode.org",
+          "title": "org mode",
+          "score": 0.7978
+        },
+        {
+          "rel_path": "cards/20200430154352-cli_arguments.org",
+          "title": "CLI Arguments",
+          "score": 0.7969
+        },
+        {
+          "rel_path": "cards/website.org",
+          "title": "Website",
+          "score": 0.7964
+        }
+      ]
+    },
+    "cards/website.org": {
+      "cluster_id": 6,
+      "cluster_label": "Devops & Multipass",
+      "top_k": [
+        {
+          "rel_path": "cards/20200506224558-enlive.org",
+          "title": "Enlive",
+          "score": 0.831
+        },
+        {
+          "rel_path": "cards/20200503165952-materiala.org",
+          "title": "Materiala",
+          "score": 0.8234
+        },
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8232
+        },
+        {
+          "rel_path": "cards/20220308142758-tailwindcss.org",
+          "title": "tailwindcss",
+          "score": 0.8193
+        },
+        {
+          "rel_path": "cards/general.org",
+          "title": "General Skills",
+          "score": 0.8145
+        }
+      ]
+    },
+    "decks/clojure.org": {
+      "cluster_id": 0,
+      "cluster_label": "Clojure & Core Async",
+      "top_k": [
+        {
+          "rel_path": "cards/20200430155819-core_async.org",
+          "title": "core.async",
+          "score": 0.9244
+        },
+        {
+          "rel_path": "cards/20200430155637-applied_clojure.org",
+          "title": "Applied Clojure",
+          "score": 0.9237
+        },
+        {
+          "rel_path": "cards/20200430160432-clojure_for_the_brave_and_the_true.org",
+          "title": "Clojure for the brave and the true",
+          "score": 0.9207
+        },
+        {
+          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
+          "title": "Clojure Functional Programming Principles",
+          "score": 0.9148
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.9129
+        }
+      ]
+    },
+    "decks/index.org": {
+      "cluster_id": 1,
+      "cluster_label": "Clojure Toolkit & Build",
+      "top_k": [
+        {
+          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
+          "title": "Clojure - How to get started",
+          "score": 0.8873
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8725
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.8642
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8631
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8562
+        }
+      ]
+    },
+    "todo.org": {
+      "cluster_id": 4,
+      "cluster_label": "Goals & Check",
+      "top_k": [
+        {
+          "rel_path": "decks/clojure.org",
+          "title": "Clojure",
+          "score": 0.8773
+        },
+        {
+          "rel_path": "README.org",
+          "title": "Home for ideas for my Zettelkasten",
+          "score": 0.8748
+        },
+        {
+          "rel_path": "cards/continuing_education.org",
+          "title": "Continuing Education",
+          "score": 0.8553
+        },
+        {
+          "rel_path": "cards/20200503222619-org_roam_clj.org",
+          "title": "Org-roam-clj: Org-roam extension with Clojure",
+          "score": 0.851
+        },
+        {
+          "rel_path": "cards/20200430155819-core_async.org",
+          "title": "core.async",
+          "score": 0.8495
+        }
+      ]
+    }
+  }
+}

@@ -24,4 +24,8 @@
 
 ** See also (generated)
 
-   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]]
+   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]] (similarity: 0.93)
+   - [[file:20220103-skepticism.org][Scientific Method: Skepticism]] (similar: 0.89)
+   - [[file:20220104115124-bad_science.org][Bad Science]] (similar: 0.88)
+   - [[file:readings.org][Readings]] (similar: 0.84)
+   - [[file:20200501201607-quotes.org][Quotes]] (similar: 0.84)

@@ -528,7 +528,10 @@ Unique MLE if using the canonical link function.
 
 ** See also (generated)
 
-   - [[file:20200430153912-ethz.org][ETHZ]]
-   - [[file:../decks/index.org][Index]]
+   - [[file:20200430153912-ethz.org][ETHZ]] (similarity: 0.82)
+   - [[file:../decks/index.org][Index]] (similarity: 0.81)
    - [[file:python.org][Python]]
    - [[file:r_cran.org][R CRAN]]
+   - [[file:20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org][Micromaster Statistics and Data Science: Social Science and Machine Learning]] (similar: 0.89)
+   - [[file:20220427105143-statistical_traps.org][Statistical Traps]] (similar: 0.81)
+   - [[file:continuing_education.org][Continuing Education]] (similar: 0.80)

@@ -245,5 +245,8 @@
 
    - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
    - [[file:../decks/clojure.org][Clojure]]
-   - [[file:20200430190921-design.org][Design]]
-   - [[file:20200504213225-rich_hickey.org][Rich Hickey]]
+   - [[file:20200430190921-design.org][Design]] (similarity: 0.94)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similarity: 0.89)
+   - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.87)
+   - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.87)
+   - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.86)

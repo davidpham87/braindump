@@ -39,3 +39,11 @@ Remains to test in practice, but the [project](https://github.com/davidpham87/ne
 
 Alternative to select which version of java is used.
 https://gist.github.com/ricardozanini/fa65e485251913e1467837b1c5a8ed28
+
+## See also (generated)
+
+- [Multipass](20200505093126-multipass.md) *(similar: 0.88)*
+- [Ansible](20200505093245-ansible.md) *(similar: 0.87)*
+- [TODO](../todo.md) *(similar: 0.84)*
+- [nginx](20200505112918-nginx.md) *(similar: 0.83)*
+- [Clojure - How to get started](../blog/20210329211501-clojure_how_to_get_started.md) *(similar: 0.81)*

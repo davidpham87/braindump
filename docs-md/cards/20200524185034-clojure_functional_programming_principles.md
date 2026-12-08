@@ -91,5 +91,9 @@ return types and polymorphism.
 
 ## See also (generated)
 
-- [Clojure](../decks/clojure.md)
+- [Clojure](../decks/clojure.md) *(similarity: 0.91)*
 - [shadow-cljs](20200430154647-shadow_cljs.md)
+- [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.92)*
+- [Applied Clojure](20200430155637-applied_clojure.md) *(similar: 0.91)*
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.90)*
+- [Mastering Clojure Macro](20200430155438-mastering_clojure_macro.md) *(similar: 0.89)*

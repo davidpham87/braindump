@@ -220,6 +220,8 @@ not be altered by other transaction.
 
 ## See also (generated)
 
-- [Clojure](../decks/clojure.md)
-- [Parallel Programming in Clojure with Reducers](20200505112138-clojure_reducers.md)
-- [Why Clojure?](20200504204808-why_clojure.md)
+- [Clojure](../decks/clojure.md) *(similarity: 0.92)*
+- [Parallel Programming in Clojure with Reducers](20200505112138-clojure_reducers.md) *(similarity: 0.92)*
+- [Why Clojure?](20200504204808-why_clojure.md) *(similarity: 0.90)*
+- [Applied Clojure](20200430155637-applied_clojure.md) *(similar: 0.93)*
+- [core.async](20200430155819-core_async.md) *(similar: 0.91)*

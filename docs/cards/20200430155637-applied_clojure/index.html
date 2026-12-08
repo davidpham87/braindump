@@ -8,8 +8,18 @@
       
       
       
+      
+        <link rel="prev" href="../20200430155438-mastering_clojure_macro/">
+      
+      
+        <link rel="next" href="../20200430155819-core_async/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.2.3, mkdocs-material-8.1.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -17,28 +27,29 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.bb3983ee.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.e6a45f82.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#ef5552">
-        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
-    
+      
+
+
     
     
       
+    
+    
+      
+        
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=:300,400,400i,700%7CSource+Sans+Pro&display=fallback">
-        <style>:root{--md-text-font:"";--md-code-font:"Source Sans Pro"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CSource+Sans+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Source Sans Pro"}</style>
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -52,9 +63,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="red" data-md-color-accent="">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="indigo">
   
-    
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -74,7 +84,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="David&#39;s Brain Dump" class="md-header__button md-logo" aria-label="David's Brain Dump" data-md-component="logo">
       
@@ -82,7 +94,8 @@
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -101,40 +114,50 @@
       </div>
     </div>
     
+      
     
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
   </nav>
@@ -159,6 +182,7 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="David&#39;s Brain Dump" class="md-nav__button md-logo" aria-label="David's Brain Dump" data-md-component="logo">
@@ -173,14 +197,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
-        Why?
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home for ideas for my Zettelkasten
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -188,14 +224,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../todo/" class="md-nav__link">
-        TOOD List
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TODO
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -203,292 +251,546 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          Blog
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Blog" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          Blog
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
           
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../blog/20200502171331-first_blog_ticket/" class="md-nav__link">
-        First blog ticket
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First blog ticket
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../blog/20210329211501-clojure_how_to_get_started/" class="md-nav__link">
-        How to get started
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure - How to get started
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../blog/20220103-how_i_solve_problems/" class="md-nav__link">
-        Methods to Solve Real Life Problems
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem Solving
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_4">
-          Decks
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Decks" data-md-level="1">
-        <label class="md-nav__title" for="__nav_4">
-          <span class="md-nav__icon md-icon"></span>
-          Decks
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
           
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../decks/" class="md-nav__link">
-        Index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../decks/clojure/" class="md-nav__link">
-        Clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_5" type="checkbox" id="__nav_5" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_5">
-          Cards
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Cards" data-md-level="1">
-        <label class="md-nav__title" for="__nav_5">
-          <span class="md-nav__icon md-icon"></span>
-          Cards
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
           
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cards
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cards
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430141226-life_in_dynamic_typing/" class="md-nav__link">
-        Life In Dynamic Typing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life In Dynamic Typing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430141609-david_nolen/" class="md-nav__link">
-        David Nolen
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    David Nolen
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430153912-ethz/" class="md-nav__link">
-        ETHZ
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETHZ
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430154352-cli_arguments/" class="md-nav__link">
-        CLI Arguments
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Arguments
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430154528-multiple_environment/" class="md-nav__link">
-        Multiple environments
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Environment
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430154647-shadow_cljs/" class="md-nav__link">
-        shadow-cljs
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shadow-cljs
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430155438-mastering_clojure_macro/" class="md-nav__link">
-        Mastering Clojure Macro
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mastering Clojure Macro
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Applied Clojure
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applied Clojure
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Applied Clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applied Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
@@ -508,70 +810,110 @@
       
         <li class="md-nav__item">
   <a href="#collections" class="md-nav__link">
-    Collections
+    <span class="md-ellipsis">
+      
+        Collections
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#processing-sequential-data" class="md-nav__link">
-    Processing Sequential Data.
+    <span class="md-ellipsis">
+      
+        Processing Sequential Data.
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#reference-state-and-mutation" class="md-nav__link">
-    Reference, State and Mutation
+    <span class="md-ellipsis">
+      
+        Reference, State and Mutation
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#use-your-cores" class="md-nav__link">
-    Use your cores
+    <span class="md-ellipsis">
+      
+        Use your cores
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#designing-components" class="md-nav__link">
-    Designing components
+    <span class="md-ellipsis">
+      
+        Designing components
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#compose-your-application" class="md-nav__link">
-    Compose Your Application
+    <span class="md-ellipsis">
+      
+        Compose Your Application
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#testing" class="md-nav__link">
-    Testing
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#thinking-in-clojure" class="md-nav__link">
-    Thinking in Clojure
+    <span class="md-ellipsis">
+      
+        Thinking in Clojure
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#link" class="md-nav__link">
-    Link
+    <span class="md-ellipsis">
+      
+        Link
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#see-also-generated" class="md-nav__link">
-    See also (generated)
+    <span class="md-ellipsis">
+      
+        See also (generated)
+      
+    </span>
   </a>
   
 </li>
@@ -583,822 +925,1691 @@
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430155819-core_async/" class="md-nav__link">
-        core.async
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core.async
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430160432-clojure_for_the_brave_and_the_true/" class="md-nav__link">
-        Clojure for the brave and the true
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure for the brave and the true
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430180442-org_mode/" class="md-nav__link">
-        Org mode
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    org mode
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430190921-design/" class="md-nav__link">
-        Design
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430235013-specs/" class="md-nav__link">
-        Specs
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specs
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200501163355-goals/" class="md-nav__link">
-        Goals
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Goals
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200501201607-quotes/" class="md-nav__link">
-        Quotes
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quotes
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200502122138-simple_made_easy/" class="md-nav__link">
-        Simple Made Easy and Simplicity Matters
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simple Made Easy
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200503165952-materiala/" class="md-nav__link">
-        Materiala
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiala
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200503222619-org_roam_clj/" class="md-nav__link">
-        org-roam-clj
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Org-roam-clj: Org-roam extension with Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504204808-why_clojure/" class="md-nav__link">
-        Why Clojure?
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why Clojure?
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504212017-edn_and_transit/" class="md-nav__link">
-        edn and transit
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    edn and transit
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504213118-effective_programs_10_years_of_clojure/" class="md-nav__link">
-        Effective Programs - 10 years of clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effective Programs - 10 years of clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504213225-rich_hickey/" class="md-nav__link">
-        Rich Hickey
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Hickey
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505093126-multipass/" class="md-nav__link">
-        Multipass
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multipass
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505093245-ansible/" class="md-nav__link">
-        Ansible
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505111243-learning_tips/" class="md-nav__link">
-        Learning tips
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning tips
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505112138-clojure_reducers/" class="md-nav__link">
-        Clojure Reducers
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parallel Programming in Clojure with Reducers
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505112918-nginx/" class="md-nav__link">
-        nginx
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nginx
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505113402-high_performance_clojurescript/" class="md-nav__link">
-        High Performance Clojurescript
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Performance CLJS
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505124708-potemkin/" class="md-nav__link">
-        Potemkin
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Potemkin: some ideas which are almost good
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505124946-clj_toolkit/" class="md-nav__link">
-        clj-toolkit
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure toolkit
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505125105-medley/" class="md-nav__link">
-        medley
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    medley
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505164639-cider/" class="md-nav__link">
-        cider
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cider
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200506224558-enlive/" class="md-nav__link">
-        Enlive
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enlive
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200514104809-clojure_debug/" class="md-nav__link">
-        Clojure Debug
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Debug
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200514114627-tools_deps/" class="md-nav__link">
-        tools.deps
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure tools.deps
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200516171955-generative_testing/" class="md-nav__link">
-        Generative Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generative Testing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200516210112-john_hughes/" class="md-nav__link">
-        John Hughes
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    John Hughes
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200517205339-clojure_zippers/" class="md-nav__link">
-        Clojure Zippers
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Zippers
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200517212936-postmortem/" class="md-nav__link">
-        Postmortem
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Postmortem
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200521223909-computer_science_interview/" class="md-nav__link">
-        Computer Science Interview
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computer Science Interview
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200521232124-cljss/" class="md-nav__link">
-        cljss
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cljss
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200524185034-clojure_functional_programming_principles/" class="md-nav__link">
-        Clojure Functional Programming Principles
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Functional Programming Principles
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../202005291001-starting_scripting_clojure/" class="md-nav__link">
-        Starting Scripting Clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starting Scripting Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200823205222-datascript/" class="md-nav__link">
-        datascript
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datascript
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201003150521-clojurecuda/" class="md-nav__link">
-        ClojureCuda
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClojureCuda
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201003214304-clojurecl/" class="md-nav__link">
-        clojurecl
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clojurecl
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201011155722-jna/" class="md-nav__link">
-        JNA
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JNA
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201012113409-micromaster_statistics_and_data_science/" class="md-nav__link">
-        20201012113409 micromaster statistics and data science
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Micromaster Statistics and Data Science
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning/" class="md-nav__link">
-        20201020215418 micromaster statistics and data science social science and machine learning
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Micromaster Statistics and Data Science: Social Science and Machine Learning
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201129163941-kafka/" class="md-nav__link">
-        Kafka
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kafka
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201220130520-emacs_configuration/" class="md-nav__link">
-        Emacs
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    emacs
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20210131100641-webapp_testing/" class="md-nav__link">
-        Webapp Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web App Testing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20210409170511-clojure_for_data_science/" class="md-nav__link">
-        Clojure Data Science
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure for Data Science
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20211020-clojureclr/" class="md-nav__link">
-        ClojureCLR
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClojureCLR
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20220103-skepticism/" class="md-nav__link">
-        Scientific method
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Method: Skepticism
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20220104113109-how_to_solve_it/" class="md-nav__link">
-        How to Solve It
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Solve it
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20220104115124-bad_science/" class="md-nav__link">
-        Bad Science
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bad Science
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220308142758-tailwindcss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tailwindcss
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220427105143-statistical_traps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical Traps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../continuing_education/" class="md-nav__link">
-        Continuing Education
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuing Education
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../cpp/" class="md-nav__link">
-        C/C++
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C, C++
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../devops/" class="md-nav__link">
-        Docker and Kubernete
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devops
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../general/" class="md-nav__link">
-        General
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Skills
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../python/" class="md-nav__link">
-        Python
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../r_cran/" class="md-nav__link">
-        R
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    R CRAN
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../readings/" class="md-nav__link">
-        Books
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readings
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../unix/" class="md-nav__link">
-        Unix command learning
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UNIX
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../website/" class="md-nav__link">
-        Website \[3/3\]
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1431,70 +2642,110 @@
       
         <li class="md-nav__item">
   <a href="#collections" class="md-nav__link">
-    Collections
+    <span class="md-ellipsis">
+      
+        Collections
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#processing-sequential-data" class="md-nav__link">
-    Processing Sequential Data.
+    <span class="md-ellipsis">
+      
+        Processing Sequential Data.
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#reference-state-and-mutation" class="md-nav__link">
-    Reference, State and Mutation
+    <span class="md-ellipsis">
+      
+        Reference, State and Mutation
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#use-your-cores" class="md-nav__link">
-    Use your cores
+    <span class="md-ellipsis">
+      
+        Use your cores
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#designing-components" class="md-nav__link">
-    Designing components
+    <span class="md-ellipsis">
+      
+        Designing components
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#compose-your-application" class="md-nav__link">
-    Compose Your Application
+    <span class="md-ellipsis">
+      
+        Compose Your Application
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#testing" class="md-nav__link">
-    Testing
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#thinking-in-clojure" class="md-nav__link">
-    Thinking in Clojure
+    <span class="md-ellipsis">
+      
+        Thinking in Clojure
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#link" class="md-nav__link">
-    Link
+    <span class="md-ellipsis">
+      
+        Link
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#see-also-generated" class="md-nav__link">
-    See also (generated)
+    <span class="md-ellipsis">
+      
+        See also (generated)
+      
+    </span>
   </a>
   
 </li>
@@ -1507,90 +2758,89 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
                 
+                  
+
+
 
 <h1 id="applied-clojure">Applied Clojure<a class="headerlink" href="#applied-clojure" title="Permanent link">&para;</a></h1>
 <h2 id="collections">Collections<a class="headerlink" href="#collections" title="Permanent link">&para;</a></h2>
 <p>List (adddition at the head), vectors (addition at the end) and queues
 (FIFO).</p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="k">def </span><span class="nv">new-orders</span> <span class="nv">clojure.lang.PersistentQueue/EMPTY</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="k">def </span><span class="nv">new-orders</span><span class="w"> </span><span class="nv">clojure.lang.PersistentQueue/EMPTY</span><span class="p">)</span>
 </code></pre></div>
 <p>Use <code>transient</code> and <code>persistent!</code> if the transformation is local. The
 library <code>medley</code> from <em>weavejester</em> incorporate useful functions.
-Collection accessing: use keyword first <code>(:key m)</code>, or <code>(m :key)</code> if it
-is certain that <code>m</code> is a map, otherwise if both might be null use
-<code>(get m
-  k)</code>. If possible avoid having a stack of left parentheses such as
-<code>((f)
-  x)</code>. Abuse of <code>select-keys</code> to subset a map. If performance is
-required, we can create custom collection by defining a type and
-implementing the protocol, a custom printing is possible.</p>
-<p>Use records and maps to describe your entities. Maps should be the
-default choice, unless you decide to use protocols and need performance
-for dispatch. Protocols and multimethods are the two ways for
+Collection accessing: use keyword first <code>(:key m)</code>, or <code>(m :key)</code> if it is
+certain that <code>m</code> is a map, otherwise if both might be null use =(get m
+k)=. If possible avoid having a stack of left parentheses such as =((f)
+x)=. Abuse of <code>select-keys</code> to subset a map. If performance is required,
+we can create custom collection by defining a type and implementing the
+protocol, a custom printing is possible.</p>
+<p>Use records and maps to describe your entities. Maps should be the default
+choice, unless you decide to use protocols and need performance for
+dispatch. Protocols and multimethods are the two ways for
 dispatching. Protocols are faster in Clojure, but multimethods are more
 flexible.</p>
 <h2 id="processing-sequential-data">Processing Sequential Data.<a class="headerlink" href="#processing-sequential-data" title="Permanent link">&para;</a></h2>
-<p>We can use <code>map</code>, <code>filter</code>, <code>reduce</code> to process sequence of values, but
-it might not be efficient. Transducers are created to avoid the
-concretion of the data structure.</p>
+<p>We can use <code>map</code>, <code>filter</code>, <code>reduce</code> to process sequence of values, but it
+might not be efficient. Transducers are created to avoid the concretion of
+the data structure.</p>
 <p>A transducer (usually denoted by <code>xf</code> or <code>xform</code>) is a function that
 transform a reducing function into an another reducing function. That is
-<code>xf: f -&gt; g</code> where <code>f</code> and <code>g</code> have signature <code>whatever, input -&gt;
-  whatever</code>. Concrete example of reducing function are <code>conj</code> with
-whatever being a list, <code>+</code> (with whatever being a number, and input a
-number). See <a href="https://clojure.org/reference/transducers">here</a> for more
-details.</p>
+<code>xf: f -&gt; g</code> where <code>f</code> and <code>g</code> have signature =whatever, input -&gt;
+whatever=.  Concrete example of reducing function are <code>conj</code> with whatever
+being a list, <code>+</code> (with whatever being a number, and input a number). See
+<a href="https://clojure.org/reference/transducers">here</a> for more details.</p>
 <p>The trick is you can define map, filter and other operations as reducing
 function (reducing function are used in <code>reduce</code> operations usually). It
-is important to note that reducing function can actually grow the
-whatever (see <code>conj</code>).</p>
+is important to note that reducing function can actually grow the whatever
+(see <code>conj</code>).</p>
 <p>We create them by omitting the <code>coll</code> argument in the typical sequence
-functions, e.g. <code>(map f)</code> yields a transducer. Use the <code>sequence</code>
-function to realize the transducer. The following calls are equal</p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">= </span><span class="p">(</span><span class="nb">map </span><span class="o">#</span><span class="p">(</span><span class="nb">* </span><span class="mi">2</span> <span class="nv">%</span><span class="p">)</span> <span class="p">(</span><span class="nb">range </span><span class="mi">10</span><span class="p">))</span>
-   <span class="p">(</span><span class="nf">sequence</span> <span class="p">(</span><span class="nb">map </span><span class="o">#</span><span class="p">(</span><span class="nb">* </span><span class="mi">2</span> <span class="nv">%</span><span class="p">))</span> <span class="p">(</span><span class="nb">range </span><span class="mi">10</span><span class="p">)))</span>
+functions, e.g. <code>(map f)</code> yields a transducer. Use the <code>sequence</code> function
+to realize the transducer. The following calls are equal</p>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">= </span><span class="p">(</span><span class="nb">map </span><span class="o">#</span><span class="p">(</span><span class="nb">* </span><span class="mi">2</span><span class="w"> </span><span class="nv">%</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">range </span><span class="mi">10</span><span class="p">))</span>
+<span class="w">   </span><span class="p">(</span><span class="nf">sequence</span><span class="w"> </span><span class="p">(</span><span class="nb">map </span><span class="o">#</span><span class="p">(</span><span class="nb">* </span><span class="mi">2</span><span class="w"> </span><span class="nv">%</span><span class="p">))</span><span class="w"> </span><span class="p">(</span><span class="nb">range </span><span class="mi">10</span><span class="p">)))</span>
 </code></pre></div>
 <p>If we need eagerness we could use <code>into</code></p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">into </span><span class="p">[]</span> <span class="p">(</span><span class="nb">map </span><span class="o">#</span><span class="p">(</span><span class="nb">* </span><span class="mi">2</span> <span class="nv">%</span><span class="p">))</span> <span class="p">(</span><span class="nb">range </span><span class="mi">10</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">into </span><span class="p">[]</span><span class="w"> </span><span class="p">(</span><span class="nb">map </span><span class="o">#</span><span class="p">(</span><span class="nb">* </span><span class="mi">2</span><span class="w"> </span><span class="nv">%</span><span class="p">))</span><span class="w"> </span><span class="p">(</span><span class="nb">range </span><span class="mi">10</span><span class="p">))</span>
 </code></pre></div>
 <p>The benefit of transducer is intermediate values are not allocated and
 there is a decoupling of the transformations with the reducer (reducing
 function and reducible collection). They are also polymorphic. We can
 compose transducers and reduction with <code>transduce</code></p>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="k">def </span><span class="nv">moons-transform</span>
-  <span class="p">(</span><span class="nb">comp </span><span class="p">(</span><span class="nb">filter </span><span class="nv">planet?</span><span class="p">)</span> <span class="p">(</span><span class="nb">map </span><span class="ss">:moons</span><span class="p">)))</span>
+<span class="w">  </span><span class="p">(</span><span class="nb">comp </span><span class="p">(</span><span class="nb">filter </span><span class="nv">planet?</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nb">map </span><span class="ss">:moons</span><span class="p">)))</span>
 
-<span class="p">(</span><span class="kd">defn </span><span class="nv">total-moons</span> <span class="p">[</span><span class="nv">entities</span><span class="p">]</span>
-  <span class="p">(</span><span class="nf">transduce</span> <span class="nv">moons-transform</span> <span class="nb">+ </span><span class="mi">0</span> <span class="nv">entities</span><span class="p">))</span>
+<span class="p">(</span><span class="kd">defn </span><span class="nv">total-moons</span><span class="w"> </span><span class="p">[</span><span class="nv">entities</span><span class="p">]</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">transduce</span><span class="w"> </span><span class="nv">moons-transform</span><span class="w"> </span><span class="nb">+ </span><span class="mi">0</span><span class="w"> </span><span class="nv">entities</span><span class="p">))</span>
 </code></pre></div>
-<p>See <a href="http://elbenshira.com/blog/understanding-transducers/">understanding
-transducers</a> for
-more details.</p>
+<p>See <a href="http://elbenshira.com/blog/understanding-transducers/">understanding transducers</a> for more details.</p>
 <p>Duplicate removal with <code>distinct</code> and <code>dedupe</code> (only remove subsequent
-duplicate and safer for large input). Use <code>mapcat</code> instead of <code>(-&gt; map
-  flatten)</code>.</p>
+duplicate and safer for large input). Use <code>mapcat</code> instead of =(-&gt; map
+flatten)=.</p>
 <h2 id="reference-state-and-mutation">Reference, State and Mutation<a class="headerlink" href="#reference-state-and-mutation" title="Permanent link">&para;</a></h2>
-<p>Identity and state are two distinct notions. An identity is a sequence
-of immutable values, and the state is the actual value of an identity at
-a certain point of time. The challenge is to always display a single
-valid value to all the observer at the same time. There are two types of
+<p>Identity and state are two distinct notions. An identity is a sequence of
+immutable values, and the state is the actual value of an identity at a
+certain point of time. The challenge is to always display a single valid
+value to all the observer at the same time.  There are two types of
 successions (mutation): atomic and transactions. An atomic transaction
-only cares about the change happening to the identity itself and not
-about the coordination of other identity. Transactional ensure that
-either all changes or none are performed.</p>
+only cares about the change happening to the identity itself and not about
+the coordination of other identity. Transactional ensure that either all
+changes or none are performed.</p>
 <p>There are two states: program and runtime states. Program state is
-concerned with mutation in the problem domain, whereas runtime
-facilitate the software's execution (e.g. connections to databases or
-network, config files). Runtime state is often unavoidable whereas
-program state should be minimized and access through API with curated
-methods rather than directly.</p>
+concerned with mutation in the problem domain, whereas runtime facilitate
+the software's execution (e.g. connections to databases or network, config
+files). Runtime state is often unavoidable whereas program state should be
+minimized and access through API with curated methods rather than
+directly.</p>
 <p>For managing change, we should <em>build just enough</em> to ensure the
-application's needs are met. Every side effect and mutable reference
-slows you down.</p>
+application's needs are met. Every side effect and mutable reference slows
+you down.</p>
 <p>We should be responsible over our functions (make them pure) and make
 choices about what need to be managed. State is a series of snapshots of
 values (data) which allows to act responsibly when considering the
@@ -1602,28 +2852,27 @@ mutable references.</p>
 asynchronously and retrieve the result (<code>future</code> and <code>promise</code>).</p>
 <p>Tasks and workers for long lived task-oriented concurrency. We can also
 use <code>reducers</code> and <code>core.async</code> (with <em>channels</em> and <em>go blocks</em>).</p>
-<p>For agents, use <code>send</code> for computational tasks and won't block for I/O
-and <code>send-off</code> for updates that might block for an arbitrary time
-(thread pool will grow accordingly). The advantage is <code>agent</code> can
-maintain state compared to <code>future</code>.</p>
+<p>For agents, use <code>send</code> for computational tasks and won't block for I/O and
+<code>send-off</code> for updates that might block for an arbitrary time (thread pool
+will grow accordingly). The advantage is <code>agent</code> can maintain state
+compared to <code>future</code>.</p>
 <p>Use <code>deref</code> or <code>@</code> for retrieving back the value of a <code>future</code> or
 <code>promise</code>. Promise are used to returns several values from a <code>future</code>
-block. Use <code>realized?</code> to check if a <code>promise</code> is available, otherwise
-it will block. The <code>deref</code> function with an additional argument can
-force timeout.</p>
-<p>Use Java queues and workers for task oriented programs. This is for
-coarse grained task parallelism. <code>Queues</code>, <code>threads</code> and <code>executors</code> are
-the tools from Java to perform a queue of incoming work or requests.</p>
+block. Use <code>realized?</code> to check if a <code>promise</code> is available, otherwise it
+will block. The <code>deref</code> function with an additional argument can force
+timeout.</p>
+<p>Use Java queues and workers for task oriented programs. This is for coarse
+grained task parallelism. <code>Queues</code>, <code>threads</code> and <code>executors</code> are the
+tools from Java to perform a queue of incoming work or requests.</p>
 <p>For fine-grained parallelism The <code>pmap</code> function can be used for easy
 parallelism, but the overhead might be consequential. The
 <code>clojure.core.reducer</code> library is the solution for parallelism
-[fine-grained operations and memory efficient]. A reducer is
-<em>reducible collection</em> combined with a <em>reducing function</em>. <code>fold</code> is
-used to perform the reduction [only vectors and maps can be folded in
-parallel, but the serial version can be faster thanks to avoiding
-intermediary values]. A <code>reducer</code> splits the data into partition,
-reduce the elements and then combine them. The reduce and the combine
-functions can hence be different.</p>
+[fine-grained operations and memory efficient]. A reducer is /reducible
+collection/ combined with a <em>reducing function</em>. <code>fold</code> is used to perform
+the reduction [only vectors and maps can be folded in parallel, but the
+serial version can be faster thanks to avoiding intermediary values]. A
+<code>reducer</code> splits the data into partition, reduce the elements and then
+combine them. The reduce and the combine functions can hence be different.</p>
 <p>Concurrency (design the program as a set of concurrent threads of
 execution) we can use <code>core.async</code>.</p>
 <p>Channels come in unbuffered, fixed buffered, dropping (discard new data)
@@ -1633,117 +2882,110 @@ value for saying the channel is closed). The important operations are
 <code>put</code> and <code>take</code>. A full channel (once the buffer is complete) blocks a
 thread if no process other process is the other end of the channel to
 <code>take</code> the value sent by <code>put</code>. Backpressure is the efffect that fixed
-sized buffers creates by making the producers block when trying to add
-to a full queue. Traditionally channels are used in <code>go block</code>.</p>
+sized buffers creates by making the producers block when trying to add to
+a full queue. Traditionally channels are used in <code>go block</code>.</p>
 <p>In the Communicating Sequential Processes (CSP), process belongs to a
-thread pool and are <em>parked</em> when not blocked by a channel operation
-(<code>&gt;!</code> or <code>&lt;!</code>). <code>Go blocks</code> are great for building pipelines of data
+thread pool and are <em>parked</em> when not blocked by a channel operation (<code>&gt;!</code>
+or <code>&lt;!</code>). <code>Go blocks</code> are great for building pipelines of data
 transformation.</p>
 <p><code>core.async/pipelines</code> gives up the raw performance of fine-grained data
-parallelism but yield a more flexible architecture. The function moves
-the value from input to output channel with parallel transducer
-execution.</p>
+parallelism but yield a more flexible architecture. The function moves the
+value from input to output channel with parallel transducer execution.</p>
 <p>Next step is to break a growing system into pieces using concurrency.</p>
 <h2 id="designing-components">Designing components<a class="headerlink" href="#designing-components" title="Permanent link">&para;</a></h2>
-<p>Use of channels, better to receive and provide channels for interface.
-In <code>core.async</code>, a single <code>go</code> block is to call the body of the <code>go</code>
-block <em>once</em> asynchronously, while <code>go-loop</code> is intended for looping,
-unless we close the channel. <code>go</code> blocks return a channel, which can be
-used for pedestal.</p>
-<p>A good design is to split an API layer and implementation layer with a
-record.</p>
-<p>As for <code>core.async</code>, there are three additional concept for channels
-that are useful: pipeline, fan-in and fan-out. In a system, pipelines
-link an output channel to an input channel (acting like as a conveyor
-belt) and can possibly transform its input values with a transducer
-(async, sync, blocking). The <code>pipe</code> function should be used when no
-transformation.</p>
-<p>Fan-in channels gather the input of several channels and provide a
-single output channel. <code>merge</code> is a simple way to merge all the incoming
-channels into a single output channels, but it can't be modified after
-creation.</p>
-<p>The <code>mix</code> (for audio mix) function with its functions <code>admix/unmix</code>
-allows channel to participate in the mix. Users can <code>toggle</code> options for
-each input channel: <code>:pause</code> (no consumption nor inclusion in output
-channel), <code>:mute</code> (consumption but no inclusion), <code>:solo</code> ( if true,
-only solo-ed channels in output channel mix, <code>:pause</code> and <code>:mute</code>
-ignored if this is the case).</p>
+<p>Use of channels, better to receive and provide channels for interface.  In
+<code>core.async</code>, a single <code>go</code> block is to call the body of the <code>go</code> block
+<em>once</em> asynchronously, while <code>go-loop</code> is intended for looping, unless we
+close the channel. <code>go</code> blocks return a channel, which can be used for
+pedestal.</p>
+<p>A good design is to split an API layer and implementation layer with a record.</p>
+<p>As for <code>core.async</code>, there are three additional concept for channels that
+are useful: pipeline, fan-in and fan-out. In a system, pipelines link an
+output channel to an input channel (acting like as a conveyor belt) and
+can possibly transform its input values with a transducer (async, sync,
+blocking). The <code>pipe</code> function should be used when no transformation.</p>
+<p>Fan-in channels gather the input of several channels and provide a single
+output channel. <code>merge</code> is a simple way to merge all the incoming channels
+into a single output channels, but it can't be modified after creation.</p>
+<p>The <code>mix</code> (for audio mix) function with its functions <code>admix/unmix</code> allows
+channel to participate in the mix. Users can <code>toggle</code> options for each
+input channel: <code>:pause</code> (no consumption nor inclusion in output channel),
+<code>:mute</code> (consumption but no inclusion), <code>:solo</code> ( if true, only solo-ed
+channels in output channel mix, <code>:pause</code> and <code>:mute</code> ignored if this is
+the case).</p>
 <p>Fan-out have three ways: <code>mult</code>, <code>pub/sub</code>, <code>split</code>.</p>
 <p>The <code>mult</code> abstraction is multiply traffic from the input channel into
-multiple output channels. Output channels (with different blocking
-policy) can participate in the connection with <code>tap/untap</code> (if a tap is
-closed, it is removed from the <code>mult</code>). All the receiving channels must
-accept a value from the <code>mult</code> before the <code>mult</code> can move on to the next
+multiple output channels. Output channels (with different blocking policy)
+can participate in the connection with <code>tap/untap</code> (if a tap is closed, it
+is removed from the <code>mult</code>). All the receiving channels must accept a
+value from the <code>mult</code> before the <code>mult</code> can move on to the next
 value. This is where alternative buffering strategy are useful.</p>
 <p>The <code>pub/sub</code> allows to distribute the traffic through a partition
-function and subscribers can inform to which partition value they want
-to lisen to.</p>
+function and subscribers can inform to which partition value they want to
+lisen to.</p>
 <p><code>split</code> divides the traffic two channels based on a truthiness of a
 predicate. <code>split</code> is actually a <code>pub/sub</code> with a partition function
 providing only <code>truthy/falsy</code>.</p>
 <h2 id="compose-your-application">Compose Your Application<a class="headerlink" href="#compose-your-application" title="Permanent link">&para;</a></h2>
-<p>Taking things apart: usualy some portion of the code will work on the
-same data, or have the data has a common scope or lifetime, likelihehood
-of change from external requirement is similar are resource needed. If
-code is reusable when configured differently in more than one context,
-then it is a component.</p>
+<p>Taking things apart: usualy some portion of the code will work on the same
+data, or have the data has a common scope or lifetime, likelihehood of
+change from external requirement is similar are resource needed. If code
+is reusable when configured differently in more than one context, then it
+is a component.</p>
 <p>Component should communicate with channels, but in order to set up the
 system correctly, we need something to orchestrate it. Several library
 exist, the book recommends <code>Component</code>, but it has been super-seeded by
-<a href="https://github.com/weavejester/integrant">integrant</a>. An example can be
-found here
-<a href="https://github.com/dawran6/reitit/tree/integrant-example/examples/ring-integrant">reitit/integrant</a>.</p>
+<a href="https://github.com/weavejester/integrant">integrant</a>. An example can be found here <a href="https://github.com/dawran6/reitit/tree/integrant-example/examples/ring-integrant">reitit/integrant</a>.</p>
 <p>Environment variable also should exist with different settings. The
 solution in the book are a bit old. Environ still seems to be good on
 clojure (jvm).</p>
 <h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
 <p>There are three ways to create tests in clojure: repl, example based,
 generative testing (properties check).</p>
-<p>With REPL driven development, the example used for development are
-stored in a file (these are candidates for examples).</p>
-<p>For example based, there is the <code>expectations</code> library and the following
-snippets</p>
-<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">deftest</span> <span class="nv">test-range-are</span>
-  <span class="p">(</span><span class="nf">testing</span> <span class="s">&quot;Testing range(endIndex)&quot;</span>
-    <span class="p">(</span><span class="nf">are</span> <span class="p">[</span><span class="nv">expected</span> <span class="nv">endIndex</span>
-          <span class="p">(</span><span class="nb">= </span><span class="p">(</span><span class="nb">range </span><span class="nv">endIndex</span><span class="p">)</span> <span class="nv">expected</span><span class="p">)</span>
-          <span class="o">&#39;</span><span class="p">(</span><span class="mi">0</span> <span class="mi">1</span> <span class="mi">2</span> <span class="mi">3</span> <span class="mi">4</span><span class="p">)</span> <span class="mi">5</span>
-          <span class="o">&#39;</span><span class="p">()</span> <span class="mi">0</span><span class="p">])))</span>
+<p>With REPL driven development, the example used for development are stored
+in a file (these are candidates for examples).</p>
+<p>For example based, there is the <code>expectations</code> library and the following snippets</p>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nf">deftest</span><span class="w"> </span><span class="nv">test-range-are</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">testing</span><span class="w"> </span><span class="s">"Testing range(endIndex)"</span>
+<span class="w">    </span><span class="p">(</span><span class="nf">are</span><span class="w"> </span><span class="p">[</span><span class="nv">expected</span><span class="w"> </span><span class="nv">endIndex</span>
+<span class="w">          </span><span class="p">(</span><span class="nb">= </span><span class="p">(</span><span class="nb">range </span><span class="nv">endIndex</span><span class="p">)</span><span class="w"> </span><span class="nv">expected</span><span class="p">)</span>
+<span class="w">          </span><span class="o">'</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">          </span><span class="o">'</span><span class="p">()</span><span class="w"> </span><span class="mi">0</span><span class="p">])))</span>
 </code></pre></div>
 <p>Generative testing using</p>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="kd">ns </span><span class="nv">generative-testing.core</span>
-  <span class="p">(</span><span class="ss">:require</span> <span class="p">[</span><span class="nv">clojure.test.check</span> <span class="ss">:as</span> <span class="nv">tc</span><span class="p">]</span>
-            <span class="p">[</span><span class="nv">clojure.test.check.generators</span> <span class="ss">:as</span> <span class="nv">gen</span><span class="p">]</span>
-            <span class="p">[</span><span class="nv">clojure.test.check.properties</span> <span class="ss">:as</span> <span class="nv">prop</span><span class="p">]))</span>
+<span class="w">  </span><span class="p">(</span><span class="ss">:require</span><span class="w"> </span><span class="p">[</span><span class="nv">clojure.test.check</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">tc</span><span class="p">]</span>
+<span class="w">            </span><span class="p">[</span><span class="nv">clojure.test.check.generators</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">gen</span><span class="p">]</span>
+<span class="w">            </span><span class="p">[</span><span class="nv">clojure.test.check.properties</span><span class="w"> </span><span class="ss">:as</span><span class="w"> </span><span class="nv">prop</span><span class="p">]))</span>
 </code></pre></div>
 <p>I think nowadays we would use spec for it.</p>
 <blockquote>
-<p>We are looking for <em>invariants</em> – properties that are always true.
-[…] mathematical laws, relationships between inputs and outputs,
-round-trip or complementing functions, and comparing action effects.</p>
-<p>Properties like identity, associativity, commutativity and idempotency
-are an excellent place to start.</p>
+<p>We are looking for <em>invariants</em> -- properties that are always true. [...]
+mathematical laws, relationships between inputs and outputs, round-trip or
+complementing functions, and comparing action effects.</p>
+<p>Properties like identity, associativity, commutativity and idempotency are
+an excellent place to start.</p>
 </blockquote>
-<p>Invariants are important because they reduce the number of case your
-code must consider.</p>
+<p>Invariants are important because they reduce the number of case your code
+must consider.</p>
 <h2 id="thinking-in-clojure">Thinking in Clojure<a class="headerlink" href="#thinking-in-clojure" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
-<p>Make Reasoned Choices: always compare trade-off of solutions
-    (benefits and costs). <em>Think first, then do</em>. Careful treatment of
-    decisions and weighed trade-off to fully understand the
-    consequences.</p>
+<p>Make Reasoned Choices: always compare trade-off of solutions (benefits
+    and costs). <em>Think first, then do</em>. Careful treatment of decisions and
+    weighed trade-off to fully understand the consequences.</p>
 </li>
 <li>
-<p>Be Reasonable: code with clearly expressed intent, limited side
-    effects, neatly separated concerns, and unambiguous naming. Simple.</p>
+<p>Be Reasonable: code with clearly expressed intent, limited side effects,
+    neatly separated concerns, and unambiguous naming. Simple.</p>
 </li>
 <li>
-<p>Keep It Simple: Keep distinct concern as distinct as possible and
-    avoid entangling concepts with other concepts.</p>
+<p>Keep It Simple: Keep distinct concern as distinct as possible and avoid
+    entangling concepts with other concepts.</p>
 <p>The code can be reasoned about, test and implemented without any
 incidental complexity.</p>
-<p>Entities are simplest when distinct and composable.</p>
+<p>Entities are simplest when distinct and
+composable.</p>
 <p>Domain functions avoid complexity by avoiding side effects and
 concerning themselves only with entities in their domain.</p>
 </li>
@@ -1753,82 +2995,67 @@ concerning themselves only with entities in their domain.</p>
 <li>
 <p>Compose: compose component, and evaluate your code composability by
     using it from another component.</p>
-<p>Results will be a set of tidy interfaces to distinct independent
-subsystems with clear communication channels. With a stable
-interface, a component can grow easily and adapt quickly.</p>
+<p>Results will be a set of tidy interfaces to distinct independent subsystems
+with clear communication channels. With a stable interface, a component
+can grow easily and adapt quickly.</p>
 </li>
 <li>
-<p>Be Precise: avoid ambiguity and communicate clearly with others and
-    your future self. Entities typify one concept. Functions effect a
-    single transformation. Queries ask simple questions and return
-    unambiguous results.</p>
+<p>Be Precise: avoid ambiguity and communicate clearly with others and your
+    future self. Entities typify one concept. Functions effect a single
+    transformation. Queries ask simple questions and return unambiguous
+    results.</p>
 </li>
 <li>
-<p>Use What Works: look for working libraries, solution in other
-    languages or papers.</p>
+<p>Use What Works: look for working libraries, solution in other languages
+    or papers.</p>
 </li>
 </ul>
 <h2 id="link">Link<a class="headerlink" href="#link" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
-<p><a href="https://pragprog.com/book/vmclojeco/clojure-applied">Clojure
-    Applied</a></p>
+<p><a href="https://pragprog.com/book/vmclojeco/clojure-applied">Clojure Applied</a></p>
 </li>
 <li>
-<p>tags :: <a href="./id:9336fa0f-85f3-4943-b374-6ca2f01ee0f8">clj</a>
-    <a href="./id:843bd7e1-7106-4c45-ba46-fd2691b349b6">core-async</a>
-    <a href="./id:f65785b4-b6c7-48bf-b53f-046512a74952">design</a></p>
+<p><strong>tags</strong>: <a href="../../decks/clojure/">clj</a> <a href="../20200430155819-core_async/">core-async</a> <a href="../20200430190921-design/">design</a></p>
 </li>
 </ul>
 <h2 id="see-also-generated">See also (generated)<a class="headerlink" href="#see-also-generated" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../decks/clojure/">Clojure</a></li>
+<li><a href="../../decks/clojure/">Clojure</a> <em>(similarity: 0.92)</em></li>
 <li><a href="../20200430190921-design/">Design</a></li>
+<li><a href="../20200516171955-generative_testing/">Generative Testing</a></li>
+<li><a href="../20200505112138-clojure_reducers/">Parallel Programming in Clojure with Reducers</a> <em>(similarity: 0.91)</em></li>
+<li><a href="../20200502122138-simple_made_easy/">Simple Made Easy</a></li>
+<li><a href="../20200430160432-clojure_for_the_brave_and_the_true/">Clojure for the brave and the true</a> <em>(similar: 0.93)</em></li>
+<li><a href="../20200430155819-core_async/">core.async</a> <em>(similar: 0.91)</em></li>
+<li><a href="../20200524185034-clojure_functional_programming_principles/">Clojure Functional Programming Principles</a> <em>(similar: 0.91)</em></li>
 </ul>
 
-              
-            </article>
-          </div>
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
         <footer class="md-footer">
-  
-    <nav class="md-footer__inner md-grid" aria-label="Footer">
-      
-        
-        <a href="../20200430155438-mastering_clojure_macro/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Mastering Clojure Macro" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              Mastering Clojure Macro
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../20200430155819-core_async/" class="md-footer__link md-footer__link--next" aria-label="Next: core.async" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              core.async
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -1854,10 +3081,15 @@ interface, a component can grow easily and adapt quickly.</p>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "../..", "features": [], "translations": {"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "search": "../../assets/javascripts/workers/search.361d90f1.min.js"}</script>
     
     
-      <script src="../../assets/javascripts/bundle.289a2a4b.min.js"></script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
       

@@ -232,8 +232,8 @@ function as a *generator*. Read `test.check.generator` for more [details](https:
 
 ## See also (generated)
 
-- [Applied Clojure](../cards/20200430155637-applied_clojure.md)
-- [core.async](../cards/20200430155819-core_async.md)
+- [Applied Clojure](../cards/20200430155637-applied_clojure.md) *(similarity: 0.92)*
+- [core.async](../cards/20200430155819-core_async.md) *(similarity: 0.92)*
 - [Home for ideas for my Zettelkasten](../README.md)
 - [Life In Dynamic Typing](../cards/20200430141226-life_in_dynamic_typing.md)
 - [Mastering Clojure Macro](../cards/20200430155438-mastering_clojure_macro.md)
@@ -241,4 +241,6 @@ function as a *generator*. Read `test.check.generator` for more [details](https:
 - [Quotes](../cards/20200501201607-quotes.md)
 - [shadow-cljs](../cards/20200430154647-shadow_cljs.md)
 - [Specs](../cards/20200430235013-specs.md)
-- [Why Clojure?](../cards/20200504204808-why_clojure.md)
+- [Why Clojure?](../cards/20200504204808-why_clojure.md) *(similarity: 0.91)*
+- [Clojure for the brave and the true](../cards/20200430160432-clojure_for_the_brave_and_the_true.md) *(similar: 0.92)*
+- [Clojure Functional Programming Principles](../cards/20200524185034-clojure_functional_programming_principles.md) *(similar: 0.91)*

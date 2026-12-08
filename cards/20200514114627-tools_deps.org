@@ -26,4 +26,8 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
-   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.90)
+   - [[file:20200430154352-cli_arguments.org][CLI Arguments]] (similar: 0.88)
+   - [[file:20200503165952-materiala.org][Materiala]] (similar: 0.88)
+   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]] (similar: 0.87)
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.87)

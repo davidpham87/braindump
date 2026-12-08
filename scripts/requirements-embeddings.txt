@@ -1,0 +1,14 @@
+numpy
+onnxruntime
+tokenizers
+huggingface_hub
+scikit-learn
+scipy
+umap-learn
+brotli
+zstandard
+
+# Optional PyTorch / SentenceTransformers backend for google/embeddinggemma-2
+# sentence-transformers>=6.1.0
+# transformers>=5.18.0
+# torch

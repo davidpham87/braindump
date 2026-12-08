@@ -11,3 +11,12 @@
 ** Data Science
    - [[id:0bf90cbd-1b4b-4031-89d8-c2b29084f042][Micromaster Statistics and Data Science]]
    - [[id:4d2bd4c5-4c14-4a8a-b113-c5c5c96d7495][Micromaster Statistics and Data Science: Social Science and Machine Learning]]
+
+
+** See also (generated)
+
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.89)
+   - [[file:../cards/20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.87)
+   - [[file:../cards/20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.86)
+   - [[file:../cards/20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.86)
+   - [[file:../cards/continuing_education.org][Continuing Education]] (similar: 0.86)

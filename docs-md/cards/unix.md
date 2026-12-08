@@ -18,3 +18,11 @@ id: ad215bf7-b067-41f4-8593-d59351e8a87d
     `{} \;` for the place holder of the find results.
 - [ ] Grep
 - [ ] cron (scheduling).
+
+## See also (generated)
+
+- [General Skills](general.md) *(similar: 0.83)*
+- [emacs](20201220130520-emacs_configuration.md) *(similar: 0.80)*
+- [org mode](20200430180442-org_mode.md) *(similar: 0.80)*
+- [CLI Arguments](20200430154352-cli_arguments.md) *(similar: 0.80)*
+- [Website](website.md) *(similar: 0.80)*

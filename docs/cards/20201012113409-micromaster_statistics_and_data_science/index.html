@@ -8,37 +8,48 @@
       
       
       
+      
+        <link rel="prev" href="../20201011155722-jna/">
+      
+      
+        <link rel="next" href="../20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.2.3, mkdocs-material-8.1.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>20201012113409 micromaster statistics and data science - David's Brain Dump</title>
+        <title>Micromaster Statistics and Data Science - David's Brain Dump</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.bb3983ee.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.e6a45f82.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#ef5552">
-        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
       
     
     
-    
       
+        
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=:300,400,400i,700%7CSource+Sans+Pro&display=fallback">
-        <style>:root{--md-text-font:"";--md-code-font:"Source Sans Pro"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CSource+Sans+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Source Sans Pro"}</style>
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -52,9 +63,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="red" data-md-color-accent="">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="indigo">
   
-    
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -62,7 +72,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#see-also-generated" class="md-skip">
+        <a href="#partitions" class="md-skip">
           Skip to content
         </a>
       
@@ -74,7 +84,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="David&#39;s Brain Dump" class="md-header__button md-logo" aria-label="David's Brain Dump" data-md-component="logo">
       
@@ -82,7 +94,8 @@
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -94,47 +107,57 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              20201012113409 micromaster statistics and data science
+              Micromaster Statistics and Data Science
             
           </span>
         </div>
       </div>
     </div>
     
+      
     
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
   </nav>
@@ -159,6 +182,7 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="David&#39;s Brain Dump" class="md-nav__button md-logo" aria-label="David's Brain Dump" data-md-component="logo">
@@ -173,14 +197,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
-        Why?
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home for ideas for my Zettelkasten
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -188,14 +224,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../todo/" class="md-nav__link">
-        TOOD List
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TODO
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -203,850 +251,1664 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          Blog
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Blog" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          Blog
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
           
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../blog/20200502171331-first_blog_ticket/" class="md-nav__link">
-        First blog ticket
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First blog ticket
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../blog/20210329211501-clojure_how_to_get_started/" class="md-nav__link">
-        How to get started
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure - How to get started
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../blog/20220103-how_i_solve_problems/" class="md-nav__link">
-        Methods to Solve Real Life Problems
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem Solving
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_4">
-          Decks
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Decks" data-md-level="1">
-        <label class="md-nav__title" for="__nav_4">
-          <span class="md-nav__icon md-icon"></span>
-          Decks
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
           
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../decks/" class="md-nav__link">
-        Index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../decks/clojure/" class="md-nav__link">
-        Clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_5" type="checkbox" id="__nav_5" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_5">
-          Cards
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Cards" data-md-level="1">
-        <label class="md-nav__title" for="__nav_5">
-          <span class="md-nav__icon md-icon"></span>
-          Cards
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
           
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cards
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cards
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430141226-life_in_dynamic_typing/" class="md-nav__link">
-        Life In Dynamic Typing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life In Dynamic Typing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430141609-david_nolen/" class="md-nav__link">
-        David Nolen
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    David Nolen
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430153912-ethz/" class="md-nav__link">
-        ETHZ
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETHZ
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430154352-cli_arguments/" class="md-nav__link">
-        CLI Arguments
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Arguments
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430154528-multiple_environment/" class="md-nav__link">
-        Multiple environments
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Environment
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430154647-shadow_cljs/" class="md-nav__link">
-        shadow-cljs
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shadow-cljs
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430155438-mastering_clojure_macro/" class="md-nav__link">
-        Mastering Clojure Macro
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mastering Clojure Macro
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430155637-applied_clojure/" class="md-nav__link">
-        Applied Clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applied Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430155819-core_async/" class="md-nav__link">
-        core.async
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core.async
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430160432-clojure_for_the_brave_and_the_true/" class="md-nav__link">
-        Clojure for the brave and the true
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure for the brave and the true
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430180442-org_mode/" class="md-nav__link">
-        Org mode
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    org mode
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430190921-design/" class="md-nav__link">
-        Design
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200430235013-specs/" class="md-nav__link">
-        Specs
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specs
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200501163355-goals/" class="md-nav__link">
-        Goals
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Goals
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200501201607-quotes/" class="md-nav__link">
-        Quotes
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quotes
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200502122138-simple_made_easy/" class="md-nav__link">
-        Simple Made Easy and Simplicity Matters
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simple Made Easy
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200503165952-materiala/" class="md-nav__link">
-        Materiala
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiala
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200503222619-org_roam_clj/" class="md-nav__link">
-        org-roam-clj
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Org-roam-clj: Org-roam extension with Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504204808-why_clojure/" class="md-nav__link">
-        Why Clojure?
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why Clojure?
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504212017-edn_and_transit/" class="md-nav__link">
-        edn and transit
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    edn and transit
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504213118-effective_programs_10_years_of_clojure/" class="md-nav__link">
-        Effective Programs - 10 years of clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effective Programs - 10 years of clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200504213225-rich_hickey/" class="md-nav__link">
-        Rich Hickey
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Hickey
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505093126-multipass/" class="md-nav__link">
-        Multipass
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multipass
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505093245-ansible/" class="md-nav__link">
-        Ansible
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505111243-learning_tips/" class="md-nav__link">
-        Learning tips
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning tips
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505112138-clojure_reducers/" class="md-nav__link">
-        Clojure Reducers
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parallel Programming in Clojure with Reducers
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505112918-nginx/" class="md-nav__link">
-        nginx
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nginx
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505113402-high_performance_clojurescript/" class="md-nav__link">
-        High Performance Clojurescript
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Performance CLJS
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505124708-potemkin/" class="md-nav__link">
-        Potemkin
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Potemkin: some ideas which are almost good
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505124946-clj_toolkit/" class="md-nav__link">
-        clj-toolkit
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure toolkit
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505125105-medley/" class="md-nav__link">
-        medley
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    medley
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200505164639-cider/" class="md-nav__link">
-        cider
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cider
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200506224558-enlive/" class="md-nav__link">
-        Enlive
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enlive
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200514104809-clojure_debug/" class="md-nav__link">
-        Clojure Debug
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Debug
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200514114627-tools_deps/" class="md-nav__link">
-        tools.deps
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure tools.deps
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200516171955-generative_testing/" class="md-nav__link">
-        Generative Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generative Testing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200516210112-john_hughes/" class="md-nav__link">
-        John Hughes
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    John Hughes
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200517205339-clojure_zippers/" class="md-nav__link">
-        Clojure Zippers
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Zippers
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200517212936-postmortem/" class="md-nav__link">
-        Postmortem
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Postmortem
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200521223909-computer_science_interview/" class="md-nav__link">
-        Computer Science Interview
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computer Science Interview
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200521232124-cljss/" class="md-nav__link">
-        cljss
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cljss
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200524185034-clojure_functional_programming_principles/" class="md-nav__link">
-        Clojure Functional Programming Principles
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Functional Programming Principles
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../202005291001-starting_scripting_clojure/" class="md-nav__link">
-        Starting Scripting Clojure
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starting Scripting Clojure
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20200823205222-datascript/" class="md-nav__link">
-        datascript
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datascript
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201003150521-clojurecuda/" class="md-nav__link">
-        ClojureCuda
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClojureCuda
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201003214304-clojurecl/" class="md-nav__link">
-        clojurecl
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clojurecl
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201011155722-jna/" class="md-nav__link">
-        JNA
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JNA
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          20201012113409 micromaster statistics and data science
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Micromaster Statistics and Data Science
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        20201012113409 micromaster statistics and data science
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Micromaster Statistics and Data Science
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
@@ -1063,8 +1925,265 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#partitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partitions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expectation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expectation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conditional-pmf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional PMF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markov-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markov-chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inequalities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inequalities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convergence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#laws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laws
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sum-of-rv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sum of RV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bayesian-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bayesian Inference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classical-statistical-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classical Statistical Inference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaussian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaussian
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statistical-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delta-deltadelta-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delta \Delta\Delta method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hypothesis-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypothesis testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-of-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods of estimation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asymptotic-normality-of-the-mle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asymptotic normality of the MLE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-of-moments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods of Moments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#m-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M-estimation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hypothesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypothesis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#see-also-generated" class="md-nav__link">
-    See also (generated)
+    <span class="md-ellipsis">
+      
+        See also (generated)
+      
+    </span>
   </a>
   
 </li>
@@ -1076,262 +2195,571 @@
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning/" class="md-nav__link">
-        20201020215418 micromaster statistics and data science social science and machine learning
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Micromaster Statistics and Data Science: Social Science and Machine Learning
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201129163941-kafka/" class="md-nav__link">
-        Kafka
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kafka
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20201220130520-emacs_configuration/" class="md-nav__link">
-        Emacs
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    emacs
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20210131100641-webapp_testing/" class="md-nav__link">
-        Webapp Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web App Testing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20210409170511-clojure_for_data_science/" class="md-nav__link">
-        Clojure Data Science
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure for Data Science
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20211020-clojureclr/" class="md-nav__link">
-        ClojureCLR
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClojureCLR
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20220103-skepticism/" class="md-nav__link">
-        Scientific method
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Method: Skepticism
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20220104113109-how_to_solve_it/" class="md-nav__link">
-        How to Solve It
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Solve it
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../20220104115124-bad_science/" class="md-nav__link">
-        Bad Science
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bad Science
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220308142758-tailwindcss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tailwindcss
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220427105143-statistical_traps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical Traps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../continuing_education/" class="md-nav__link">
-        Continuing Education
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuing Education
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../cpp/" class="md-nav__link">
-        C/C++
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C, C++
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../devops/" class="md-nav__link">
-        Docker and Kubernete
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devops
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../general/" class="md-nav__link">
-        General
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Skills
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../python/" class="md-nav__link">
-        Python
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../r_cran/" class="md-nav__link">
-        R
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    R CRAN
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../readings/" class="md-nav__link">
-        Books
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readings
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../unix/" class="md-nav__link">
-        Unix command learning
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UNIX
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../website/" class="md-nav__link">
-        Website \[3/3\]
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1361,8 +2789,265 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#partitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partitions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transformation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expectation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expectation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conditional-pmf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional PMF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markov-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markov-chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inequalities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inequalities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convergence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#laws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laws
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sum-of-rv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sum of RV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bayesian-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bayesian Inference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classical-statistical-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classical Statistical Inference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaussian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaussian
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statistical-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delta-deltadelta-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delta \Delta\Delta method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hypothesis-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypothesis testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-of-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods of estimation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asymptotic-normality-of-the-mle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asymptotic normality of the MLE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-of-moments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods of Moments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#m-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M-estimation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hypothesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypothesis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#see-also-generated" class="md-nav__link">
-    See also (generated)
+    <span class="md-ellipsis">
+      
+        See also (generated)
+      
+    </span>
   </a>
   
 </li>
@@ -1375,63 +3060,828 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
                 
+                  
 
-  <h1>20201012113409 micromaster statistics and data science</h1>
 
+
+  <h1>Micromaster Statistics and Data Science</h1>
+
+<h3 id="partitions">Partitions<a class="headerlink" href="#partitions" title="Permanent link">&para;</a></h3>
+<p>Given <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span> elements, and <span class="arithmatex"><span class="MathJax_Preview">k_i \in \mathbb{N}, i=1, \dots, r</span><script type="math/tex">k_i \in \mathbb{N}, i=1, \dots, r</script></span> with <span class="arithmatex"><span class="MathJax_Preview">\sum_i k_i = n</span><script type="math/tex">\sum_i k_i = n</script></span>, the number
+of partition of the set into <span class="arithmatex"><span class="MathJax_Preview">r</span><script type="math/tex">r</script></span> disjoint subset with the <span class="arithmatex"><span class="MathJax_Preview">i^{th}</span><script type="math/tex">i^{th}</script></span> subset
+containing exactly <span class="arithmatex"><span class="MathJax_Preview">k_i</span><script type="math/tex">k_i</script></span> elements is equal to</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\binom{n}{k_1 \cdots k_r} = \frac{n!}{k_1!\dots k_r!}.
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\binom{n}{k_1 \cdots k_r} = \frac{n!}{k_1!\dots k_r!}.
+\end{aligned}
+</script>
+</div>
+<h3 id="transformation">Transformation<a class="headerlink" href="#transformation" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span> be a continuous r.v and <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> monotonoic when <span class="arithmatex"><span class="MathJax_Preview">f_X(x) &gt; 0</span><script type="math/tex">f_X(x) &gt; 0</script></span> then for
+<span class="arithmatex"><span class="MathJax_Preview">Y=g(X)</span><script type="math/tex">Y=g(X)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">f_y(y) = f_X(h(y))\vert \partial_yh(y)\vert</span><script type="math/tex">f_y(y) = f_X(h(y))\vert \partial_yh(y)\vert</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">h = g^{-1}</span><script type="math/tex">h = g^{-1}</script></span> where <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span>
+is monotonic. If <span class="arithmatex"><span class="MathJax_Preview">Z=X+Y</span><script type="math/tex">Z=X+Y</script></span> then <span class="arithmatex"><span class="MathJax_Preview">f_z(z) = \int f_X(x)f_Y(z-x) dz</span><script type="math/tex">f_z(z) = \int f_X(x)f_Y(z-x) dz</script></span>.</p>
+<h3 id="expectation">Expectation<a class="headerlink" href="#expectation" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+Eg(\vec X) &amp; = \sum_{\vec x} g(\vec x) p_{\vec X}(\vec x), \quad g: \mathbb{R}^n \to \mathbb{R} \\
+Eg(\vec X) &amp; = \int_{\mathbb{R}^n} g(\vec x) f_{\vec X}(\vec x) d\vec x
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+Eg(\vec X) &amp; = \sum_{\vec x} g(\vec x) p_{\vec X}(\vec x), \quad g: \mathbb{R}^n \to \mathbb{R} \\
+Eg(\vec X) &amp; = \int_{\mathbb{R}^n} g(\vec x) f_{\vec X}(\vec x) d\vec x
+\end{aligned}
+</script>
+</div>
+<h3 id="dependence">Dependence<a class="headerlink" href="#dependence" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex"><span class="MathJax_Preview">Cov(X,Y)</span><script type="math/tex">Cov(X,Y)</script></span> is bilinear, and <span class="arithmatex"><span class="MathJax_Preview">Cov(X,Y) = E[(X-\mu)(Y-\nu)] = EXY -
+EXEY</span><script type="math/tex">Cov(X,Y) = E[(X-\mu)(Y-\nu)] = EXY -
+EXEY</script></span>. <span class="arithmatex"><span class="MathJax_Preview">\rho_{X,Y}=Cov(x,y)/\sigma_x\sigma_y</span><script type="math/tex">\rho_{X,Y}=Cov(x,y)/\sigma_x\sigma_y</script></span> The total variance is
+<span class="arithmatex"><span class="MathJax_Preview">Var(Y) = E[Var(Y\vert X)] + Var(E[Y\vert X])</span><script type="math/tex">Var(Y) = E[Var(Y\vert X)] + Var(E[Y\vert X])</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">N</span><script type="math/tex">N</script></span> random,
+<span class="arithmatex"><span class="MathJax_Preview">X_1, \dots, X_N</span><script type="math/tex">X_1, \dots, X_N</script></span> are iid, then</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+EY &amp; = EN \cdot EX \\
+Var(Y) &amp; = EN \cdot Var(X) + (EX)^2 Var(N)
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+EY &amp; = EN \cdot EX \\
+Var(Y) &amp; = EN \cdot Var(X) + (EX)^2 Var(N)
+\end{aligned}
+</script>
+</div>
+<p>Iterated expectetation <span class="arithmatex"><span class="MathJax_Preview">E[E[X \vert Y] = E[X]</span><script type="math/tex">E[E[X \vert Y] = E[X]</script></span>. <span class="arithmatex"><span class="MathJax_Preview">E[X\vert Y]</span><script type="math/tex">E[X\vert Y]</script></span> is the rv that
+take value <span class="arithmatex"><span class="MathJax_Preview">E[X \vert Y = y]</span><script type="math/tex">E[X \vert Y = y]</script></span> whenever <span class="arithmatex"><span class="MathJax_Preview">Y=y</span><script type="math/tex">Y=y</script></span>.</p>
+<h3 id="conditional-pmf">Conditional PMF<a class="headerlink" href="#conditional-pmf" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+p_{X\vert Y}(x \vert y) &amp; = \frac{p_{X,Y}(x,y)}{p_Y(y)} \\
+f_{X\vert Y}(x \vert y) &amp; = \frac{f_{X,Y}{X,Y}(x,y)}{f_Y(y)}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+p_{X\vert Y}(x \vert y) &amp; = \frac{p_{X,Y}(x,y)}{p_Y(y)} \\
+f_{X\vert Y}(x \vert y) &amp; = \frac{f_{X,Y}{X,Y}(x,y)}{f_Y(y)}
+\end{aligned}
+</script>
+</div>
+<h3 id="markov-chain">Markov-chain<a class="headerlink" href="#markov-chain" title="Permanent link">&para;</a></h3>
+<p><em>recurrent</em> (come back), <em>transient</em> (never come back),
+GCD of number of steps for returning is $ &gt;1 $, otherwise <em>aperiodic</em>.
+<em>Transition matrix</em> <span class="arithmatex"><span class="MathJax_Preview">Q^1</span><script type="math/tex">Q^1</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">q_{ij} = P(X_{n+1}=i\vert X_n =
+i)</span><script type="math/tex">q_{ij} = P(X_{n+1}=i\vert X_n =
+i)</script></span>. <span class="arithmatex"><span class="MathJax_Preview">Q^m</span><script type="math/tex">Q^m</script></span> gives the probability for <span class="arithmatex"><span class="MathJax_Preview">m</span><script type="math/tex">m</script></span> steps. If <span class="arithmatex"><span class="MathJax_Preview">X_0 \sim \vec p</span><script type="math/tex">X_0 \sim \vec p</script></span>, then
+<span class="arithmatex"><span class="MathJax_Preview">X_n \sim \vec{p} Q^n</span><script type="math/tex">X_n \sim \vec{p} Q^n</script></span>. <em>Stationary</em> is <span class="arithmatex"><span class="MathJax_Preview">\vec sQ =  \vec s</span><script type="math/tex">\vec sQ =  \vec s</script></span>.</p>
+<h3 id="inequalities">Inequalities<a class="headerlink" href="#inequalities" title="Permanent link">&para;</a></h3>
+<ol>
+<li><span class="arithmatex"><span class="MathJax_Preview">\vert EXY \vert^2 \leq EX^2 EY^2</span><script type="math/tex">\vert EXY \vert^2 \leq EX^2 EY^2</script></span> (Cauchy-Schwarz)</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">P(X \geq a) \leq E\vert X \vert / a</span><script type="math/tex">P(X \geq a) \leq E\vert X \vert / a</script></span>, <span class="arithmatex"><span class="MathJax_Preview">a&gt; 0</span><script type="math/tex">a&gt; 0</script></span>. (Markov)</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">P(\vert X-\mu \vert \geq a) \leq \sigma^2/a^2</span><script type="math/tex">P(\vert X-\mu \vert \geq a) \leq \sigma^2/a^2</script></span>. (Chebyshev)</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">g(EX) \leq Eg(X)</span><script type="math/tex">g(EX) \leq Eg(X)</script></span> if <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> convex, reverse if <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> concave. (Jensen)</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">P(\vert X-\mu \vert \geq \epsilon) \leq 2exp(-2n\epsilon^2/(b-a)^2)</span><script type="math/tex">P(\vert X-\mu \vert \geq \epsilon) \leq 2exp(-2n\epsilon^2/(b-a)^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">X
+    \in [a,b]</span><script type="math/tex">X
+    \in [a,b]</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\forall \epsilon &gt;0</span><script type="math/tex">\forall \epsilon &gt;0</script></span>. Replace with <span class="arithmatex"><span class="MathJax_Preview">\epsilon = c/\sqrt(n)</span><script type="math/tex">\epsilon = c/\sqrt(n)</script></span> (Hoeffding).</li>
+</ol>
+<h3 id="convergence">Convergence<a class="headerlink" href="#convergence" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex"><span class="MathJax_Preview">(Y_n)_{n=1}^\infty \to Y</span><script type="math/tex">(Y_n)_{n=1}^\infty \to Y</script></span> in probability if
+<span class="arithmatex"><span class="MathJax_Preview">P(\vert Y_n - Y \vert &lt; \epsilon) \to 1</span><script type="math/tex">P(\vert Y_n - Y \vert &lt; \epsilon) \to 1</script></span>, <span class="arithmatex"><span class="MathJax_Preview">n \to \infty</span><script type="math/tex">n \to \infty</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">\forall \epsilon &gt; 0</span><script type="math/tex">\forall \epsilon &gt; 0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y</span><script type="math/tex">Y</script></span> a rv. If <span class="arithmatex"><span class="MathJax_Preview">X_n \to a</span><script type="math/tex">X_n \to a</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y_n \to b</span><script type="math/tex">Y_n \to b</script></span>
+in prob. (constants), then <span class="arithmatex"><span class="MathJax_Preview">X_n+Y_n \to a+b</span><script type="math/tex">X_n+Y_n \to a+b</script></span>, if <span class="arithmatex"><span class="MathJax_Preview">g\in C^0(\mathbb{R})</span><script type="math/tex">g\in C^0(\mathbb{R})</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">g(X_n) \to g(a)</span><script type="math/tex">g(X_n) \to g(a)</script></span>. <span class="arithmatex"><span class="MathJax_Preview">EX_n</span><script type="math/tex">EX_n</script></span> does not always converge to <span class="arithmatex"><span class="MathJax_Preview">a</span><script type="math/tex">a</script></span>.</p>
+<p>WLLN. <span class="arithmatex"><span class="MathJax_Preview">(X_i)_{i=1}^\infty</span><script type="math/tex">(X_i)_{i=1}^\infty</script></span> i.i.d, <span class="arithmatex"><span class="MathJax_Preview">EX_i = \mu</span><script type="math/tex">EX_i = \mu</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">X \in L^2(\mathbb{R})</span><script type="math/tex">X \in L^2(\mathbb{R})</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\forall \epsilon &gt; 0</span><script type="math/tex">\forall \epsilon &gt; 0</script></span></p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\lim_{n\to\infty} P(\vert \bar X_n - \mu \vert &lt; \epsilon) = 1
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\lim_{n\to\infty} P(\vert \bar X_n - \mu \vert &lt; \epsilon) = 1
+\end{aligned}
+</script>
+</div>
+<p>CLT. Same assumptions as wlln. Then <span class="arithmatex"><span class="MathJax_Preview">Var(X_i) = \sigma^2</span><script type="math/tex">Var(X_i) = \sigma^2</script></span>, and
+<span class="arithmatex"><span class="MathJax_Preview">Z_n = \sum_{i=1}^n (X_i-\mu)/(\sigma\sqrt n)</span><script type="math/tex">Z_n = \sum_{i=1}^n (X_i-\mu)/(\sigma\sqrt n)</script></span>, then</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\lim_{n\to\infty} F_{Z_n}(z)\to F_z(z), \quad Z \sim \mathcal{N}(0, 1).
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\lim_{n\to\infty} F_{Z_n}(z)\to F_z(z), \quad Z \sim \mathcal{N}(0, 1).
+\end{aligned}
+</script>
+</div>
+<p>De Moivre-Laplace Approximation to Binomial</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+P(X=i) = P\Big(i-\frac{1}{2} \leq X \leq i + \frac{1}{2}\Big)
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+P(X=i) = P\Big(i-\frac{1}{2} \leq X \leq i + \frac{1}{2}\Big)
+\end{aligned}
+</script>
+</div>
+<p>using CLT to approximate the PMF of <span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span>.</p>
+<p>Almost surely <span class="arithmatex"><span class="MathJax_Preview">T_n \to T</span><script type="math/tex">T_n \to T</script></span> <em>a.s</em> if <span class="arithmatex"><span class="MathJax_Preview">P(\{\omega: T_n(\omega) \to T(w), n \to \infty\}) = 1</span><script type="math/tex">P(\{\omega: T_n(\omega) \to T(w), n \to \infty\}) = 1</script></span>.</p>
+<p>Convergence in distribution: <span class="arithmatex"><span class="MathJax_Preview">T_n \to T</span><script type="math/tex">T_n \to T</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, if <span class="arithmatex"><span class="MathJax_Preview">F_{T_n}(z) \to
+F_T(z)</span><script type="math/tex">F_{T_n}(z) \to
+F_T(z)</script></span> for all <span class="arithmatex"><span class="MathJax_Preview">z</span><script type="math/tex">z</script></span> that are continuous, equivalently <span class="arithmatex"><span class="MathJax_Preview">E[f(T_n)] \to E[f(T)]</span><script type="math/tex">E[f(T_n)] \to E[f(T)]</script></span>
+for all continuous bounded function <span class="arithmatex"><span class="MathJax_Preview">f</span><script type="math/tex">f</script></span>.</p>
+<p>Properties: <span class="arithmatex"><span class="MathJax_Preview">(T_n)_{n\geq 1}</span><script type="math/tex">(T_n)_{n\geq 1}</script></span> converge <span class="arithmatex"><span class="MathJax_Preview">a.s</span><script type="math/tex">a.s</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\Rightarrow</span><script type="math/tex">\Rightarrow</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>, and limit
+are equal a.s. Convergence in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span> implies convergence in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Convergence in
+distribution implies convergence of probability if the limit has a density.</p>
+<p>Linear and multiplication and division holds in the limit for a.s. conv and
+prob. conv. (division, denominator is not 0). <em>Slutsky</em>: if <span class="arithmatex"><span class="MathJax_Preview">T_n \to T</span><script type="math/tex">T_n \to T</script></span> in
+<span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">U_n \to u</span><script type="math/tex">U_n \to u</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">u</span><script type="math/tex">u</script></span> constant, then <span class="arithmatex"><span class="MathJax_Preview">T_n + U_n \to T + u</span><script type="math/tex">T_n + U_n \to T + u</script></span> in
+<span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T_nU_n \to Tu</span><script type="math/tex">T_nU_n \to Tu</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">u\neq0</span><script type="math/tex">u\neq0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T_n/U_n \to T/u</span><script type="math/tex">T_n/U_n \to T/u</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>.</p>
+<p>Continuous mapping theorem: for all type of convergence, <span class="arithmatex"><span class="MathJax_Preview">T_n \to T \Rightarrow
+f(T_n) \to f(T)</span><script type="math/tex">T_n \to T \Rightarrow
+f(T_n) \to f(T)</script></span>, when <span class="arithmatex"><span class="MathJax_Preview">f \in C^0(\mathbb{R})</span><script type="math/tex">f \in C^0(\mathbb{R})</script></span>.</p>
+<h3 id="laws">Laws<a class="headerlink" href="#laws" title="Permanent link">&para;</a></h3>
+<p>Bernouilli: <span class="arithmatex"><span class="MathJax_Preview">p(k)=\binom{n}{k} p^k (1-p)^{n-k}</span><script type="math/tex">p(k)=\binom{n}{k} p^k (1-p)^{n-k}</script></span>, <span class="arithmatex"><span class="MathJax_Preview">EX=p</span><script type="math/tex">EX=p</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Var(X)=np(1-p)</span><script type="math/tex">Var(X)=np(1-p)</script></span>.</p>
+<p>Geometric: <span class="arithmatex"><span class="MathJax_Preview">p(k) = (1-p)^{k-1}p</span><script type="math/tex">p(k) = (1-p)^{k-1}p</script></span>, <span class="arithmatex"><span class="MathJax_Preview">EX = p^{-1}</span><script type="math/tex">EX = p^{-1}</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Var(X)= (1-p)/p^2</span><script type="math/tex">Var(X)= (1-p)/p^2</script></span>.  Let <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>
+be a given a time and let <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span> be the first time of success after <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>. Then
+<span class="arithmatex"><span class="MathJax_Preview">T-n</span><script type="math/tex">T-n</script></span> follows a geometric distribution with parameter <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span> and
+<span class="arithmatex"><span class="MathJax_Preview">T - n \perp X_1, \dots,X_n</span><script type="math/tex">T - n \perp X_1, \dots,X_n</script></span>. Let <span class="arithmatex"><span class="MathJax_Preview">Y_k = \sum_i=1^k T_k</span><script type="math/tex">Y_k = \sum_i=1^k T_k</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">EY_k=k/p</span><script type="math/tex">EY_k=k/p</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">Var(Y_k)=kp/(1-p)^2</span><script type="math/tex">Var(Y_k)=kp/(1-p)^2</script></span>. PMF is Pascal PMF of order <span class="arithmatex"><span class="MathJax_Preview">k</span><script type="math/tex">k</script></span></p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+p_{Y_k}(t) = \binom{t-1}{k-1}p^k (1-p)^{t-k}, \quad t=k,k+1, \dots
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+p_{Y_k}(t) = \binom{t-1}{k-1}p^k (1-p)^{t-k}, \quad t=k,k+1, \dots
+\end{aligned}
+</script>
+</div>
+<p>Poisson: <span class="arithmatex"><span class="MathJax_Preview">p(k) = e^{-\lambda} \lambda^k/k!</span><script type="math/tex">p(k) = e^{-\lambda} \lambda^k/k!</script></span>, <span class="arithmatex"><span class="MathJax_Preview">k=0,1,\dots</span><script type="math/tex">k=0,1,\dots</script></span>. <span class="arithmatex"><span class="MathJax_Preview">EX=\lambda</span><script type="math/tex">EX=\lambda</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">Var(X)=\lambda</span><script type="math/tex">Var(X)=\lambda</script></span>. For a fixed lambda, binomial law converge to poisson with
+<span class="arithmatex"><span class="MathJax_Preview">p=\lambda/n</span><script type="math/tex">p=\lambda/n</script></span>. So poisson is a good approx if <span class="arithmatex"><span class="MathJax_Preview">\lambda = np</span><script type="math/tex">\lambda = np</script></span>, <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span> large and <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>
+really small.</p>
+<p>Poisson process <span class="arithmatex"><span class="MathJax_Preview">P(k, \tau)</span><script type="math/tex">P(k, \tau)</script></span> (<span class="arithmatex"><span class="MathJax_Preview">k</span><script type="math/tex">k</script></span> arrivals, intervals length <span class="arithmatex"><span class="MathJax_Preview">\tau</span><script type="math/tex">\tau</script></span>):
+time-homogeneity, independence, small interval probabilities (probabilities are
+<span class="arithmatex"><span class="MathJax_Preview">O(\tau)</span><script type="math/tex">O(\tau)</script></span>.</p>
+<p>Exponential: <span class="arithmatex"><span class="MathJax_Preview">f(t) = \lambda \exp(-\lambda t)</span><script type="math/tex">f(t) = \lambda \exp(-\lambda t)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">EX = 1/\lambda</span><script type="math/tex">EX = 1/\lambda</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">Var(X)=1/\lambda^2</span><script type="math/tex">Var(X)=1/\lambda^2</script></span>.</p>
+<p>Poisson is indpendent of paste, waiting time is exponential and indpendent of
+past. <span class="arithmatex"><span class="MathJax_Preview">k^{th}</span><script type="math/tex">k^{th}</script></span> arrival time is described as the sum of each arrival time and
+has <span class="arithmatex"><span class="MathJax_Preview">EY_k=k/\lambda</span><script type="math/tex">EY_k=k/\lambda</script></span> and <span class="arithmatex"><span class="MathJax_Preview">Var(Y_k) = k/\lambda^2</span><script type="math/tex">Var(Y_k) = k/\lambda^2</script></span>. PDF is
+<span class="arithmatex"><span class="MathJax_Preview">f(y) = \lambda^k y^{k-1} e^{-\lambda y}/(k-1)!</span><script type="math/tex">f(y) = \lambda^k y^{k-1} e^{-\lambda y}/(k-1)!</script></span>.</p>
+<h3 id="sum-of-rv">Sum of RV<a class="headerlink" href="#sum-of-rv" title="Permanent link">&para;</a></h3>
+<p>If <span class="arithmatex"><span class="MathJax_Preview">Y = X_1 + \dots + X_N</span><script type="math/tex">Y = X_1 + \dots + X_N</script></span>, then</p>
+<ol>
+<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Ber(p)</span><script type="math/tex">X_i \sim Ber(p)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Bin(m, q)</span><script type="math/tex">N \sim Bin(m, q)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Bin(m, pq)</span><script type="math/tex">Y\sim Bin(m, pq)</script></span>.</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Ber(p)</span><script type="math/tex">X_i \sim Ber(p)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Poi(\lambda)</span><script type="math/tex">N \sim Poi(\lambda)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Poi(\lambda p)</span><script type="math/tex">Y\sim Poi(\lambda p)</script></span>.</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Geom(p)</span><script type="math/tex">X_i \sim Geom(p)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Geom(q)</span><script type="math/tex">N \sim Geom(q)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Geom(pq)</span><script type="math/tex">Y\sim Geom(pq)</script></span>.</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Exp(\lambda)</span><script type="math/tex">X_i \sim Exp(\lambda)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Geom(q)</span><script type="math/tex">N \sim Geom(q)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Exp(\lambda q)</span><script type="math/tex">Y\sim Exp(\lambda q)</script></span>.</li>
+</ol>
+<p>When two process are poissons, the distribution of the combination of both
+event is a poisson where rates are added (<span class="arithmatex"><span class="MathJax_Preview">\lambda = \sum_i r_i</span><script type="math/tex">\lambda = \sum_i r_i</script></span>).. Expectation
+time between two events is twice the mean. Each event in a component has a
+probability <span class="arithmatex"><span class="MathJax_Preview">r_i/\lambda</span><script type="math/tex">r_i/\lambda</script></span>.</p>
+<h3 id="bayesian-inference">Bayesian Inference<a class="headerlink" href="#bayesian-inference" title="Permanent link">&para;</a></h3>
+<p>Maximum a posteriori prob. (MAP), Least mean
+squares (LMS), Linear least mean squares (OLS). Bayesian inference:</p>
+<ol>
+<li>start with a prior <span class="arithmatex"><span class="MathJax_Preview">f_\Theta</span><script type="math/tex">f_\Theta</script></span> of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>.</li>
+<li>have a model <span class="arithmatex"><span class="MathJax_Preview">f_{X\vert \Theta}</span><script type="math/tex">f_{X\vert \Theta}</script></span> of the observation <span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span>.</li>
+<li>Update <span class="arithmatex"><span class="MathJax_Preview">p_{\Theta\vert x}</span><script type="math/tex">p_{\Theta\vert x}</script></span> using Baye's rule.</li>
+</ol>
+<p>Update rule (adapt for discrete laws).</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+f_{\Theta \vert X}(\theta \vert x) =
+\frac{f_\Theta(\theta) f_{X \vert \Theta}(x \vert \theta)}
+{\int f_\Theta(\eta) f_{X \vert \Theta}(x \vert \eta) d\eta}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+f_{\Theta \vert X}(\theta \vert x) =
+\frac{f_\Theta(\theta) f_{X \vert \Theta}(x \vert \theta)}
+{\int f_\Theta(\eta) f_{X \vert \Theta}(x \vert \eta) d\eta}
+\end{aligned}
+</script>
+</div>
+<p><strong>MAP</strong> (<em>maximum a posteriori</em>): <span class="arithmatex"><span class="MathJax_Preview">\hat\theta = \textrm{argmax}_\theta f_\Theta(\theta)f_{X\vert \Theta}(x\vert
+\theta)</span><script type="math/tex">\hat\theta = \textrm{argmax}_\theta f_\Theta(\theta)f_{X\vert \Theta}(x\vert
+\theta)</script></span> (<span class="arithmatex"><span class="MathJax_Preview">\hat\theta</span><script type="math/tex">\hat\theta</script></span> maximizes the posterior). If <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> is discrete, the
+MAP minimizes (over all decision rules) the prob. of selecting an incorrect
+hypothesis. Estimator is a function of the data.  Conditional Expectation (LMS)
+sets the <span class="arithmatex"><span class="MathJax_Preview">\hat \theta = E[\Theta \vert X = x]</span><script type="math/tex">\hat \theta = E[\Theta \vert X = x]</script></span>. Hypothesis testing: MAP rules
+selects hypothesis which has the largest a posteriori distribution. The MAP
+rule minimizes the probability of selecting an incorrect hypothesis for any
+observation value x, as well as the probability of error over all decision
+rules.</p>
+<p>Estimators: <span class="arithmatex"><span class="MathJax_Preview">\hat\theta = E\Theta</span><script type="math/tex">\hat\theta = E\Theta</script></span> minimizes the equation <span class="arithmatex"><span class="MathJax_Preview">E(\Theta-\theta)^2</span><script type="math/tex">E(\Theta-\theta)^2</script></span>
+(idem for <span class="arithmatex"><span class="MathJax_Preview">E[\,\cdot\, \vert X = x]</span><script type="math/tex">E[\,\cdot\, \vert X = x]</script></span>). The <strong>bayes estimator</strong> <span class="arithmatex"><span class="MathJax_Preview">\hat g(X) = E[\Theta \vert X]</span><script type="math/tex">\hat g(X) = E[\Theta \vert X]</script></span> minimizes
+<span class="arithmatex"><span class="MathJax_Preview">E(\Theta - g(X))^2</span><script type="math/tex">E(\Theta - g(X))^2</script></span> over all estimators. <span class="arithmatex"><span class="MathJax_Preview">\hat g(X)</span><script type="math/tex">\hat g(X)</script></span> is unbiased [0
+(un)conditional mean]. The error $\tilde \Theta = \hat \Theta - \theta $
+is uncorrelated with the estimates. The variance of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> can be decomposed as
+<span class="arithmatex"><span class="MathJax_Preview">Var(\hat \Theta) + Var(\tilde \Theta)</span><script type="math/tex">Var(\hat \Theta) + Var(\tilde \Theta)</script></span>. The linear LMS is given by</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\hat \Theta = E \Theta + \frac{cov(\Theta, X)}{var(X)} (X - EX)
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\hat \Theta = E \Theta + \frac{cov(\Theta, X)}{var(X)} (X - EX)
+\end{aligned}
+</script>
+</div>
+<p>with mse equal to $(1- \rho^2)\sigma_\Theta^2 $,
+<span class="arithmatex"><span class="MathJax_Preview">\rho = cov(\Theta, X)/(\sigma_\Theta\sigma_X)</span><script type="math/tex">\rho = cov(\Theta, X)/(\sigma_\Theta\sigma_X)</script></span>.</p>
+<h3 id="classical-statistical-inference">Classical Statistical Inference<a class="headerlink" href="#classical-statistical-inference" title="Permanent link">&para;</a></h3>
+<p>Estimator error $\tilde \Theta = \hat \Theta - \theta $, bias
+$E \tilde \Theta $. Expected value, variance and bias depends on <span class="arithmatex"><span class="MathJax_Preview">\hat \Theta</span><script type="math/tex">\hat \Theta</script></span>
+while estimation error also <span class="arithmatex"><span class="MathJax_Preview">X_1 \dots, X_n</span><script type="math/tex">X_1 \dots, X_n</script></span>. Unbiased if bias is 0 for all
+<span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>, asymptotically unbiased if <span class="arithmatex"><span class="MathJax_Preview">E\hat \Theta_n \to \theta</span><script type="math/tex">E\hat \Theta_n \to \theta</script></span>, for all
+<span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>. An estimator is consistent if the sequence <span class="arithmatex"><span class="MathJax_Preview">\hat \Theta_n</span><script type="math/tex">\hat \Theta_n</script></span> converge
+to the true parameter <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> for all possible <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>.</p>
+<p>MLE <span class="arithmatex"><span class="MathJax_Preview">\hat \theta = \textrm{argmax}_\theta h(f_X(x \vert \theta))</span><script type="math/tex">\hat \theta = \textrm{argmax}_\theta h(f_X(x \vert \theta))</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">h</span><script type="math/tex">h</script></span> is bijective function
+(e.g. <span class="arithmatex"><span class="MathJax_Preview">\log</span><script type="math/tex">\log</script></span>). Under some condition MLE is consistent and asymptotically
+normal. <span class="arithmatex"><span class="MathJax_Preview">\bar X_n</span><script type="math/tex">\bar X_n</script></span> is unbiased for <span class="arithmatex"><span class="MathJax_Preview">\mu</span><script type="math/tex">\mu</script></span> and variance <span class="arithmatex"><span class="MathJax_Preview">\sigma^2/n</span><script type="math/tex">\sigma^2/n</script></span>. Variance
+estimator <span class="arithmatex"><span class="MathJax_Preview">\hat S^2_n = \frac{1}{n-1} \sum_{i=1}^n (X_i - \bar X_n)^2</span><script type="math/tex">\hat S^2_n = \frac{1}{n-1} \sum_{i=1}^n (X_i - \bar X_n)^2</script></span> is
+unbiased.</p>
+<p>Confidence Interval <span class="arithmatex"><span class="MathJax_Preview">\mathcal{I}</span><script type="math/tex">\mathcal{I}</script></span> of <span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> such that</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+P(\Theta \in [\hat \Theta^-_n, \hat \Theta^+_n])) \geq 1-\alpha, \quad \forall \textrm{ valid } \theta.
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+P(\Theta \in [\hat \Theta^-_n, \hat \Theta^+_n])) \geq 1-\alpha, \quad \forall \textrm{ valid } \theta.
+\end{aligned}
+</script>
+</div>
+<p><span class="arithmatex"><span class="MathJax_Preview">\mathcal{I}</span><script type="math/tex">\mathcal{I}</script></span> is random and the boundaries does not depend on <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>.</p>
+<p>OLS: <span class="arithmatex"><span class="MathJax_Preview">\beta_1 = \sigma_{xy}/\sigma_x</span><script type="math/tex">\beta_1 = \sigma_{xy}/\sigma_x</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\beta_0 = \bar y - \beta_1 \bar x</span><script type="math/tex">\beta_0 = \bar y - \beta_1 \bar x</script></span>,
+with <span class="arithmatex"><span class="MathJax_Preview">\sigma_x</span><script type="math/tex">\sigma_x</script></span> begin the biased estimator of the standard deviation. Bayesian LS assume</p>
+<ul>
+<li><span class="arithmatex"><span class="MathJax_Preview">Y_i = \Theta_0 + \Theta_1 x_i + W_i</span><script type="math/tex">Y_i = \Theta_0 + \Theta_1 x_i + W_i</script></span></li>
+<li><span class="arithmatex"><span class="MathJax_Preview">x_i</span><script type="math/tex">x_i</script></span> are known constants, <span class="arithmatex"><span class="MathJax_Preview">\Theta_0, \Theta_1, W_j</span><script type="math/tex">\Theta_0, \Theta_1, W_j</script></span> are normal independent.</li>
+<li><span class="arithmatex"><span class="MathJax_Preview">E\Theta_0 = E\Theta_1 = 0</span><script type="math/tex">E\Theta_0 = E\Theta_1 = 0</script></span> and variance <span class="arithmatex"><span class="MathJax_Preview">\Theta_i = \sigma_i^2</span><script type="math/tex">\Theta_i = \sigma_i^2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">i=1,2</span><script type="math/tex">i=1,2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">W_j \sim \mathcal{N}(0, \sigma^2)</span><script type="math/tex">W_j \sim \mathcal{N}(0, \sigma^2)</script></span>.</li>
+</ul>
+<p>Estimates are</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\hat \theta_1 &amp; = \frac{\sigma_1^2}{\sigma^2+\sigma_1^2\sum_i (x_i - \bar x)²}
+\sum_{i=1}^n (x_i -\bar x) (y_i - \bar y) \\
+\hat \theta_0 &amp; = \frac{n\sigma_0^2}{\sigma^2+n\sigma_0^2} (\bar y - \hat \theta_1 \bar x)
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\hat \theta_1 &amp; = \frac{\sigma_1^2}{\sigma^2+\sigma_1^2\sum_i (x_i - \bar x)²}
+\sum_{i=1}^n (x_i -\bar x) (y_i - \bar y) \\
+\hat \theta_0 &amp; = \frac{n\sigma_0^2}{\sigma^2+n\sigma_0^2} (\bar y - \hat \theta_1 \bar x)
+\end{aligned}
+</script>
+</div>
+<p>Likelihood ratio test: start with a target value <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> (5%) for false
+rejection prob. Choose <span class="arithmatex"><span class="MathJax_Preview">\xi</span><script type="math/tex">\xi</script></span> such that <span class="arithmatex"><span class="MathJax_Preview">P(L(X)&gt;\xi \vert H_0) = \alpha</span><script type="math/tex">P(L(X)&gt;\xi \vert H_0) = \alpha</script></span>. Once
+the value <span class="arithmatex"><span class="MathJax_Preview">x</span><script type="math/tex">x</script></span> of X is observed, reject <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> is <span class="arithmatex"><span class="MathJax_Preview">L(x) &gt; \xi</span><script type="math/tex">L(x) &gt; \xi</script></span>. Neyman-Person
+Lemma, given <span class="arithmatex"><span class="MathJax_Preview">\xi</span><script type="math/tex">\xi</script></span>, we have <span class="arithmatex"><span class="MathJax_Preview">P(L(X)&gt;\xi \vert H_0) = \alpha</span><script type="math/tex">P(L(X)&gt;\xi \vert H_0) = \alpha</script></span> and
+<span class="arithmatex"><span class="MathJax_Preview">P(L(X)&gt;\xi \vert H_1) = \beta</span><script type="math/tex">P(L(X)&gt;\xi \vert H_1) = \beta</script></span>. Suppose that some other test, with rejection
+region <span class="arithmatex"><span class="MathJax_Preview">R</span><script type="math/tex">R</script></span>, achieves a smaller or equal false rejection prob:
+<span class="arithmatex"><span class="MathJax_Preview">P(X\in R \vert H_0) \leq a</span><script type="math/tex">P(X\in R \vert H_0) \leq a</script></span>. Then <span class="arithmatex"><span class="MathJax_Preview">P(X \notin R \vert H_1) \geq \beta</span><script type="math/tex">P(X \notin R \vert H_1) \geq \beta</script></span>, with
+strict inequality, when <span class="arithmatex"><span class="MathJax_Preview">P(X \in R \vert H_0) &lt; \alpha</span><script type="math/tex">P(X \in R \vert H_0) &lt; \alpha</script></span>.</p>
+<p>Significance testing method: choose a test statistic, find the shape of
+rejection region given <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>, choose the significance level, and the critical
+value <span class="arithmatex"><span class="MathJax_Preview">\xi</span><script type="math/tex">\xi</script></span> so that prob. of false rejection is around <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span>. This sets the
+rejection region. Reject hypothesis <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> if the observed test statistics falls
+in the rejection region.</p>
+<h3 id="gaussian">Gaussian<a class="headerlink" href="#gaussian" title="Permanent link">&para;</a></h3>
+<p>Gaussian is symmetric, stable for linear transformation (<span class="arithmatex"><span class="MathJax_Preview">\sigma Z + \mu \sim
+\mathcal{N}(\mu, \sigma^2), Z \sim \mathcal{N}(0, 1)</span><script type="math/tex">\sigma Z + \mu \sim
+\mathcal{N}(\mu, \sigma^2), Z \sim \mathcal{N}(0, 1)</script></span>. Quantiles <span class="arithmatex"><span class="MathJax_Preview">F(q_alpha)
+= 1-\alpha</span><script type="math/tex">F(q_alpha)
+= 1-\alpha</script></span>. For <span class="arithmatex"><span class="MathJax_Preview">Z \sim \mathcal{N}(0, 1)</span><script type="math/tex">Z \sim \mathcal{N}(0, 1)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">q_{2.5\%} = 1.96</span><script type="math/tex">q_{2.5\%} = 1.96</script></span>.</p>
+<h3 id="statistical-model">Statistical Model<a class="headerlink" href="#statistical-model" title="Permanent link">&para;</a></h3>
+<p><em>Statistical experiment</em> is a sample of <span class="arithmatex"><span class="MathJax_Preview">X_1, \dots, X_n ~ P</span><script type="math/tex">X_1, \dots, X_n ~ P</script></span> iid, with
+<span class="arithmatex"><span class="MathJax_Preview">supp(X) = E \subset \mathbb{R}</span><script type="math/tex">supp(X) = E \subset \mathbb{R}</script></span>. A <em>stat. model</em> is the pair <span class="arithmatex"><span class="MathJax_Preview">(E,
+(P_\theta)_{\theta\in\Theta}))</span><script type="math/tex">(E,
+(P_\theta)_{\theta\in\Theta}))</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">E</span><script type="math/tex">E</script></span> is the <em>sample space</em>,
+<span class="arithmatex"><span class="MathJax_Preview">(P_\theta)_{\theta\in\Theta})</span><script type="math/tex">(P_\theta)_{\theta\in\Theta})</script></span> a family of probability measure on <span class="arithmatex"><span class="MathJax_Preview">E</span><script type="math/tex">E</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> is the parameter set. Well specified means <span class="arithmatex"><span class="MathJax_Preview">\exists \theta \vert P =
+P_\theta</span><script type="math/tex">\exists \theta \vert P =
+P_\theta</script></span>. <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is the true <em>parameter</em>. When <span class="arithmatex"><span class="MathJax_Preview">\Theta \subset
+\mathbb{R}^d</span><script type="math/tex">\Theta \subset
+\mathbb{R}^d</script></span>, parametric model, when <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> has infinite dimension, then
+nonparametric. Semi parametric, when <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> can be decomposed in two subset,
+one of whiche is finite dimension. Parameter <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is identifiable if the
+<span class="arithmatex"><span class="MathJax_Preview">\theta: \Theta \to P_\theta</span><script type="math/tex">\theta: \Theta \to P_\theta</script></span> is injective <span class="arithmatex"><span class="MathJax_Preview">(P_\theta = P_\eta \Rightarrow
+\theta = \eta).</span><script type="math/tex">(P_\theta = P_\eta \Rightarrow
+\theta = \eta).</script></span></p>
+<p>A statistic is a function of the data, an esimator of <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is a statistic
+not depending on <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>, a weakly consistent <span class="arithmatex"><span class="MathJax_Preview">\hat\theta_n</span><script type="math/tex">\hat\theta_n</script></span> if <span class="arithmatex"><span class="MathJax_Preview">\hat \theta_n
+\to \theta</span><script type="math/tex">\hat \theta_n
+\to \theta</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span> w.r.t <span class="arithmatex"><span class="MathJax_Preview">P_\theta</span><script type="math/tex">P_\theta</script></span>. Strongly consistent if <span class="arithmatex"><span class="MathJax_Preview">\to</span><script type="math/tex">\to</script></span> is
+<span class="arithmatex"><span class="MathJax_Preview">.a.s.</span><script type="math/tex">.a.s.</script></span>. <span class="arithmatex"><span class="MathJax_Preview">\hat\theta_n</span><script type="math/tex">\hat\theta_n</script></span> is asymptotically normal if <span class="arithmatex"><span class="MathJax_Preview">\sqrt n (\hat\theta_n -
+\theta) \to \mathbacl{N}(0, \sigma^2)</span><script type="math/tex">\sqrt n (\hat\theta_n -
+\theta) \to \mathbacl{N}(0, \sigma^2)</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">\sigma^2</span><script type="math/tex">\sigma^2</script></span> is the asymptotic
+variance or <span class="arithmatex"><span class="MathJax_Preview">\hat\theta_n</span><script type="math/tex">\hat\theta_n</script></span>. Quadratic risk <span class="arithmatex"><span class="MathJax_Preview">R(\hat\theta_n)= E[(\hat\theta_n-
+\theta)^2]</span><script type="math/tex">R(\hat\theta_n)= E[(\hat\theta_n-
+\theta)^2]</script></span> which is equal to <span class="arithmatex"><span class="MathJax_Preview">Var(\hat\theta_n) + (E[\hat\theta_n] -
+\theta)^2</span><script type="math/tex">Var(\hat\theta_n) + (E[\hat\theta_n] -
+\theta)^2</script></span>. A CI <span class="arithmatex"><span class="MathJax_Preview">\mathcal{I}</span><script type="math/tex">\mathcal{I}</script></span> of asymptotic level <span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> for <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> if
+<span class="arithmatex"><span class="MathJax_Preview">\lim_{n\to \infty} P_\theta(\theta \in \mathcal{I}) \geq 1-\alpha</span><script type="math/tex">\lim_{n\to \infty} P_\theta(\theta \in \mathcal{I}) \geq 1-\alpha</script></span>. In
+practice, we can bound the variance of the estimator, or solve the
+inequalities, or plug-in (replace the parameter in the variance with the
+estimate.</p>
+<h3 id="delta-deltadelta-method">Delta <span class="arithmatex"><span class="MathJax_Preview">\Delta</span><script type="math/tex">\Delta</script></span> method<a class="headerlink" href="#delta-deltadelta-method" title="Permanent link">&para;</a></h3>
+<p>.
+Let <span class="arithmatex"><span class="MathJax_Preview">\sqrt n (Z_n-\theta)/\sigma^2 \to \mathcal{N}(0, 1)</span><script type="math/tex">\sqrt n (Z_n-\theta)/\sigma^2 \to \mathcal{N}(0, 1)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">g \in
+C^1(B_\delta(\theta))</span><script type="math/tex">g \in
+C^1(B_\delta(\theta))</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\sqrt n \{g(Z_n)-g(\theta)\} \to \mathcal{N}(0,
+\{g'(\theta)\}^2 \sigma^2)</span><script type="math/tex">\sqrt n \{g(Z_n)-g(\theta)\} \to \mathcal{N}(0,
+\{g'(\theta)\}^2 \sigma^2)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>.</p>
+<h3 id="hypothesis-testing">Hypothesis testing<a class="headerlink" href="#hypothesis-testing" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex"><span class="MathJax_Preview">\Theta_i</span><script type="math/tex">\Theta_i</script></span> disjoint subsets of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>. <span class="arithmatex"><span class="MathJax_Preview">H_i: \theta \in \Theta_i</span><script type="math/tex">H_i: \theta \in \Theta_i</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">i=1,2</span><script type="math/tex">i=1,2</script></span>. <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> is the <em>null hypothesis</em>, <span class="arithmatex"><span class="MathJax_Preview">H_1</span><script type="math/tex">H_1</script></span> is the alternative. Test
+<span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> against <span class="arithmatex"><span class="MathJax_Preview">H_1</span><script type="math/tex">H_1</script></span> if we believe <span class="arithmatex"><span class="MathJax_Preview">\theta in \Theta_0</span><script type="math/tex">\theta in \Theta_0</script></span> or <span class="arithmatex"><span class="MathJax_Preview">\Theta_1</span><script type="math/tex">\Theta_1</script></span>. Decide to
+reject <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>. Data only to disprove <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>, lack of evidence does not mean <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>
+is true (innocent until proven guilty). A test statistics <span class="arithmatex"><span class="MathJax_Preview">\psi \in {0, 1}</span><script type="math/tex">\psi \in {0, 1}</script></span>
+such that <span class="arithmatex"><span class="MathJax_Preview">\psi=0</span><script type="math/tex">\psi=0</script></span> means <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> not reject, if <span class="arithmatex"><span class="MathJax_Preview">\psi=1</span><script type="math/tex">\psi=1</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> rejected. Rejection region of a test <span class="arithmatex"><span class="MathJax_Preview">\psi</span><script type="math/tex">\psi</script></span> is</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+R_\psi = \{ x \in E^n: \psi = 1\}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+R_\psi = \{ x \in E^n: \psi = 1\}
+\end{aligned}
+</script>
+</div>
+<p>Type 1 error <span class="arithmatex"><span class="MathJax_Preview">\alpha_\psi: P(\psi = 1 \vert H_0)</span><script type="math/tex">\alpha_\psi: P(\psi = 1 \vert H_0)</script></span>, type 2 error <span class="arithmatex"><span class="MathJax_Preview">\beta_\psi =
+P(\psi = 0 \vert H_1)</span><script type="math/tex">\beta_\psi =
+P(\psi = 0 \vert H_1)</script></span>. Power of <span class="arithmatex"><span class="MathJax_Preview">\psi</span><script type="math/tex">\psi</script></span>: <span class="arithmatex"><span class="MathJax_Preview">\pi_\psi = \inf_{\theta \in \Theta_1}
+\{1 - \beta_\psi(\theta)\}</span><script type="math/tex">\pi_\psi = \inf_{\theta \in \Theta_1}
+\{1 - \beta_\psi(\theta)\}</script></span>. Asymptotic Level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> if <span class="arithmatex"><span class="MathJax_Preview">\lim_{n\to \infty}
+\alpha_{\psi_n}(\theta) \leq \alpha</span><script type="math/tex">\lim_{n\to \infty}
+\alpha_{\psi_n}(\theta) \leq \alpha</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\forall \theta \in \Theta_0</span><script type="math/tex">\forall \theta \in \Theta_0</script></span>. In general
+<span class="arithmatex"><span class="MathJax_Preview">\psi=1(T_n &gt; c)</span><script type="math/tex">\psi=1(T_n &gt; c)</script></span> for test statistic <span class="arithmatex"><span class="MathJax_Preview">T_n</span><script type="math/tex">T_n</script></span>, threshold <span class="arithmatex"><span class="MathJax_Preview">c\in\mathbb{R}</span><script type="math/tex">c\in\mathbb{R}</script></span>,
+rejection region <span class="arithmatex"><span class="MathJax_Preview">R_\psi = \{ T_n &gt; c \}</span><script type="math/tex">R_\psi = \{ T_n &gt; c \}</script></span>. <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>-value of a test <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha</span><script type="math/tex">\psi_\alpha</script></span> is
+the smallest level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> at which <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha</span><script type="math/tex">\psi_\alpha</script></span> reject <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>. Random and
+depends on the sample. Rule: <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>-value <span class="arithmatex"><span class="MathJax_Preview">\leq \alpha</span><script type="math/tex">\leq \alpha</script></span> iff <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> is rejected
+<span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha</span><script type="math/tex">\psi_\alpha</script></span> at the (asymptotic) level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span>.</p>
+<h3 id="methods-of-estimation">Methods of estimation<a class="headerlink" href="#methods-of-estimation" title="Permanent link">&para;</a></h3>
+<p>Three methods: MLE, methods of moments, M-estimators. <em>Total variance distance</em> is <span class="arithmatex"><span class="MathJax_Preview">TV(P_\theta, P_\eta) = \max_{A\subset E} \vert P_\theta(A) -
+P_\eta(A) \vert</span><script type="math/tex">TV(P_\theta, P_\eta) = \max_{A\subset E} \vert P_\theta(A) -
+P_\eta(A) \vert</script></span> Discrete case is equal <span class="arithmatex"><span class="MathJax_Preview">1/2 \sum_{x\in E} \vert
+p_\theta(x)-p_\eta(x) \vert</span><script type="math/tex">1/2 \sum_{x\in E} \vert
+p_\theta(x)-p_\eta(x) \vert</script></span>. Continuous case is <span class="arithmatex"><span class="MathJax_Preview">1/2 \int_E \vert
+f_\theta(x)-f_\eta(x) \vert dx</span><script type="math/tex">1/2 \int_E \vert
+f_\theta(x)-f_\eta(x) \vert dx</script></span>. TV is a distance between probability
+distribution. KL divergence is <span class="arithmatex"><span class="MathJax_Preview">K(P_\theta, P_\eta) = \int_E f_\theta(x) \log
+\{f_\theta(x)/f_\eta(x)\} dx</span><script type="math/tex">K(P_\theta, P_\eta) = \int_E f_\theta(x) \log
+\{f_\theta(x)/f_\eta(x)\} dx</script></span> (continuous). <span class="arithmatex"><span class="MathJax_Preview">K(P_\theta, P_\eta) \geq 0</span><script type="math/tex">K(P_\theta, P_\eta) \geq 0</script></span>,
+definite if zero, then args are equal. KL is a divergence, and the asymmetry is
+the key to estimate it. Minimizes <span class="arithmatex"><span class="MathJax_Preview">KL</span><script type="math/tex">KL</script></span> is equivalent to max. <span class="arithmatex"><span class="MathJax_Preview">\sum_n \log
+p_\theta(X_i)</span><script type="math/tex">\sum_n \log
+p_\theta(X_i)</script></span>. Likelihood is <span class="arithmatex"><span class="MathJax_Preview">L_n(x_1, \dots, x_n, \theta) = \prod_{i=1}^n
+f_\theta(x_i)</span><script type="math/tex">L_n(x_1, \dots, x_n, \theta) = \prod_{i=1}^n
+f_\theta(x_i)</script></span>. MLE is defined as</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\hat \theta_n^{MLE} = \textrm{argmax}_{\theta \in \Theta} \log\{L(X_1, \dots,
+X_n, \theta)\}.
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\hat \theta_n^{MLE} = \textrm{argmax}_{\theta \in \Theta} \log\{L(X_1, \dots,
+X_n, \theta)\}.
+\end{aligned}
+</script>
+</div>
+<p>Multivariate concave functions is <span class="arithmatex"><span class="MathJax_Preview">x^T\textbf{H}h(\theta)x \leq 0</span><script type="math/tex">x^T\textbf{H}h(\theta)x \leq 0</script></span> for all <span class="arithmatex"><span class="MathJax_Preview">x
+\in \mathbb{R}^d</span><script type="math/tex">x
+\in \mathbb{R}^d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\theta \in \Theta</span><script type="math/tex">\theta \in \Theta</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">\textbf{H}h(\theta)</span><script type="math/tex">\textbf{H}h(\theta)</script></span> is the
+hessian matrix. Strictly concave with strict equality for some <span class="arithmatex"><span class="MathJax_Preview">\vec x \neq
+\vec 0</span><script type="math/tex">\vec x \neq
+\vec 0</script></span>. Optimality <span class="arithmatex"><span class="MathJax_Preview">\nabla h(\theta) = \vec 0</span><script type="math/tex">\nabla h(\theta) = \vec 0</script></span>.</p>
+<p>Bernouilli, Poisson, Gaussian mean <span class="arithmatex"><span class="MathJax_Preview">\bar X_n</span><script type="math/tex">\bar X_n</script></span>, Gaussian variance biased sample
+variance. Under regularity conditions <span class="arithmatex"><span class="MathJax_Preview">\hat \theta_n^{MLE} \to \theta^*</span><script type="math/tex">\hat \theta_n^{MLE} \to \theta^*</script></span> in
+<span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>. <span class="arithmatex"><span class="MathJax_Preview">Cov(AX+B) = A\Sigma A^T</span><script type="math/tex">Cov(AX+B) = A\Sigma A^T</script></span>. CLT Multivariate <span class="arithmatex"><span class="MathJax_Preview">\sqrt{n}\Sigma^{-1/2} (\bar
+X_n -\mu) \to \mathcal{N}_d(0, I_d)</span><script type="math/tex">\sqrt{n}\Sigma^{-1/2} (\bar
+X_n -\mu) \to \mathcal{N}_d(0, I_d)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Delta <span class="arithmatex"><span class="MathJax_Preview">\Delta</span><script type="math/tex">\Delta</script></span> method multivariate
+<span class="arithmatex"><span class="MathJax_Preview">\sqrt{n}\{g(T_n) - g(\theta)\} \to \mathcal{N}_k\{0, \nabla g(\theta)^T \Sigma
+\nabla g(\theta)\}</span><script type="math/tex">\sqrt{n}\{g(T_n) - g(\theta)\} \to \mathcal{N}_k\{0, \nabla g(\theta)^T \Sigma
+\nabla g(\theta)\}</script></span>, <span class="arithmatex"><span class="MathJax_Preview">g: \mathbb{R}^d\to \mathbb{R}^k</span><script type="math/tex">g: \mathbb{R}^d\to \mathbb{R}^k</script></span>.</p>
+<p>Fischer information: <span class="arithmatex"><span class="MathJax_Preview">l(\theta) = \log L_1(X, \theta)</span><script type="math/tex">l(\theta) = \log L_1(X, \theta)</script></span>, then</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+I(\theta) = - E[\textbf{H}l(\theta)] = var[l'(\theta)] = -
+E[l''(\theta)],
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+I(\theta) = - E[\textbf{H}l(\theta)] = var[l'(\theta)] = -
+E[l''(\theta)],
+\end{aligned}
+</script>
+</div>
+<p>where last two equalities only for <span class="arithmatex"><span class="MathJax_Preview">\theta \in \mathbb{R}</span><script type="math/tex">\theta \in \mathbb{R}</script></span>. <strong>Don't forget the minus sign.</strong></p>
+<h3 id="asymptotic-normality-of-the-mle">Asymptotic normality of the MLE<a class="headerlink" href="#asymptotic-normality-of-the-mle" title="Permanent link">&para;</a></h3>
+<p>If <span class="arithmatex"><span class="MathJax_Preview">\theta^* \in \Theta</span><script type="math/tex">\theta^* \in \Theta</script></span> (true parameter) assume the following: identifiable,
+support of <span class="arithmatex"><span class="MathJax_Preview">P_\theta</span><script type="math/tex">P_\theta</script></span> does not depends on <span class="arithmatex"><span class="MathJax_Preview">\theta^*</span><script type="math/tex">\theta^*</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\theta^*</span><script type="math/tex">\theta^*</script></span> is not on the
+boundaries of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>, <span class="arithmatex"><span class="MathJax_Preview">I(\theta)</span><script type="math/tex">I(\theta)</script></span> is invertible on <span class="arithmatex"><span class="MathJax_Preview">B_\delta(\theta)</span><script type="math/tex">B_\delta(\theta)</script></span>, and
+some other technical conditions, then as <span class="arithmatex"><span class="MathJax_Preview">n\to \infty</span><script type="math/tex">n\to \infty</script></span></p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\hat \theta_n^{MLE} &amp; \to \theta^*, \textrm{in} \ P\\
+\sqrt n (\hat \theta_n^{MLE} - \theta^*) &amp; \to \mathcal{N}_d\{\vec{0},
+I^{-1}(\theta)\}, \textrm{in} \ (d)
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\hat \theta_n^{MLE} &amp; \to \theta^*, \textrm{in} \ P\\
+\sqrt n (\hat \theta_n^{MLE} - \theta^*) &amp; \to \mathcal{N}_d\{\vec{0},
+I^{-1}(\theta)\}, \textrm{in} \ (d)
+\end{aligned}
+</script>
+</div>
+<p>w.r.t <span class="arithmatex"><span class="MathJax_Preview">P_{\theta^*}</span><script type="math/tex">P_{\theta^*}</script></span>.</p>
+<h3 id="methods-of-moments">Methods of Moments<a class="headerlink" href="#methods-of-moments" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex"><span class="MathJax_Preview">m_k(\theta) = E_\theta[X_1^k]</span><script type="math/tex">m_k(\theta) = E_\theta[X_1^k]</script></span>. Empirical moments are the plug in averages
+<span class="arithmatex"><span class="MathJax_Preview">\hat m_k = n^{-1} \sum_{i=1}^n g_k(X_i)</span><script type="math/tex">\hat m_k = n^{-1} \sum_{i=1}^n g_k(X_i)</script></span>, for some differentiable (different)
+<span class="arithmatex"><span class="MathJax_Preview">g_k</span><script type="math/tex">g_k</script></span>. From LLN, <span class="arithmatex"><span class="MathJax_Preview">\hat m_K \to m_k(\theta)</span><script type="math/tex">\hat m_K \to m_k(\theta)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span> or a.s. Then the method of
+moments identifies <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> by solving <span class="arithmatex"><span class="MathJax_Preview">\hat\theta^{MM} =M^1(\hat m_1, \dots,
+\hat m_k)</span><script type="math/tex">\hat\theta^{MM} =M^1(\hat m_1, \dots,
+\hat m_k)</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">M^{-1} \in C^1[B_\delta\{M(\theta)\}]</span><script type="math/tex">M^{-1} \in C^1[B_\delta\{M(\theta)\}]</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">\Sigma(\Theta)=Cov_\theta(X_1, \dots, X_1^d)</span><script type="math/tex">\Sigma(\Theta)=Cov_\theta(X_1, \dots, X_1^d)</script></span>. Then</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\sqrt n (\hat \theta^{MM}_n - \theta) \to \mathcal{N}\{0, \Gamma(\theta)\},
+\ w.r.t \ P_\theta
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\sqrt n (\hat \theta^{MM}_n - \theta) \to \mathcal{N}\{0, \Gamma(\theta)\},
+\ w.r.t \ P_\theta
+\end{aligned}
+</script>
+</div>
+<p>in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, where</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\Gamma(\theta) = [\partial_\theta M^{-1}\{M(\theta)\}]^T \Sigma(\theta) [\partial_\theta M^{-1}\{M(\theta)\}]
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\Gamma(\theta) = [\partial_\theta M^{-1}\{M(\theta)\}]^T \Sigma(\theta) [\partial_\theta M^{-1}\{M(\theta)\}]
+\end{aligned}
+</script>
+</div>
+<p>In general <span class="arithmatex"><span class="MathJax_Preview">MLE</span><script type="math/tex">MLE</script></span> more accurate than <span class="arithmatex"><span class="MathJax_Preview">MM</span><script type="math/tex">MM</script></span>, MLE is good if model is misspecified,
+sometimes <span class="arithmatex"><span class="MathJax_Preview">MLE</span><script type="math/tex">MLE</script></span> is intractable, but <span class="arithmatex"><span class="MathJax_Preview">MM</span><script type="math/tex">MM</script></span> is easier.</p>
+<h3 id="m-estimation">M-estimation<a class="headerlink" href="#m-estimation" title="Permanent link">&para;</a></h3>
+<p>Find a function <span class="arithmatex"><span class="MathJax_Preview">\rho: E \times \mathcal{M} \to \mathbb{R}</span><script type="math/tex">\rho: E \times \mathcal{M} \to \mathbb{R}</script></span> where <span class="arithmatex"><span class="MathJax_Preview">\mathcal{M}</span><script type="math/tex">\mathcal{M}</script></span>
+is the set of all possible values of <span class="arithmatex"><span class="MathJax_Preview">\mu*</span><script type="math/tex">\mu*</script></span>, such that <span class="arithmatex"><span class="MathJax_Preview">\mathcal{Q}(\mu)=
+E\{\rho(X_1, \mu)\}</span><script type="math/tex">\mathcal{Q}(\mu)=
+E\{\rho(X_1, \mu)\}</script></span> achieves its minimum at <span class="arithmatex"><span class="MathJax_Preview">\mu=\mu^*</span><script type="math/tex">\mu=\mu^*</script></span>. For <span class="arithmatex"><span class="MathJax_Preview">\rho</span><script type="math/tex">\rho</script></span> is
+<span class="arithmatex"><span class="MathJax_Preview">L^2</span><script type="math/tex">L^2</script></span>-distance <span class="arithmatex"><span class="MathJax_Preview">\mu^*= EX</span><script type="math/tex">\mu^*= EX</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">\rho</span><script type="math/tex">\rho</script></span> is <span class="arithmatex"><span class="MathJax_Preview">L^1</span><script type="math/tex">L^1</script></span>-distance then <span class="arithmatex"><span class="MathJax_Preview">\mu^*</span><script type="math/tex">\mu^*</script></span> is the
+median. If <span class="arithmatex"><span class="MathJax_Preview">\rho(x, \mu) = - \log L_1(x, \mu)</span><script type="math/tex">\rho(x, \mu) = - \log L_1(x, \mu)</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\mu^* =
+\hat\theta_n^{MLE}</span><script type="math/tex">\mu^* =
+\hat\theta_n^{MLE}</script></span>.  Define <span class="arithmatex"><span class="MathJax_Preview">\mathcal{Q}_n(\mu)= \sum_{i=1}^n \rho(x_i,
+\mu)</span><script type="math/tex">\mathcal{Q}_n(\mu)= \sum_{i=1}^n \rho(x_i,
+\mu)</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">J(\mu) = \frac{\partial^2Q}{\partial \mu \partial \mu^T}(\mu)</span><script type="math/tex">J(\mu) = \frac{\partial^2Q}{\partial \mu \partial \mu^T}(\mu)</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">i,j=1, \dots, n</span><script type="math/tex">i,j=1, \dots, n</script></span> and <span class="arithmatex"><span class="MathJax_Preview">K(\mu) = Cov(\partial_\mu(X_1, \mu)</span><script type="math/tex">K(\mu) = Cov(\partial_\mu(X_1, \mu)</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">\mu^* \in
+\mathcal{M}</span><script type="math/tex">\mu^* \in
+\mathcal{M}</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\hat\mu_n \to \mu^*</span><script type="math/tex">\hat\mu_n \to \mu^*</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>, and asymptotic distribution of
+<span class="arithmatex"><span class="MathJax_Preview">\sqrt n (\mu^n-\mu^*)</span><script type="math/tex">\sqrt n (\mu^n-\mu^*)</script></span> is centered gaussian with variance</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+J(\mu^*)^{-1}K(\mu^*)J(\mu^*)^{-1}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+J(\mu^*)^{-1}K(\mu^*)J(\mu^*)^{-1}
+\end{aligned}
+</script>
+</div>
+<h3 id="hypothesis">Hypothesis<a class="headerlink" href="#hypothesis" title="Permanent link">&para;</a></h3>
+<p>T-test for <span class="arithmatex"><span class="MathJax_Preview">\sigma^2</span><script type="math/tex">\sigma^2</script></span> unknown for gaussian, Wald's test for asymptotic
+normality of <span class="arithmatex"><span class="MathJax_Preview">MLE</span><script type="math/tex">MLE</script></span>, multivariate parameters (implicit hypothesis). Goodness of
+fit test. For <span class="arithmatex"><span class="MathJax_Preview">H_0: \mu_x = \mu_y</span><script type="math/tex">H_0: \mu_x = \mu_y</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_1 = \mu_x \neq \mu_y</span><script type="math/tex">H_1 = \mu_x \neq \mu_y</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">m=cn</span><script type="math/tex">m=cn</script></span> as
+<span class="arithmatex"><span class="MathJax_Preview">n\to \infty</span><script type="math/tex">n\to \infty</script></span>,</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+T_{n, m} = \frac{\bar X_n - \bar Y_m - (\mu_x - \mu_y)}{\sqrt{\hat \sigma_x^2/n + \hat \sigma_y^2/m}} \to \mathcal{N}(0, 1)
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+T_{n, m} = \frac{\bar X_n - \bar Y_m - (\mu_x - \mu_y)}{\sqrt{\hat \sigma_x^2/n + \hat \sigma_y^2/m}} \to \mathcal{N}(0, 1)
+\end{aligned}
+</script>
+</div>
+<p>where <span class="arithmatex"><span class="MathJax_Preview">\sigma_x^2</span><script type="math/tex">\sigma_x^2</script></span> and <span class="arithmatex"><span class="MathJax_Preview">\sigma_y^2</span><script type="math/tex">\sigma_y^2</script></span> are the unbiased estimator of variance of
+<span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span> and <span class="arithmatex"><span class="MathJax_Preview">Y</span><script type="math/tex">Y</script></span>. Rejection region is of type <span class="arithmatex"><span class="MathJax_Preview">{T_{n, m} &gt; q_\alpha}</span><script type="math/tex">{T_{n, m} &gt; q_\alpha}</script></span>. One sided,
+two sample test. If <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">m</span><script type="math/tex">m</script></span> are small, we can't apply Slutsky.</p>
+<p>The <span class="arithmatex"><span class="MathJax_Preview">\chi^2</span><script type="math/tex">\chi^2</script></span> distribution with <span class="arithmatex"><span class="MathJax_Preview">d &gt; 0</span><script type="math/tex">d &gt; 0</script></span> degree of freedom is the law of
+<span class="arithmatex"><span class="MathJax_Preview">\sum_{i=1}^d Z_i</span><script type="math/tex">\sum_{i=1}^d Z_i</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">Z_i</span><script type="math/tex">Z_i</script></span> are iid standard Gaussian. <span class="arithmatex"><span class="MathJax_Preview">\chi^2_2 =
+Exp(1/2)</span><script type="math/tex">\chi^2_2 =
+Exp(1/2)</script></span>. PDF is <span class="arithmatex"><span class="MathJax_Preview">\Gamma(d/2, 1/2)</span><script type="math/tex">\Gamma(d/2, 1/2)</script></span>. Properties for <span class="arithmatex"><span class="MathJax_Preview">V \sim \chi^2_d</span><script type="math/tex">V \sim \chi^2_d</script></span>. <span class="arithmatex"><span class="MathJax_Preview">EV =
+d</span><script type="math/tex">EV =
+d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">var(V) = 2d</span><script type="math/tex">var(V) = 2d</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">S_n</span><script type="math/tex">S_n</script></span> is the biased sample variance, then <span class="arithmatex"><span class="MathJax_Preview">\bar X_n \perp
+S_n</span><script type="math/tex">\bar X_n \perp
+S_n</script></span> for all <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">nS_n/\sigma^2 \sim \chi^2_{n-1}</span><script type="math/tex">nS_n/\sigma^2 \sim \chi^2_{n-1}</script></span>.</p>
+<p>For <span class="arithmatex"><span class="MathJax_Preview">d \in \mathbb{N}^*</span><script type="math/tex">d \in \mathbb{N}^*</script></span>, the Student's <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span> distribution with <span class="arithmatex"><span class="MathJax_Preview">d</span><script type="math/tex">d</script></span> d.o.f <span class="arithmatex"><span class="MathJax_Preview">t_d</span><script type="math/tex">t_d</script></span>
+is the law of the random variable <span class="arithmatex"><span class="MathJax_Preview">Z/\sqrt{V/d}</span><script type="math/tex">Z/\sqrt{V/d}</script></span> where <span class="arithmatex"><span class="MathJax_Preview">Z \sim \mathcal{N}(0,
+1)</span><script type="math/tex">Z \sim \mathcal{N}(0,
+1)</script></span> and <span class="arithmatex"><span class="MathJax_Preview">V \sim \chi^2_d</span><script type="math/tex">V \sim \chi^2_d</script></span> and <span class="arithmatex"><span class="MathJax_Preview">Z \perp V</span><script type="math/tex">Z \perp V</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">T_n = \sqrt n \bar X_n/\sqrt{
+\tilde S_n}</span><script type="math/tex">T_n = \sqrt n \bar X_n/\sqrt{
+\tilde S_n}</script></span>, then $T_n \sim <span class="arithmatex"><span class="MathJax_Preview">t_{n-1}</span><script type="math/tex">t_{n-1}</script></span>. Student's <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span> test with non asymptotic
+level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> is of type <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha = 1(\vert T_n \vert &gt;
+q_{\alpha/2})</span><script type="math/tex">\psi_\alpha = 1(\vert T_n \vert &gt;
+q_{\alpha/2})</script></span>. One sided we have <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha = 1(T_n &gt; q_{\alpha})</span><script type="math/tex">\psi_\alpha = 1(T_n &gt; q_{\alpha})</script></span>. For two
+sample <span class="arithmatex"><span class="MathJax_Preview">T-test</span><script type="math/tex">T-test</script></span>, Test statistics is the same as with normality, but the degree
+of freedom is defined by Welch-Satterhwaite formula.</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+N = \Big(\frac{\sigma_x^4}{n^2(n-1)} + \frac{\sigma_y^4}{m^2(m-1)}\Big)^{-1}(\sigma_x^2/n + \sigma_y^2/m)^2
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+N = \Big(\frac{\sigma_x^4}{n^2(n-1)} + \frac{\sigma_y^4}{m^2(m-1)}\Big)^{-1}(\sigma_x^2/n + \sigma_y^2/m)^2
+\end{aligned}
+</script>
+</div>
+<p>Advantage of <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span>-test exact test, drawback of popluation is gaussian.</p>
+<p>Test on MLE. If <span class="arithmatex"><span class="MathJax_Preview">\theta \in \mathbb{R}^d</span><script type="math/tex">\theta \in \mathbb{R}^d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_0: \theta = \theta_0</span><script type="math/tex">H_0: \theta = \theta_0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_1:
+\theta \neq \theta_0</span><script type="math/tex">H_1:
+\theta \neq \theta_0</script></span>, then under <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">\sqrt{n}I(\hat\theta_n^{MLE})^{1/2}(\hat\theta_n^{MLE} - \theta_0) \to
+\mathcal{N}_d(0, 1)</span><script type="math/tex">\sqrt{n}I(\hat\theta_n^{MLE})^{1/2}(\hat\theta_n^{MLE} - \theta_0) \to
+\mathcal{N}_d(0, 1)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Hence by squaring we get in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span></p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+n (\hat\theta_n^{MLE} - \theta_0)^T I(\hat\theta_n^{MLE})(\hat\theta_n^{MLE} - \theta_0) \to \chi^2_d
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+n (\hat\theta_n^{MLE} - \theta_0)^T I(\hat\theta_n^{MLE})(\hat\theta_n^{MLE} - \theta_0) \to \chi^2_d
+\end{aligned}
+</script>
+</div>
+<p>The left side of the equation is denoted as <span class="arithmatex"><span class="MathJax_Preview">T_n</span><script type="math/tex">T_n</script></span>. The Wald's test with
+asymptotic level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> is <span class="arithmatex"><span class="MathJax_Preview">\psi = 1(T_n &gt; q_\alpha)</span><script type="math/tex">\psi = 1(T_n &gt; q_\alpha)</script></span> with <span class="arithmatex"><span class="MathJax_Preview">q_\alpha</span><script type="math/tex">q_\alpha</script></span> is the
+<span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> quantile of <span class="arithmatex"><span class="MathJax_Preview">\chi_d^2</span><script type="math/tex">\chi_d^2</script></span>. Wald test also valid if <span class="arithmatex"><span class="MathJax_Preview">H_1</span><script type="math/tex">H_1</script></span> is one sided,
+but less powerful.</p>
+<p>Test on log likelihood: for checking if models with <span class="arithmatex"><span class="MathJax_Preview">d</span><script type="math/tex">d</script></span> parameters can be
+assumed, we can use Wilk's Theorem. If we assume the big model has <span class="arithmatex"><span class="MathJax_Preview">r</span><script type="math/tex">r</script></span> more
+dimension than the smaller model, <span class="arithmatex"><span class="MathJax_Preview">\theta^{MLE}_n</span><script type="math/tex">\theta^{MLE}_n</script></span> is the MLE and <span class="arithmatex"><span class="MathJax_Preview">\theta_n^c</span><script type="math/tex">\theta_n^c</script></span> is
+the constrained MLE the smaller model, then</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+T_n = 2\{l_n(\theta_n) - l_n(\theta_n^c)\} \to \chi^2_{d-r}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+T_n = 2\{l_n(\theta_n) - l_n(\theta_n^c)\} \to \chi^2_{d-r}
+\end{aligned}
+</script>
+</div>
+<p>in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Where <span class="arithmatex"><span class="MathJax_Preview">l(\cdot)</span><script type="math/tex">l(\cdot)</script></span> is the log-likelhood as a function of
+<span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>. The test is then <span class="arithmatex"><span class="MathJax_Preview">\psi = 1(T_n &gt; q_\alpha)</span><script type="math/tex">\psi = 1(T_n &gt; q_\alpha)</script></span> with <span class="arithmatex"><span class="MathJax_Preview">q_\alpha</span><script type="math/tex">q_\alpha</script></span> the
+<span class="arithmatex"><span class="MathJax_Preview">(1-\alpha)</span><script type="math/tex">(1-\alpha)</script></span> quantiles of <span class="arithmatex"><span class="MathJax_Preview">\chi^2_{d-r}</span><script type="math/tex">\chi^2_{d-r}</script></span>.</p>
+<p>Implicit hypotheses: if <span class="arithmatex"><span class="MathJax_Preview">\theta \in \mathbb{R}^d</span><script type="math/tex">\theta \in \mathbb{R}^d</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">g: \mathbb{R}^d \to
+\mathbb{R}^k</span><script type="math/tex">g: \mathbb{R}^d \to
+\mathbb{R}^k</script></span>, <span class="arithmatex"><span class="MathJax_Preview">k&lt;d</span><script type="math/tex">k&lt;d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">g\in C^1(\mathbb{R})</span><script type="math/tex">g\in C^1(\mathbb{R})</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">H_0: g(\theta) = 0</span><script type="math/tex">H_0: g(\theta) = 0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_1:
+g(\theta) \neq 0</span><script type="math/tex">H_1:
+g(\theta) \neq 0</script></span>. Then <span class="arithmatex"><span class="MathJax_Preview">\Delta</span><script type="math/tex">\Delta</script></span> method and assuming <span class="arithmatex"><span class="MathJax_Preview">g(\theta) = 0</span><script type="math/tex">g(\theta) = 0</script></span> we get</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+T_n = n g(\hat\theta_n) \Gamma^{-1}(\hat\theta_n) g(\hat \theta_n) \to \chi^2_k,
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+T_n = n g(\hat\theta_n) \Gamma^{-1}(\hat\theta_n) g(\hat \theta_n) \to \chi^2_k,
+\end{aligned}
+</script>
+</div>
+<p>in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">\Gamma(\theta) = \nabla g(\theta)^T \Sigma(\theta) \nabla
+g(\theta) \in \mathbb{R}^{k\times k}</span><script type="math/tex">\Gamma(\theta) = \nabla g(\theta)^T \Sigma(\theta) \nabla
+g(\theta) \in \mathbb{R}^{k\times k}</script></span>. Check if <span class="arithmatex"><span class="MathJax_Preview">T_n &gt; q_\alpha</span><script type="math/tex">T_n &gt; q_\alpha</script></span> for <span class="arithmatex"><span class="MathJax_Preview">q_\alpha</span><script type="math/tex">q_\alpha</script></span>
+being the <span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> quantile of <span class="arithmatex"><span class="MathJax_Preview">\chi^2_k</span><script type="math/tex">\chi^2_k</script></span>.</p>
+<p>Goodness of fit: for discrete case, with <span class="arithmatex"><span class="MathJax_Preview">K</span><script type="math/tex">K</script></span> distinct values,</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+T_n = n \sum_{j=1}^K (\hat p_j - p^0_j)^2/p^0_j \to \chi^2_{\textbf{K-1}}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+T_n = n \sum_{j=1}^K (\hat p_j - p^0_j)^2/p^0_j \to \chi^2_{\textbf{K-1}}
+\end{aligned}
+</script>
+</div>
+<p>Use the <span class="arithmatex"><span class="MathJax_Preview">T_n</span><script type="math/tex">T_n</script></span> and <span class="arithmatex"><span class="MathJax_Preview">\chi^2_{K-1}</span><script type="math/tex">\chi^2_{K-1}</script></span> to make the test and <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>-values.</p>
+<p>Empirical CDF: <span class="arithmatex"><span class="MathJax_Preview">F_n(t) = 1/n \sum_{i=1}^n 1(X_i \leq t)</span><script type="math/tex">F_n(t) = 1/n \sum_{i=1}^n 1(X_i \leq t)</script></span>. Glivenko-Cantelli
+Theorem <span class="arithmatex"><span class="MathJax_Preview">\sum_{t\in \mathbb{R}} \vert F_n(t) - F(t) \vert \to 0</span><script type="math/tex">\sum_{t\in \mathbb{R}} \vert F_n(t) - F(t) \vert \to 0</script></span> a.s. By CLT,
+<span class="arithmatex"><span class="MathJax_Preview">F_n(t)</span><script type="math/tex">F_n(t)</script></span> converge <span class="arithmatex"><span class="MathJax_Preview">F(t)</span><script type="math/tex">F(t)</script></span> with variance <span class="arithmatex"><span class="MathJax_Preview">F(t) (1-F(t))</span><script type="math/tex">F(t) (1-F(t))</script></span>. Donsker theorem
+provides the distribution of of Glivenko-Cantelli statistics (supremum brownian
+bridge). If <span class="arithmatex"><span class="MathJax_Preview">H_0: F = F^0</span><script type="math/tex">H_0: F = F^0</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">H_1: F \neq F^0</span><script type="math/tex">H_1: F \neq F^0</script></span>. then with Kolmogorv-Smirnov
+let <span class="arithmatex"><span class="MathJax_Preview">T_n = \sup_{t \in \mathbb{R}} \sqrt n \vert F_n(t) - F^0(t)\vert</span><script type="math/tex">T_n = \sup_{t \in \mathbb{R}} \sqrt n \vert F_n(t) - F^0(t)\vert</script></span>, then use a
+pivot and check the KS test. Otherwise check the <span class="arithmatex"><span class="MathJax_Preview">Q-Q</span><script type="math/tex">Q-Q</script></span> plots.</p>
+<h3 id="lm">LM<a class="headerlink" href="#lm" title="Permanent link">&para;</a></h3>
+<p>The regression function <span class="arithmatex"><span class="MathJax_Preview">f(x) = E[Y\vert X= x]</span><script type="math/tex">f(x) = E[Y\vert X= x]</script></span> is the regression function. The least square estimator is</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+\hat \beta = \textrm{arg}\min_{\beta \in \mathbb{R}^p} \sum_{i=1}^n (Y_i - X_i^T\beta)^2
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\hat \beta = \textrm{arg}\min_{\beta \in \mathbb{R}^p} \sum_{i=1}^n (Y_i - X_i^T\beta)^2
+\end{aligned}
+</script>
+</div>
+<p>For statistical inference, the design matrix is deterministic with rank <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>,
+noise are iid gaussian with same unknown variance. <span class="arithmatex"><span class="MathJax_Preview">\hat\sigma^2 = (n-p)^{-1}
+\vert\vert Y - X\hat\beta\vert\vert^2_2</span><script type="math/tex">\hat\sigma^2 = (n-p)^{-1}
+\vert\vert Y - X\hat\beta\vert\vert^2_2</script></span>. Theorems: <span class="arithmatex"><span class="MathJax_Preview">(n-p) \hat \sigma^2/\sigma^2
+\sim \chi^2_{n-p}</span><script type="math/tex">(n-p) \hat \sigma^2/\sigma^2
+\sim \chi^2_{n-p}</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">\hat \beta \perp \hat\sigma^2</span><script type="math/tex">\hat \beta \perp \hat\sigma^2</script></span>. Significance test, for
+<span class="arithmatex"><span class="MathJax_Preview">H_0: \beta_j = 0</span><script type="math/tex">H_0: \beta_j = 0</script></span> vs <span class="arithmatex"><span class="MathJax_Preview">H_1: \beta_j = 0</span><script type="math/tex">H_1: \beta_j = 0</script></span>, if <span class="arithmatex"><span class="MathJax_Preview">\gamma_j</span><script type="math/tex">\gamma_j</script></span> is the <span class="arithmatex"><span class="MathJax_Preview">j</span><script type="math/tex">j</script></span>-th diagnoial coefficient of <span class="arithmatex"><span class="MathJax_Preview">(X^TX)^{-1}</span><script type="math/tex">(X^TX)^{-1}</script></span>, then</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+T_n^{(j)} = \frac{\hat \beta_j - \beta_j}{\sqrt{\hat \sigma^2 \gamma_j}} \sim t_{n-p}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+T_n^{(j)} = \frac{\hat \beta_j - \beta_j}{\sqrt{\hat \sigma^2 \gamma_j}} \sim t_{n-p}
+\end{aligned}
+</script>
+</div>
+<p>Test with non asymptotic level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span>, check <span class="arithmatex"><span class="MathJax_Preview">\vert T_n^{(j)} \vert &gt;
+q_{\alpha/2}(t_{n-p})</span><script type="math/tex">\vert T_n^{(j)} \vert &gt;
+q_{\alpha/2}(t_{n-p})</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">q_{\alpha/2}(t_{n-p})</span><script type="math/tex">q_{\alpha/2}(t_{n-p})</script></span> for <span class="arithmatex"><span class="MathJax_Preview">1-\alpha/2</span><script type="math/tex">1-\alpha/2</script></span> quantile
+of <span class="arithmatex"><span class="MathJax_Preview">t_{n-p}</span><script type="math/tex">t_{n-p}</script></span>.</p>
+<h3 id="glm">GLM<a class="headerlink" href="#glm" title="Permanent link">&para;</a></h3>
+<p>Generalized linear models have two components <span class="arithmatex"><span class="MathJax_Preview">Y</span><script type="math/tex">Y</script></span> continuous r.v with $Y \vert
+X = x $ following some distribution with mean <span class="arithmatex"><span class="MathJax_Preview">\mu(x) = g^{-1}(x^T\beta)</span><script type="math/tex">\mu(x) = g^{-1}(x^T\beta)</script></span>, the
+regression function, <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> is the link function. For poisson <span class="arithmatex"><span class="MathJax_Preview">g(x) =
+x^{-1}</span><script type="math/tex">g(x) =
+x^{-1}</script></span>. Exponential family: density has the form</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+f_\theta(y) = h(y) \exp[&lt;\vec{\eta}(\theta), \vec{T}(y)&gt; - B(\theta)].
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+f_\theta(y) = h(y) \exp[&lt;\vec{\eta}(\theta), \vec{T}(y)&gt; - B(\theta)].
+\end{aligned}
+</script>
+</div>
+<p>For gaussian, if <span class="arithmatex"><span class="MathJax_Preview">\mu, \sigma^2</span><script type="math/tex">\mu, \sigma^2</script></span> is unkown, then <span class="arithmatex"><span class="MathJax_Preview">\theta = (\mu/\sigma^2,
+-1/2\sigma^2)</span><script type="math/tex">\theta = (\mu/\sigma^2,
+-1/2\sigma^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T(y) = (y, y^2)</span><script type="math/tex">T(y) = (y, y^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">B(\theta) = \mu^2/(2\sigma^2)+\log(\sigma
+\sqrt{2\pi}</span><script type="math/tex">B(\theta) = \mu^2/(2\sigma^2)+\log(\sigma
+\sqrt{2\pi}</script></span>. If only <span class="arithmatex"><span class="MathJax_Preview">\mu</span><script type="math/tex">\mu</script></span> is unkown, <span class="arithmatex"><span class="MathJax_Preview">\eta = (\mu/\sigma^2)</span><script type="math/tex">\eta = (\mu/\sigma^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T(y) = y</span><script type="math/tex">T(y) = y</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">B(\theta) = \mu^2/2\sigma^2</span><script type="math/tex">B(\theta) = \mu^2/2\sigma^2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">h(y) =
+\exp(y^2/2\sigma^2)/\sqrt{2\pi\sigma^2}</span><script type="math/tex">h(y) =
+\exp(y^2/2\sigma^2)/\sqrt{2\pi\sigma^2}</script></span>. Poisson, Bernouilli, Gamma, Inverse
+Gamma, Inverse Gaussian, <span class="arithmatex"><span class="MathJax_Preview">\chi^2</span><script type="math/tex">\chi^2</script></span>, Beta, Binomial, negative binomial are also
+exponential. For <span class="arithmatex"><span class="MathJax_Preview">y\in \mathbb{R}</span><script type="math/tex">y\in \mathbb{R}</script></span> and <span class="arithmatex"><span class="MathJax_Preview">k=1</span><script type="math/tex">k=1</script></span></p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+f_\theta(y) = \exp\Big\{\frac{y\theta - b(\theta)}{\phi} + c(y, \phi)\Big\}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+f_\theta(y) = \exp\Big\{\frac{y\theta - b(\theta)}{\phi} + c(y, \phi)\Big\}
+\end{aligned}
+</script>
+</div>
+<p>If <span class="arithmatex"><span class="MathJax_Preview">\phi</span><script type="math/tex">\phi</script></span> the dispersion parameter is known, then <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is the only
+canonical parameter, if unkown, may/may not be a two parameter exp. family. For
+Gaussian with known <span class="arithmatex"><span class="MathJax_Preview">\sigma^2</span><script type="math/tex">\sigma^2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\theta=\mu</span><script type="math/tex">\theta=\mu</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\phi=\sigma^2</span><script type="math/tex">\phi=\sigma^2</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">b(\theta)=\theta^2/2</span><script type="math/tex">b(\theta)=\theta^2/2</script></span>. For poisson, <span class="arithmatex"><span class="MathJax_Preview">b(\theta)=e^\theta^</span><script type="math/tex">b(\theta)=e^\theta^</script></span>, bernouilli
+<span class="arithmatex"><span class="MathJax_Preview">b(\theta) = \log(1 + e^\theta)</span><script type="math/tex">b(\theta) = \log(1 + e^\theta)</script></span>. For gamma, <span class="arithmatex"><span class="MathJax_Preview">b(\theta)=-\log(-\theta)</span><script type="math/tex">b(\theta)=-\log(-\theta)</script></span>. For
+exp. family, <span class="arithmatex"><span class="MathJax_Preview">E[\partial_\theta l] = 0</span><script type="math/tex">E[\partial_\theta l] = 0</script></span>,
+<span class="arithmatex"><span class="MathJax_Preview">E[\partial^2_{\theta^2} l] + E[\{\partial_\theta l\}^2] = 0</span><script type="math/tex">E[\partial^2_{\theta^2} l] + E[\{\partial_\theta l\}^2] = 0</script></span>, leading to
+<span class="arithmatex"><span class="MathJax_Preview">E[Y] = b'(\theta)</span><script type="math/tex">E[Y] = b'(\theta)</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">Var(Y) = b''(\theta)\phi</span><script type="math/tex">Var(Y) = b''(\theta)\phi</script></span>. The link function has to
+be bijective and <span class="arithmatex"><span class="MathJax_Preview">C^1</span><script type="math/tex">C^1</script></span>. For discrete, link map <span class="arithmatex"><span class="MathJax_Preview">\mathbb{R}_+^*</span><script type="math/tex">\mathbb{R}_+^*</script></span> to
+<span class="arithmatex"><span class="MathJax_Preview">\mathbb{R}</span><script type="math/tex">\mathbb{R}</script></span>. For Bernouilli, logit function is
+<span class="arithmatex"><span class="MathJax_Preview">\log[\mu(x)/\{1-\mu(X)]=X^T\beta</span><script type="math/tex">\log[\mu(x)/\{1-\mu(X)]=X^T\beta</script></span>, or probit with inverse Gaussian cdf as
+link. Canonical link <span class="arithmatex"><span class="MathJax_Preview">g(\mu) = \theta</span><script type="math/tex">g(\mu) = \theta</script></span>. Since <span class="arithmatex"><span class="MathJax_Preview">\mu = b'(\theta)</span><script type="math/tex">\mu = b'(\theta)</script></span>. Then
+<span class="arithmatex"><span class="MathJax_Preview">g = (b')^{-1}</span><script type="math/tex">g = (b')^{-1}</script></span>. Using the canonical link, we have for a random sample</p>
+<div class="arithmatex">
+<div class="MathJax_Preview">
+\begin{aligned}
+l_n(y, X, \beta) = \sum_{i=1}^n \frac{Y_iX_i^T\beta - b(X^T\beta)}{\phi}
+\end{aligned}
+</div>
+<script type="math/tex; mode=display">
+\begin{aligned}
+l_n(y, X, \beta) = \sum_{i=1}^n \frac{Y_iX_i^T\beta - b(X^T\beta)}{\phi}
+\end{aligned}
+</script>
+</div>
+<p>Unique MLE if using the canonical link function.</p>
 <h2 id="see-also-generated">See also (generated)<a class="headerlink" href="#see-also-generated" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../20200430153912-ethz/">ETHZ</a></li>
+<li><a href="../20200430153912-ethz/">ETHZ</a> <em>(similarity: 0.82)</em></li>
+<li><a href="../../decks/">Index</a> <em>(similarity: 0.81)</em></li>
 <li><a href="../python/">Python</a></li>
 <li><a href="../r_cran/">R CRAN</a></li>
+<li><a href="../20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning/">Micromaster Statistics and Data Science: Social Science and Machine Learning</a> <em>(similar: 0.89)</em></li>
+<li><a href="../20220427105143-statistical_traps/">Statistical Traps</a> <em>(similar: 0.81)</em></li>
+<li><a href="../continuing_education/">Continuing Education</a> <em>(similar: 0.80)</em></li>
 </ul>
 
-              
-            </article>
-          </div>
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
         <footer class="md-footer">
-  
-    <nav class="md-footer__inner md-grid" aria-label="Footer">
-      
-        
-        <a href="../20201011155722-jna/" class="md-footer__link md-footer__link--prev" aria-label="Previous: JNA" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              JNA
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning/" class="md-footer__link md-footer__link--next" aria-label="Next: 20201020215418 micromaster statistics and data science social science and machine learning" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              20201020215418 micromaster statistics and data science social science and machine learning
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -1457,10 +3907,15 @@
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "../..", "features": [], "translations": {"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "search": "../../assets/javascripts/workers/search.361d90f1.min.js"}</script>
     
     
-      <script src="../../assets/javascripts/bundle.289a2a4b.min.js"></script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
       

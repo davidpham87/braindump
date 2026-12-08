@@ -31,3 +31,12 @@ Installing ClojureCLR for the whole system under =~/.dotnet/tools/Clojure.Main=
     You have to set the =CLOJURE_LOAD_PATH= environment variable with the root
     path of your dependencies (basically it replace your classpath). The exact
     value depends on OS.
+
+
+** See also (generated)
+
+   - [[file:202005291001-starting_scripting_clojure.org][Starting Scripting Clojure]] (similar: 0.86)
+   - [[file:20200430154528-multiple_environment.org][Multiple Environment]] (similar: 0.86)
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.86)
+   - [[file:20200514114627-tools_deps.org][Clojure tools.deps]] (similar: 0.85)
+   - [[file:20200430154647-shadow_cljs.org][shadow-cljs]] (similar: 0.85)

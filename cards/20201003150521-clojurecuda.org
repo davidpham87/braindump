@@ -104,3 +104,8 @@ compiler).
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20201003214304-clojurecl.org][clojurecl]] (similar: 0.91)
+   - [[file:20201011155722-jna.org][JNA]] (similar: 0.90)
+   - [[file:20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.88)
+   - [[file:cpp.org][C, C++]] (similar: 0.88)
+   - [[file:20200505112138-clojure_reducers.org][Parallel Programming in Clojure with Reducers]] (similar: 0.85)

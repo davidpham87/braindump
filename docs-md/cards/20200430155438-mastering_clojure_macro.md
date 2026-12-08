@@ -101,3 +101,8 @@ id: c2e671b8-6ab6-49a7-a7d1-568bd25d770a
 ## See also (generated)
 
 - [Clojure](../decks/clojure.md)
+- [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.91)*
+- [Clojure Functional Programming Principles](20200524185034-clojure_functional_programming_principles.md) *(similar: 0.89)*
+- [Applied Clojure](20200430155637-applied_clojure.md) *(similar: 0.89)*
+- [Rich Hickey](20200504213225-rich_hickey.md) *(similar: 0.89)*
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.89)*

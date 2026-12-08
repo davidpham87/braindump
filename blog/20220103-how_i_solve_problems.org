@@ -34,4 +34,8 @@
 
 ** See also (generated)
 
-   - [[file:../cards/20220103-skepticism.org][Scientific Method: Skepticism]]
+   - [[file:../cards/20220103-skepticism.org][Scientific Method: Skepticism]] (similarity: 0.92)
+   - [[file:../cards/20220104113109-how_to_solve_it.org][How to Solve it]] (similar: 0.93)
+   - [[file:../cards/20220104115124-bad_science.org][Bad Science]] (similar: 0.89)
+   - [[file:../cards/20220427105143-statistical_traps.org][Statistical Traps]] (similar: 0.84)
+   - [[file:../cards/20200430190921-design.org][Design]] (similar: 0.82)

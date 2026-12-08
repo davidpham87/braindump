@@ -53,4 +53,8 @@ Emacs settings:
 - [ETHZ](20200430153912-ethz.md)
 - [Learning tips](20200505111243-learning_tips.md)
 - [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md)
-- [R CRAN](r_cran.md)
+- [R CRAN](r_cran.md) *(similarity: 0.82)*
+- [Index](../decks/index.md) *(similar: 0.83)*
+- [emacs](20201220130520-emacs_configuration.md) *(similar: 0.82)*
+- [Clojure for Data Science](20210409170511-clojure_for_data_science.md) *(similar: 0.81)*
+- [Continuing Education](continuing_education.md) *(similar: 0.81)*

@@ -13,3 +13,8 @@
 ** See also (generated)
 
    - [[file:../cards/20200430160432-clojure_for_the_brave_and_the_true.org][Clojure for the brave and the true]]
+   - [[file:../cards/20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.89)
+   - [[file:../decks/index.org][Index]] (similar: 0.89)
+   - [[file:../cards/202005291001-starting_scripting_clojure.org][Starting Scripting Clojure]] (similar: 0.89)
+   - [[file:../cards/20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.88)
+   - [[file:../cards/20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.88)

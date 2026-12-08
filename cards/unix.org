@@ -14,3 +14,12 @@
      ={} \;= for the place holder of the find results.
    + [ ] Grep
    + [ ] cron (scheduling).
+
+
+** See also (generated)
+
+   - [[file:general.org][General Skills]] (similar: 0.83)
+   - [[file:20201220130520-emacs_configuration.org][emacs]] (similar: 0.80)
+   - [[file:20200430180442-org_mode.org][org mode]] (similar: 0.80)
+   - [[file:20200430154352-cli_arguments.org][CLI Arguments]] (similar: 0.80)
+   - [[file:website.org][Website]] (similar: 0.80)

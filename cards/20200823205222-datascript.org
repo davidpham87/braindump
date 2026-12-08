@@ -112,5 +112,9 @@
 
 ** See also (generated)
 
-   - [[file:../decks/clojure.org][Clojure]]
+   - [[file:../decks/clojure.org][Clojure]] (similarity: 0.83)
    - [[file:20200430154647-shadow_cljs.org][shadow-cljs]]
+   - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.85)
+   - [[file:20200504212017-edn_and_transit.org][edn and transit]] (similar: 0.84)
+   - [[file:20200505125105-medley.org][medley]] (similar: 0.83)
+   - [[file:20200505113402-high_performance_clojurescript.org][High Performance CLJS]] (similar: 0.83)

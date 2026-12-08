@@ -21,3 +21,12 @@
     + [ ] Understand middleman gh-page for blog.
     + [ ] Links org files.
     + [ ] Publish summaries.
+
+
+** See also (generated)
+
+   - [[file:20200506224558-enlive.org][Enlive]] (similar: 0.83)
+   - [[file:20200503165952-materiala.org][Materiala]] (similar: 0.82)
+   - [[file:../README.org][Home for ideas for my Zettelkasten]] (similar: 0.82)
+   - [[file:20220308142758-tailwindcss.org][tailwindcss]] (similar: 0.82)
+   - [[file:general.org][General Skills]] (similar: 0.81)

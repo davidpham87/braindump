@@ -80,3 +80,11 @@ Philosophy of linux.
 ## TODO The Finance Curse: How global finance is making us all poorer
 
 ## SICP
+
+## See also (generated)
+
+- [Quotes](20200501201607-quotes.md) *(similar: 0.85)*
+- [TODO](../todo.md) *(similar: 0.85)*
+- [Design](20200430190921-design.md) *(similar: 0.85)*
+- [How to Solve it](20220104113109-how_to_solve_it.md) *(similar: 0.84)*
+- [Continuing Education](continuing_education.md) *(similar: 0.84)*

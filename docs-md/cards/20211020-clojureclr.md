@@ -35,3 +35,11 @@ You can write this file under your bin file (expand `~= to your =$HOME`) to laun
 You have to set the `CLOJURE_LOAD_PATH` environment variable with the root
 path of your dependencies (basically it replace your classpath). The exact
 value depends on OS.
+
+## See also (generated)
+
+- [Starting Scripting Clojure](202005291001-starting_scripting_clojure.md) *(similar: 0.86)*
+- [Multiple Environment](20200430154528-multiple_environment.md) *(similar: 0.86)*
+- [Clojure - How to get started](../blog/20210329211501-clojure_how_to_get_started.md) *(similar: 0.86)*
+- [Clojure tools.deps](20200514114627-tools_deps.md) *(similar: 0.85)*
+- [shadow-cljs](20200430154647-shadow_cljs.md) *(similar: 0.85)*

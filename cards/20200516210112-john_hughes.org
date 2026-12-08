@@ -15,3 +15,12 @@
    - [[https://www.tfp2019.org/resources/tfp2019-how-to-specify-it.pdf][How to specify it?]], [[https://www.youtube.com/watch?v=G0NUOst-53U][video]] (jump until minute 10 for start of content).
    - [[https://www.youtube.com/watch?v=zi0rHwfiX1Q][How to write test and stay sane?]]
    - [[https://en.wikipedia.org/wiki/John_Hughes_(computer_scientist)][wiki]]
+
+
+** See also (generated)
+
+   - [[file:20220104113109-how_to_solve_it.org][How to Solve it]] (similar: 0.83)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.82)
+   - [[file:../blog/20200502171331-first_blog_ticket.org][First blog ticket]] (similar: 0.82)
+   - [[file:20200501201607-quotes.org][Quotes]] (similar: 0.82)
+   - [[file:20220104115124-bad_science.org][Bad Science]] (similar: 0.81)

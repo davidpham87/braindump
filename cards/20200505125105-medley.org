@@ -17,4 +17,8 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
-   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.89)
+   - [[file:20200517212936-postmortem.org][Postmortem]] (similar: 0.87)
+   - [[file:20200521232124-cljss.org][cljss]] (similar: 0.87)
+   - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.87)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.87)

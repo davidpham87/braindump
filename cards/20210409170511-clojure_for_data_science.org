@@ -107,3 +107,8 @@
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]]
+   - [[file:20201003150521-clojurecuda.org][ClojureCuda]] (similar: 0.88)
+   - [[file:20201003214304-clojurecl.org][clojurecl]] (similar: 0.87)
+   - [[file:20201011155722-jna.org][JNA]] (similar: 0.87)
+   - [[file:../decks/index.org][Index]] (similar: 0.86)
+   - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.86)

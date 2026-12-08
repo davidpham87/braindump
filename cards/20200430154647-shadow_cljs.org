@@ -98,8 +98,12 @@ configuration.
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
-   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]]
+   - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.87)
    - [[file:20200505112918-nginx.org][nginx]]
+   - [[file:20210131100641-webapp_testing.org][Web App Testing]] (similar: 0.90)
+   - [[file:20200430154528-multiple_environment.org][Multiple Environment]] (similar: 0.88)
+   - [[file:20200514114627-tools_deps.org][Clojure tools.deps]] (similar: 0.87)
+   - [[file:20200506224558-enlive.org][Enlive]] (similar: 0.87)
 
 
 ** See also (generated)

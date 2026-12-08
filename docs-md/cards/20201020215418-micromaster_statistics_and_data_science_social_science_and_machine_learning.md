@@ -86,4 +86,8 @@ starwars %>%
 
 ## See also (generated)
 
-- [Index](../decks/index.md)
+- [Index](../decks/index.md) *(similarity: 0.83)*
+- [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md) *(similar: 0.89)*
+- [Statistical Traps](20220427105143-statistical_traps.md) *(similar: 0.84)*
+- [ETHZ](20200430153912-ethz.md) *(similar: 0.83)*
+- [R CRAN](r_cran.md) *(similar: 0.82)*

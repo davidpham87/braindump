@@ -77,6 +77,10 @@
 ** See also (generated)
 
    - [[file:20200430154352-cli_arguments.org][CLI Arguments]]
-   - [[file:20201220130520-emacs_configuration.org][emacs]]
+   - [[file:20201220130520-emacs_configuration.org][emacs]] (similarity: 0.90)
    - [[file:20200503165952-materiala.org][Materiala]]
    - [[file:20200430154528-multiple_environment.org][Multiple Environment]]
+   - [[file:20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]] (similar: 0.85)
+   - [[file:20200505164639-cider.org][cider]] (similar: 0.85)
+   - [[file:../README.org][Home for ideas for my Zettelkasten]] (similar: 0.85)
+   - [[file:../todo.org][TODO]] (similar: 0.84)

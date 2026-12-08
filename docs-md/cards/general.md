@@ -110,6 +110,10 @@ For grouping you need to escape the parenthesis.
 ## See also (generated)
 
 - [CLI Arguments](20200430154352-cli_arguments.md)
-- [emacs](20201220130520-emacs_configuration.md)
+- [emacs](20201220130520-emacs_configuration.md) *(similarity: 0.90)*
 - [Materiala](20200503165952-materiala.md)
 - [Multiple Environment](20200430154528-multiple_environment.md)
+- [Mastering Clojure Macro](20200430155438-mastering_clojure_macro.md) *(similar: 0.85)*
+- [cider](20200505164639-cider.md) *(similar: 0.85)*
+- [Home for ideas for my Zettelkasten](../README.md) *(similar: 0.85)*
+- [TODO](../todo.md) *(similar: 0.84)*

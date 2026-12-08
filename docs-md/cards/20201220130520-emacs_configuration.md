@@ -68,6 +68,10 @@ following create a similar experience to usual pc layout
 
 - [CLI Arguments](20200430154352-cli_arguments.md)
 - [Clojure](../decks/clojure.md)
-- [General Skills](general.md)
+- [General Skills](general.md) *(similarity: 0.90)*
 - [Python](python.md)
 - [UNIX](unix.md)
+- [cider](20200505164639-cider.md) *(similar: 0.88)*
+- [Starting Scripting Clojure](202005291001-starting_scripting_clojure.md) *(similar: 0.86)*
+- [Clojure toolkit](20200505124946-clj_toolkit.md) *(similar: 0.86)*
+- [Clojure tools.deps](20200514114627-tools_deps.md) *(similar: 0.84)*

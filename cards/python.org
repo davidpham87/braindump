@@ -45,4 +45,8 @@
    - [[file:20200430153912-ethz.org][ETHZ]]
    - [[file:20200505111243-learning_tips.org][Learning tips]]
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
-   - [[file:r_cran.org][R CRAN]]
+   - [[file:r_cran.org][R CRAN]] (similarity: 0.82)
+   - [[file:../decks/index.org][Index]] (similar: 0.83)
+   - [[file:20201220130520-emacs_configuration.org][emacs]] (similar: 0.82)
+   - [[file:20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.81)
+   - [[file:continuing_education.org][Continuing Education]] (similar: 0.81)

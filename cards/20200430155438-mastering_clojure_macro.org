@@ -89,3 +89,8 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.91)
+   - [[file:20200524185034-clojure_functional_programming_principles.org][Clojure Functional Programming Principles]] (similar: 0.89)
+   - [[file:20200430155637-applied_clojure.org][Applied Clojure]] (similar: 0.89)
+   - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.89)
+   - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.89)
