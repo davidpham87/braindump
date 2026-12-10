@@ -43,6 +43,7 @@
 ** See also (generated)
 
    - [[file:20200430153912-ethz.org][ETHZ]]
+   - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
    - [[file:20200505111243-learning_tips.org][Learning tips]]
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:r_cran.org][R CRAN]] (similarity: 0.82)

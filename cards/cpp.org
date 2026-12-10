@@ -18,6 +18,7 @@
 
 ** See also (generated)
 
+   - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
    - [[file:20201003150521-clojurecuda.org][ClojureCuda]] (similar: 0.88)
    - [[file:20201003214304-clojurecl.org][clojurecl]] (similar: 0.85)
    - [[file:20201011155722-jna.org][JNA]] (similar: 0.84)

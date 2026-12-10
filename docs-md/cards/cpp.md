@@ -20,6 +20,7 @@ id: e45be8d1-a5f9-4e54-809d-a52338b1c65a
 
 ## See also (generated)
 
+- [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md)
 - [ClojureCuda](20201003150521-clojurecuda.md) *(similar: 0.88)*
 - [clojurecl](20201003214304-clojurecl.md) *(similar: 0.85)*
 - [JNA](20201011155722-jna.md) *(similar: 0.84)*
