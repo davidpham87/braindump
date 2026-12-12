@@ -131,3 +131,8 @@ policy.compile_c()
 
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]]
+   - [[file:20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.84)
+   - [[file:20200505113402-high_performance_clojurescript.org][High Performance CLJS]] (similar: 0.81)
+   - [[file:cpp.org][C, C++]] (similar: 0.81)
+   - [[file:20201011155722-jna.org][JNA]] (similar: 0.80)
+   - [[file:20201003150521-clojurecuda.org][ClojureCuda]] (similar: 0.80)

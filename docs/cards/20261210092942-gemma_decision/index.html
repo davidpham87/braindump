@@ -1,0 +1,2998 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../20220427105143-statistical_traps/">
+      
+      
+        <link rel="next" href="../continuing_education/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference - David's Brain Dump</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CSource+Sans+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Source Sans Pro"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gemma-decision-cached-embeddinggemma-2-compiled-cel-inference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="David&#39;s Brain Dump" class="md-header__button md-logo" aria-label="David's Brain Dump" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            David's Brain Dump
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="David&#39;s Brain Dump" class="md-nav__button md-logo" aria-label="David's Brain Dump" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    David's Brain Dump
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home for ideas for my Zettelkasten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../todo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TODO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/20200502171331-first_blog_ticket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First blog ticket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/20210329211501-clojure_how_to_get_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure - How to get started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/20220103-how_i_solve_problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem Solving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decks/clojure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cards
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cards
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430141226-life_in_dynamic_typing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life In Dynamic Typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430141609-david_nolen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    David Nolen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430153912-ethz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETHZ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430154352-cli_arguments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Arguments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430154528-multiple_environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430154647-shadow_cljs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shadow-cljs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430155438-mastering_clojure_macro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mastering Clojure Macro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430155637-applied_clojure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applied Clojure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430155819-core_async/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    core.async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430160432-clojure_for_the_brave_and_the_true/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure for the brave and the true
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430180442-org_mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    org mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430190921-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200430235013-specs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200501163355-goals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Goals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200501201607-quotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quotes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200502122138-simple_made_easy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simple Made Easy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200503165952-materiala/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiala
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200503222619-org_roam_clj/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Org-roam-clj: Org-roam extension with Clojure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200504204808-why_clojure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why Clojure?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200504212017-edn_and_transit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    edn and transit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200504213118-effective_programs_10_years_of_clojure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effective Programs - 10 years of clojure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200504213225-rich_hickey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rich Hickey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505093126-multipass/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multipass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505093245-ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505111243-learning_tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505112138-clojure_reducers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parallel Programming in Clojure with Reducers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505112918-nginx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nginx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505113402-high_performance_clojurescript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Performance CLJS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505124708-potemkin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Potemkin: some ideas which are almost good
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505124946-clj_toolkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure toolkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505125105-medley/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    medley
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200505164639-cider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200506224558-enlive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enlive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200514104809-clojure_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Debug
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200514114627-tools_deps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure tools.deps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200516171955-generative_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generative Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200516210112-john_hughes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    John Hughes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200517205339-clojure_zippers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Zippers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200517212936-postmortem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Postmortem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200521223909-computer_science_interview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computer Science Interview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200521232124-cljss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cljss
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200524185034-clojure_functional_programming_principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure Functional Programming Principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../202005291001-starting_scripting_clojure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starting Scripting Clojure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20200823205222-datascript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datascript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20201003150521-clojurecuda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClojureCuda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20201003214304-clojurecl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clojurecl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20201011155722-jna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JNA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20201012113409-micromaster_statistics_and_data_science/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Micromaster Statistics and Data Science
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Micromaster Statistics and Data Science: Social Science and Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20201129163941-kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20201220130520-emacs_configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    emacs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20210131100641-webapp_testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web App Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20210409170511-clojure_for_data_science/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clojure for Data Science
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20211020-clojureclr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClojureCLR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220103-skepticism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Method: Skepticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220104113109-how_to_solve_it/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Solve it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220104115124-bad_science/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bad Science
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220308142758-tailwindcss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tailwindcss
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20220427105143-statistical_traps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical Traps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core-architecture-gemma_decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Architecture (gemma_decision)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-benchmark-findings-engineering-lessons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Benchmark Findings &amp; Engineering Lessons
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Benchmark Findings &amp; Engineering Lessons">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-stage-split-openblas-batching-and-matryoshka-compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two-Stage Split, OpenBLAS Batching, and Matryoshka Compression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cel-compilation-throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CEL Compilation Throughput
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-throughput-bucket-boundaries-and-onnx-q4-bypass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 Throughput, Bucket Boundaries, and ONNX Q4 Bypass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-cel-co-design-statistical-discipline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema + CEL Co-Design &amp; Statistical Discipline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also (generated)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../continuing_education/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuing Education
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C, C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r_cran/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    R CRAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../readings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UNIX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../website/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core-architecture-gemma_decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Architecture (gemma_decision)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-benchmark-findings-engineering-lessons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Benchmark Findings &amp; Engineering Lessons
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Benchmark Findings &amp; Engineering Lessons">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-stage-split-openblas-batching-and-matryoshka-compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two-Stage Split, OpenBLAS Batching, and Matryoshka Compression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cel-compilation-throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CEL Compilation Throughput
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-throughput-bucket-boundaries-and-onnx-q4-bypass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 Throughput, Bucket Boundaries, and ONNX Q4 Bypass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-cel-co-design-statistical-discipline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema + CEL Co-Design &amp; Statistical Discipline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also-generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also (generated)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gemma-decision-cached-embeddinggemma-2-compiled-cel-inference">gemma-decision: Cached EmbeddingGemma 2 &amp; Compiled CEL Inference<a class="headerlink" href="#gemma-decision-cached-embeddinggemma-2-compiled-cel-inference" title="Permanent link">&para;</a></h1>
+<p><a href="https://github.com/davidpham87/gemma-decision">gemma-decision</a> is a fast cached <strong>EmbeddingGemma 2 + MediaPipe DecisionMaker</strong> inference library and benchmark suite written in <a href="../python/">Python</a> and <a href="../cpp/">C</a>. It decouples expensive Stage 1 embedding generation from Stage 2 decision scoring by persisting content-addressed input embeddings and compiled schema matrices to disk, scoring batches via OpenBLAS <code>SGEMM</code>, and compiling parameterized Common Expression Language (CEL) decision trees to vectorized NumPy or native C99 shared libraries.</p>
+<h2 id="core-architecture-gemma_decision">Core Architecture (<code>gemma_decision</code>)<a class="headerlink" href="#core-architecture-gemma_decision" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Embedder (<code>embedder.py</code>)</strong>: <code>GemmaEmbedder</code> wraps MediaPipe's <code>UniversalEmbedder</code> for EmbeddingGemma 2 (<code>270M</code> text, <code>440M</code> text+vision, <code>740M</code> multimodal) with exact MediaPipe DecisionMaker task prefixes (<code>cls</code>, <code>qa</code>, <code>raw</code>), Matryoshka Representation Learning (MRL) dimension truncation, and symmetric <code>int8</code> quantization.</li>
+<li><strong>Content-Addressed Cache (<code>cache.py</code>)</strong>: <code>InputCache</code> keys embeddings by SHA-256 of <code>(mode, text, image_bytes)</code>, persists lossless <code>768d fp32</code> and <code>11.8x</code> smaller <code>256d int8</code> (<code>260 B/vec</code>) in compressed <code>.npz</code> + JSON manifests, and embeds only cache misses.</li>
+<li><strong>Compiled Schemas (<code>schema.py</code>)</strong>: <code>CompiledSchema</code> packs mixed MediaPipe <code>ChoiceQuestion</code>, <code>ScoreQuestion</code>, <code>BooleanQuestion</code>, zero-shot <code>ContrastQuestion</code> pairs, exported MediaPipe <code>.head</code> binaries, and <code>FittedLinearHead</code> objects into contiguous matrices <code>(W_cls, b_cls)</code> and <code>(W_qa, b_qa)</code>. Once saved to disk, inference requires zero MediaPipe calls and executes as 1--2 OpenBLAS matrix multiplications (<code>X @ W.T + b</code>).</li>
+<li><strong>Linear Heads (<code>heads.py</code>)</strong>: includes a zero-dependency protobuf parser (<code>parse_mediapipe_head</code>) extracting exact <code>(class_names, W, b)</code> from MediaPipe <code>.head</code> binaries with <code>0.00e+00</code> parity, primal L2-regularized logistic regression trainers (<code>fit_binary_head_cv</code>, <code>fit_multiclass_head</code>), and pairwise sibling-contrast head suites (<code>fit_sibling_contrast_heads</code>).</li>
+<li><strong>Native C FFI Split Pipe (<code>native_pipe.py</code>)</strong>: <code>NativeCachedDecisionPipe</code> calls MediaPipe's exported <code>MpDecisionMakerEvaluateContextSchema</code> C symbol directly via <code>ctypes</code> when strict bit-for-bit MediaPipe parity is required on cached embeddings.</li>
+<li><strong>Compiled Parameterized CEL (<code>cel.py</code>)</strong>: <code>ParameterizedCEL</code> parses boolean CEL rules referencing operating thresholds via <code>op.&lt;param&gt;</code> from <code>cel-python</code>'s Lark AST and compiles them across four bit-exact execution tiers:<ol>
+<li><code>eval_celpy</code> (pure Python reference verifier)</li>
+<li><code>eval_fast</code> (closure-tree vectorized NumPy)</li>
+<li><code>eval_numpy_compiled</code> (fused Python-bytecode NumPy expression)</li>
+<li><code>eval_c</code> / <code>eval_c_matrix</code> (JIT-compiled C99 shared library built with <code>gcc -O3 -march=native</code>)
+It also provides coordinate-ascent and cross-validated threshold optimizers (<code>optimize_thresholds</code>, <code>optimize_thresholds_cv</code>).</li>
+</ol>
+</li>
+</ul>
+<h2 id="key-benchmark-findings-engineering-lessons">Key Benchmark Findings &amp; Engineering Lessons<a class="headerlink" href="#key-benchmark-findings-engineering-lessons" title="Permanent link">&para;</a></h2>
+<h3 id="two-stage-split-openblas-batching-and-matryoshka-compression">Two-Stage Split, OpenBLAS Batching, and Matryoshka Compression<a class="headerlink" href="#two-stage-split-openblas-batching-and-matryoshka-compression" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>O(1) warm question scaling</strong>: MediaPipe embeds each schema option independently during <code>prewarm_schema</code>; warm <code>evaluate_schema</code> latency stays ≈ 2.2 s across 40Q, 80Q, and 240Q and scales strictly with input context length.</li>
+<li><strong>Exact 2-stage speedup</strong>: feeding cached embeddings to <code>MpDecisionMakerEvaluateContextSchema</code> cuts 25Q evaluation from 1,750.9 ms to 1.52 ms (1,149x faster, <code>0.00e+00</code> max diff).</li>
+<li><strong>Single-matmul OpenBLAS vs. C FFI</strong>: scoring extracted <code>(W, b)</code> matrices via NumPy OpenBLAS <code>SGEMM</code> (<code>B=120..1024</code>) drops latency from 168.8 us/doc (Python <code>ctypes</code>) and 5.1 us/doc (<code>-O3 -march=native -fopenmp</code> C loop) down to 0.82 us/doc (207x faster, 13.5--28.0M Q/s) with 100.0000% label parity (<code>max_diff = 5.96e-08</code>).</li>
+<li><strong>Matryoshka sweet spot (<code>256d int8</code>)</strong>: reduces embedding storage 11.8x (260 B/vec vs. 3,072 B/vec) and accelerates batched scoring 30--41% while preserving quality (Food-101 100%, Flickr8k 95% I2T / 100% T2I R@1, AG News 77.5--78.3% linear). Below <code>256d</code> (<code>128d</code> or <code>64d</code>), nuanced text tasks hit a sharp quality elbow.</li>
+</ul>
+<h3 id="cel-compilation-throughput">CEL Compilation Throughput<a class="headerlink" href="#cel-compilation-throughput" title="Permanent link">&para;</a></h3>
+<p>Pure-Python <code>cel-python</code> accounts for ≈ 99% of Stage 2 latency (1.8--4.2 ms/sample). Compiling the same CEL AST to NumPy or C99 eliminates that bottleneck while keeping 100% exact parity:</p>
+<table>
+<thead>
+<tr>
+<th>Tier (<code>B = 10,000</code>)</th>
+<th>Simple 5Q CEL</th>
+<th>Complex 9Q 2-of-5 Veto CEL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cel-python</code></td>
+<td>1,767.8 us</td>
+<td>3,703.2 us</td>
+</tr>
+<tr>
+<td>NumPy AST / bytecode</td>
+<td>0.0057 us</td>
+<td>0.0215 us</td>
+</tr>
+<tr>
+<td>C99 matrix (OpenMP)</td>
+<td>0.0034 us</td>
+<td>0.0047 us</td>
+</tr>
+<tr>
+<td>Speedup vs <code>celpy</code></td>
+<td>519,759x</td>
+<td>794,683x</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>End-to-end 10k-doc cached scoring (<code>256d int8</code> OpenBLAS + C99 CEL) runs in 1.83 ms (5.48M docs/s, 10,420x faster than <code>cel-python</code>).</li>
+<li>6-DOF coordinate-ascent threshold optimization drops from 802.1 ms (NumPy) to 74.0 ms (C99, 10.8x faster) with identical tuned parameters.</li>
+</ul>
+<h3 id="stage-1-throughput-bucket-boundaries-and-onnx-q4-bypass">Stage 1 Throughput, Bucket Boundaries, and ONNX Q4 Bypass<a class="headerlink" href="#stage-1-throughput-bucket-boundaries-and-onnx-q4-bypass" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>LiteRT-LM text buckets</strong>: fixed signature buckets (<code>128</code>, <code>256</code>, <code>512</code>, <code>1024</code>) include the ≈ 10-token task prefix. Exact powers of 2 spill into the next bucket and run 2x slower; optimal chunk sizes are 235 or 480 tokens (≈ 318--324 tok/s on 2 Xeon cores).</li>
+<li><strong>Vision tokens &amp; channel decoupling</strong>: on <code>440M</code>, <code>vision_tokens_per_image=70</code> runs 2.07x faster (≈ 2.78 s vs. 5.78 s at default <code>140</code>) and is resolution-invariant from 224x224 to 1920x1080. Decouple images from long text channels instead of fusing them (2.8x faster and avoids signal dilution).</li>
+<li><strong>Model sizing</strong>: <code>270M</code> (157 MiB), <code>440M</code> (370 MiB), and <code>740M</code> (462 MiB) yield identical text embeddings (0.0 diff), so run <code>270M</code> for text/decision workers and reserve <code>440M</code> or <code>740M</code> for vision/audio.</li>
+<li><strong>ONNX Runtime Q4 bypass</strong>: <code>onnx-community/embeddinggemma-2-ONNX</code> (166 MiB) extends max context from 1,024 to 2,048 tokens, removes bucket cliffs (1.9--2.3x faster on unaligned chunks), and loads 3.2x faster. Always refit linear heads on embeddings from the same runtime (39.2 ms refit on 40 cached vectors restores full 81.67% AG News accuracy vs. 76.67% cross-runtime).</li>
+</ul>
+<h3 id="schema-cel-co-design-statistical-discipline">Schema + CEL Co-Design &amp; Statistical Discipline<a class="headerlink" href="#schema-cel-co-design-statistical-discipline" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Signal dilution &amp; gating</strong>: semantic age classes reach 100% clean accuracy where bare numeric bins suffer mean regression; long noisy documents exhibit a "Lost in the Middle" drop mitigated by ≈ 200-token chunking and a fitted boolean gate (1.00 AUC localizing needle chunks). A single 5-way <code>ChoiceQuestion</code> resists noise better than 5 zero-shot <code>BooleanQuestion</code> prompts via centroid whitening, whereas binary heads enable clean abstention.</li>
+<li><strong>Hybrid multimodal trees</strong>: on 64 real multi-turn conversations from <code>HuggingFaceM4/the_cauldron</code> (40 held-out test), combining multimodal fitted sub-question heads + descriptive main prompt + 1-level CEL reached 97.5% accuracy (0.9749 Macro-F1), up from 50.0% terse zero-shot.</li>
+<li><strong>Low-DOF regularization &amp; sibling vetoes</strong>: keeping threshold degrees of freedom low and validating with CV avoids the overfitting pitfalls noted in <a href="../20220427105143-statistical_traps/">Statistical Traps</a>. On Jigsaw toxicity, low-DOF 5 fitted sublabels achieved 93.5% test accuracy (0.8571 pos-F1 / 0.9075 Macro-F1). On GoEmotions anger, adding 4 sibling-emotion vetoes (<code>annoyance</code>, <code>disapproval</code>, <code>disgust</code>) lifted test pos-F1 from 0.40 to 0.60 (96.0% accuracy), and pairwise sibling-contrast heads achieved 0.88--1.00 test AUC.</li>
+</ul>
+<h2 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mediapipe.tasks.python.decision</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChoiceQuestion</span><span class="p">,</span> <span class="n">ScoreQuestion</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gemma_decision</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CompiledSchema</span><span class="p">,</span>
+    <span class="n">ContrastQuestion</span><span class="p">,</span>
+    <span class="n">GemmaEmbedder</span><span class="p">,</span>
+    <span class="n">InputCache</span><span class="p">,</span>
+    <span class="n">ParameterizedCEL</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"models/embeddinggemma-2-text-270m.litertlm"</span>
+
+<span class="c1"># 1. Embed inputs once &amp; persist cache (768d fp32 + 11.8x smaller 256d int8)</span>
+<span class="n">cache</span> <span class="o">=</span> <span class="n">InputCache</span><span class="p">(</span><span class="n">store_256_int8</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">GemmaEmbedder</span><span class="p">(</span><span class="n">MODEL</span><span class="p">)</span> <span class="k">as</span> <span class="n">emb</span><span class="p">:</span>
+    <span class="n">schema</span> <span class="o">=</span> <span class="n">CompiledSchema</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"topic"</span><span class="p">:</span> <span class="n">ChoiceQuestion</span><span class="p">(</span>
+                <span class="n">instructions</span><span class="o">=</span><span class="s2">"Topic?"</span><span class="p">,</span>
+                <span class="n">criteria</span><span class="o">=</span><span class="p">{</span><span class="s2">"space"</span><span class="p">:</span> <span class="s2">"Space and astronomy"</span><span class="p">,</span> <span class="s2">"sports"</span><span class="p">:</span> <span class="s2">"Sports and games"</span><span class="p">},</span>
+            <span class="p">),</span>
+            <span class="s2">"profanity"</span><span class="p">:</span> <span class="n">ContrastQuestion</span><span class="p">(</span>
+                <span class="n">positive</span><span class="o">=</span><span class="s2">"Contains vulgar swear words or profanity."</span><span class="p">,</span>
+                <span class="n">negative</span><span class="o">=</span><span class="s2">"Polite clean text with no profanity."</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="s2">"severity"</span><span class="p">:</span> <span class="n">ScoreQuestion</span><span class="p">(</span>
+                <span class="n">instructions</span><span class="o">=</span><span class="s2">"Severity"</span><span class="p">,</span>
+                <span class="n">rubric</span><span class="o">=</span><span class="p">[</span><span class="s2">"Benign"</span><span class="p">,</span> <span class="s2">"Mild"</span><span class="p">,</span> <span class="s2">"Moderate"</span><span class="p">,</span> <span class="s2">"Severe"</span><span class="p">,</span> <span class="s2">"Extreme"</span><span class="p">],</span>
+            <span class="p">),</span>
+        <span class="p">},</span>
+        <span class="n">embedder</span><span class="o">=</span><span class="n">emb</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">schema</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"my_schema"</span><span class="p">)</span>
+    <span class="n">res</span><span class="p">,</span> <span class="n">stats</span> <span class="o">=</span> <span class="n">schema</span><span class="o">.</span><span class="n">evaluate</span><span class="p">([</span><span class="s2">"NASA launched a Mars rover."</span><span class="p">],</span> <span class="n">cache</span><span class="p">,</span> <span class="n">embedder</span><span class="o">=</span><span class="n">emb</span><span class="p">)</span>
+    <span class="n">cache</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"my_inputs"</span><span class="p">)</span>
+
+<span class="c1"># 2. Reload from disk &amp; score with zero MediaPipe calls (pure OpenBLAS matmul)</span>
+<span class="n">schema2</span> <span class="o">=</span> <span class="n">CompiledSchema</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"my_schema"</span><span class="p">)</span>
+<span class="n">cache2</span> <span class="o">=</span> <span class="n">InputCache</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"my_inputs"</span><span class="p">)</span>
+<span class="n">res2</span><span class="p">,</span> <span class="n">stats2</span> <span class="o">=</span> <span class="n">schema2</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">"NASA launched a Mars rover."</span><span class="p">],</span> <span class="n">cache2</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">use_int8</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="c1"># 3. Compile parameterized CEL policy to native C99 or vectorized NumPy</span>
+<span class="n">policy</span> <span class="o">=</span> <span class="n">ParameterizedCEL</span><span class="p">(</span><span class="s2">"profanity &gt;= op.t_prof || severity &gt;= op.t_sev"</span><span class="p">)</span>
+<span class="n">policy</span><span class="o">.</span><span class="n">compile_c</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
+<ul>
+<li>https://github.com/davidpham87/gemma-decision</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nc">@misc</span><span class="p">{</span><span class="nl">pham2026gemmadecision</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{Pham, David}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">        </span><span class="p">=</span><span class="w"> </span><span class="s">{gemma-decision: Fast Cached EmbeddingGemma 2 + MediaPipe DecisionMaker Inference Library}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">howpublished</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{\url{https://github.com/davidpham87/gemma-decision}}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">note</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{GitHub repository}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="see-also-generated">See also (generated)<a class="headerlink" href="#see-also-generated" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../20201012113409-micromaster_statistics_and_data_science/">Micromaster Statistics and Data Science</a></li>
+<li><a href="../python/">Python</a></li>
+<li><a href="../20210409170511-clojure_for_data_science/">Clojure for Data Science</a> <em>(similar: 0.84)</em></li>
+<li><a href="../20200505113402-high_performance_clojurescript/">High Performance CLJS</a> <em>(similar: 0.81)</em></li>
+<li><a href="../cpp/">C, C++</a> <em>(similar: 0.81)</em></li>
+<li><a href="../20201011155722-jna/">JNA</a> <em>(similar: 0.80)</em></li>
+<li><a href="../20201003150521-clojurecuda/">ClojureCuda</a> <em>(similar: 0.80)</em></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright (C) 2022 David Pham
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      
+    
+  </body>
+</html>

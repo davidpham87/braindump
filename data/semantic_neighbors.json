@@ -4,14 +4,14 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-08T22:19:54Z",
+  "generated_at": "2026-12-12T10:13:27Z",
   "clusters": {
     "0": {
       "id": 0,
       "label": "Clojure & Core Async",
       "color": "#38bdf8",
       "count": 15,
-      "centroid_doc_id": 72,
+      "centroid_doc_id": 73,
       "centroid_rel_path": "decks/clojure.org"
     },
     "1": {
@@ -48,34 +48,34 @@
     },
     "5": {
       "id": 5,
-      "label": "Statistics & Data Science",
+      "label": "Neanderthal & Clojure Cuda",
       "color": "#60a5fa",
+      "count": 6,
+      "centroid_doc_id": 48,
+      "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
+    },
+    "6": {
+      "id": 6,
+      "label": "Statistics & Data Science",
+      "color": "#facc15",
       "count": 6,
       "centroid_doc_id": 52,
       "centroid_rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org"
     },
-    "6": {
-      "id": 6,
-      "label": "Devops & Multipass",
-      "color": "#facc15",
-      "count": 6,
-      "centroid_doc_id": 65,
-      "centroid_rel_path": "cards/devops.org"
-    },
     "7": {
       "id": 7,
-      "label": "Neanderthal & Clojure Cuda",
+      "label": "Devops & Multipass",
       "color": "#f472b6",
-      "count": 5,
-      "centroid_doc_id": 48,
-      "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
+      "count": 6,
+      "centroid_doc_id": 66,
+      "centroid_rel_path": "cards/devops.org"
     },
     "8": {
       "id": 8,
       "label": "Emacs & Command",
       "color": "#2dd4bf",
       "count": 5,
-      "centroid_doc_id": 66,
+      "centroid_doc_id": 67,
       "centroid_rel_path": "cards/general.org"
     },
     "9": {
@@ -275,7 +275,7 @@
       ]
     },
     "cards/20200430153912-ethz.org": {
-      "cluster_id": 5,
+      "cluster_id": 6,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -895,7 +895,7 @@
       ]
     },
     "cards/20200505093126-multipass.org": {
-      "cluster_id": 6,
+      "cluster_id": 7,
       "cluster_label": "Devops & Multipass",
       "top_k": [
         {
@@ -926,7 +926,7 @@
       ]
     },
     "cards/20200505093245-ansible.org": {
-      "cluster_id": 6,
+      "cluster_id": 7,
       "cluster_label": "Devops & Multipass",
       "top_k": [
         {
@@ -1019,7 +1019,7 @@
       ]
     },
     "cards/20200505112918-nginx.org": {
-      "cluster_id": 6,
+      "cluster_id": 7,
       "cluster_label": "Devops & Multipass",
       "top_k": [
         {
@@ -1577,7 +1577,7 @@
       ]
     },
     "cards/20201003150521-clojurecuda.org": {
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1608,7 +1608,7 @@
       ]
     },
     "cards/20201003214304-clojurecl.org": {
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1639,7 +1639,7 @@
       ]
     },
     "cards/20201011155722-jna.org": {
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1670,7 +1670,7 @@
       ]
     },
     "cards/20201012113409-micromaster_statistics_and_data_science.org": {
-      "cluster_id": 5,
+      "cluster_id": 6,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -1701,7 +1701,7 @@
       ]
     },
     "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org": {
-      "cluster_id": 5,
+      "cluster_id": 6,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -1732,7 +1732,7 @@
       ]
     },
     "cards/20201129163941-kafka.org": {
-      "cluster_id": 6,
+      "cluster_id": 7,
       "cluster_label": "Devops & Multipass",
       "top_k": [
         {
@@ -1825,7 +1825,7 @@
       ]
     },
     "cards/20210409170511-clojure_for_data_science.org": {
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -2011,7 +2011,7 @@
       ]
     },
     "cards/20220427105143-statistical_traps.org": {
-      "cluster_id": 5,
+      "cluster_id": 6,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2038,6 +2038,37 @@
           "rel_path": "cards/20220104113109-how_to_solve_it.org",
           "title": "How to Solve it",
           "score": 0.8233
+        }
+      ]
+    },
+    "cards/20261210092942-gemma_decision.org": {
+      "cluster_id": 5,
+      "cluster_label": "Neanderthal & Clojure Cuda",
+      "top_k": [
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.8355
+        },
+        {
+          "rel_path": "cards/20200505113402-high_performance_clojurescript.org",
+          "title": "High Performance CLJS",
+          "score": 0.8104
+        },
+        {
+          "rel_path": "cards/cpp.org",
+          "title": "C, C++",
+          "score": 0.8098
+        },
+        {
+          "rel_path": "cards/20201011155722-jna.org",
+          "title": "JNA",
+          "score": 0.803
+        },
+        {
+          "rel_path": "cards/20201003150521-clojurecuda.org",
+          "title": "ClojureCuda",
+          "score": 0.7962
         }
       ]
     },
@@ -2073,7 +2104,7 @@
       ]
     },
     "cards/cpp.org": {
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -2104,7 +2135,7 @@
       ]
     },
     "cards/devops.org": {
-      "cluster_id": 6,
+      "cluster_id": 7,
       "cluster_label": "Devops & Multipass",
       "top_k": [
         {
@@ -2166,7 +2197,7 @@
       ]
     },
     "cards/python.org": {
-      "cluster_id": 5,
+      "cluster_id": 6,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2197,7 +2228,7 @@
       ]
     },
     "cards/r_cran.org": {
-      "cluster_id": 5,
+      "cluster_id": 6,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2290,7 +2321,7 @@
       ]
     },
     "cards/website.org": {
-      "cluster_id": 6,
+      "cluster_id": 7,
       "cluster_label": "Devops & Multipass",
       "top_k": [
         {
