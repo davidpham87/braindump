@@ -1,0 +1,133 @@
+:PROPERTIES:
+:ID:       2a03ea91-42fe-437f-806e-d4af98bd9935
+:ROAM_ALIASES: gemma-decision gemma_decision "EmbeddingGemma 2 DecisionMaker"
+:ROAM_REFS: https://github.com/davidpham87/gemma-decision
+:END:
+#+TITLE: gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference
+#+OPTIONS: toc:nil
+#+filetags: :gemma_decision:embeddinggemma:machine_learning:python:hpc:native:data_science:cel:project:
+#+DATE: 2026-12-10
+
+* gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference
+
+[[https://github.com/davidpham87/gemma-decision][gemma-decision]] is a fast cached *EmbeddingGemma 2 + MediaPipe DecisionMaker* inference library and benchmark suite written in [[id:0befe780-b37e-400c-b15d-04406646f532][Python]] and [[id:e45be8d1-a5f9-4e54-809d-a52338b1c65a][C]]. It decouples expensive Stage 1 embedding generation from Stage 2 decision scoring by persisting content-addressed input embeddings and compiled schema matrices to disk, scoring batches via OpenBLAS =SGEMM=, and compiling parameterized Common Expression Language (CEL) decision trees to vectorized NumPy or native C99 shared libraries.
+
+** Core Architecture (=gemma_decision=)
+
+- *Embedder (=embedder.py=)*: ~GemmaEmbedder~ wraps MediaPipe's ~UniversalEmbedder~ for EmbeddingGemma 2 (~270M~ text, ~440M~ text+vision, ~740M~ multimodal) with exact MediaPipe DecisionMaker task prefixes (~cls~, ~qa~, ~raw~), Matryoshka Representation Learning (MRL) dimension truncation, and symmetric ~int8~ quantization.
+- *Content-Addressed Cache (=cache.py=)*: ~InputCache~ keys embeddings by SHA-256 of ~(mode, text, image_bytes)~, persists lossless ~768d fp32~ and ~11.8x~ smaller ~256d int8~ (~260 B/vec~) in compressed ~.npz~ + JSON manifests, and embeds only cache misses.
+- *Compiled Schemas (=schema.py=)*: ~CompiledSchema~ packs mixed MediaPipe ~ChoiceQuestion~, ~ScoreQuestion~, ~BooleanQuestion~, zero-shot ~ContrastQuestion~ pairs, exported MediaPipe ~.head~ binaries, and ~FittedLinearHead~ objects into contiguous matrices ~(W_cls, b_cls)~ and ~(W_qa, b_qa)~. Once saved to disk, inference requires zero MediaPipe calls and executes as 1--2 OpenBLAS matrix multiplications (=X @ W.T + b=).
+- *Linear Heads (=heads.py=)*: includes a zero-dependency protobuf parser (~parse_mediapipe_head~) extracting exact ~(class_names, W, b)~ from MediaPipe ~.head~ binaries with ~0.00e+00~ parity, primal L2-regularized logistic regression trainers (~fit_binary_head_cv~, ~fit_multiclass_head~), and pairwise sibling-contrast head suites (~fit_sibling_contrast_heads~).
+- *Native C FFI Split Pipe (=native_pipe.py=)*: ~NativeCachedDecisionPipe~ calls MediaPipe's exported ~MpDecisionMakerEvaluateContextSchema~ C symbol directly via ~ctypes~ when strict bit-for-bit MediaPipe parity is required on cached embeddings.
+- *Compiled Parameterized CEL (=cel.py=)*: ~ParameterizedCEL~ parses boolean CEL rules referencing operating thresholds via ~op.<param>~ from ~cel-python~'s Lark AST and compiles them across four bit-exact execution tiers:
+  1. ~eval_celpy~ (pure Python reference verifier)
+  2. ~eval_fast~ (closure-tree vectorized NumPy)
+  3. ~eval_numpy_compiled~ (fused Python-bytecode NumPy expression)
+  4. ~eval_c~ / ~eval_c_matrix~ (JIT-compiled C99 shared library built with ~gcc -O3 -march=native~)
+  It also provides coordinate-ascent and cross-validated threshold optimizers (~optimize_thresholds~, ~optimize_thresholds_cv~).
+
+** Key Benchmark Findings & Engineering Lessons
+
+*** Two-Stage Split, OpenBLAS Batching, and Matryoshka Compression
+
+- *O(1) warm question scaling*: MediaPipe embeds each schema option independently during ~prewarm_schema~; warm ~evaluate_schema~ latency stays ≈ 2.2 s across 40Q, 80Q, and 240Q and scales strictly with input context length.
+- *Exact 2-stage speedup*: feeding cached embeddings to ~MpDecisionMakerEvaluateContextSchema~ cuts 25Q evaluation from 1,750.9 ms to 1.52 ms (1,149x faster, =0.00e+00= max diff).
+- *Single-matmul OpenBLAS vs. C FFI*: scoring extracted =(W, b)= matrices via NumPy OpenBLAS ~SGEMM~ (=B=120..1024=) drops latency from 168.8 us/doc (Python ~ctypes~) and 5.1 us/doc (~-O3 -march=native -fopenmp~ C loop) down to 0.82 us/doc (207x faster, 13.5--28.0M Q/s) with 100.0000% label parity (=max_diff = 5.96e-08=).
+- *Matryoshka sweet spot (=256d int8=)*: reduces embedding storage 11.8x (260 B/vec vs. 3,072 B/vec) and accelerates batched scoring 30--41% while preserving quality (Food-101 100%, Flickr8k 95% I2T / 100% T2I R@1, AG News 77.5--78.3% linear). Below =256d= (=128d= or =64d=), nuanced text tasks hit a sharp quality elbow.
+
+*** CEL Compilation Throughput
+
+Pure-Python ~cel-python~ accounts for ≈ 99% of Stage 2 latency (1.8--4.2 ms/sample). Compiling the same CEL AST to NumPy or C99 eliminates that bottleneck while keeping 100% exact parity:
+
+| Tier (=B = 10,000=)  | Simple 5Q CEL | Complex 9Q 2-of-5 Veto CEL |
+|----------------------|---------------|----------------------------|
+| ~cel-python~         | 1,767.8 us    | 3,703.2 us                 |
+| NumPy AST / bytecode | 0.0057 us     | 0.0215 us                  |
+| C99 matrix (OpenMP)  | 0.0034 us     | 0.0047 us                  |
+| Speedup vs ~celpy~   | 519,759x      | 794,683x                   |
+
+- End-to-end 10k-doc cached scoring (=256d int8= OpenBLAS + C99 CEL) runs in 1.83 ms (5.48M docs/s, 10,420x faster than ~cel-python~).
+- 6-DOF coordinate-ascent threshold optimization drops from 802.1 ms (NumPy) to 74.0 ms (C99, 10.8x faster) with identical tuned parameters.
+
+*** Stage 1 Throughput, Bucket Boundaries, and ONNX Q4 Bypass
+
+- *LiteRT-LM text buckets*: fixed signature buckets (=128=, =256=, =512=, =1024=) include the ≈ 10-token task prefix. Exact powers of 2 spill into the next bucket and run 2x slower; optimal chunk sizes are 235 or 480 tokens (≈ 318--324 tok/s on 2 Xeon cores).
+- *Vision tokens & channel decoupling*: on =440M=, ~vision_tokens_per_image=70~ runs 2.07x faster (≈ 2.78 s vs. 5.78 s at default =140=) and is resolution-invariant from 224x224 to 1920x1080. Decouple images from long text channels instead of fusing them (2.8x faster and avoids signal dilution).
+- *Model sizing*: =270M= (157 MiB), =440M= (370 MiB), and =740M= (462 MiB) yield identical text embeddings (0.0 diff), so run =270M= for text/decision workers and reserve =440M= or =740M= for vision/audio.
+- *ONNX Runtime Q4 bypass*: ~onnx-community/embeddinggemma-2-ONNX~ (166 MiB) extends max context from 1,024 to 2,048 tokens, removes bucket cliffs (1.9--2.3x faster on unaligned chunks), and loads 3.2x faster. Always refit linear heads on embeddings from the same runtime (39.2 ms refit on 40 cached vectors restores full 81.67% AG News accuracy vs. 76.67% cross-runtime).
+
+*** Schema + CEL Co-Design & Statistical Discipline
+
+- *Signal dilution & gating*: semantic age classes reach 100% clean accuracy where bare numeric bins suffer mean regression; long noisy documents exhibit a "Lost in the Middle" drop mitigated by ≈ 200-token chunking and a fitted boolean gate (1.00 AUC localizing needle chunks). A single 5-way ~ChoiceQuestion~ resists noise better than 5 zero-shot ~BooleanQuestion~ prompts via centroid whitening, whereas binary heads enable clean abstention.
+- *Hybrid multimodal trees*: on 64 real multi-turn conversations from ~HuggingFaceM4/the_cauldron~ (40 held-out test), combining multimodal fitted sub-question heads + descriptive main prompt + 1-level CEL reached 97.5% accuracy (0.9749 Macro-F1), up from 50.0% terse zero-shot.
+- *Low-DOF regularization & sibling vetoes*: keeping threshold degrees of freedom low and validating with CV avoids the overfitting pitfalls noted in [[id:9e67a01f-72bb-4b5f-9e5d-97b43655348f][Statistical Traps]]. On Jigsaw toxicity, low-DOF 5 fitted sublabels achieved 93.5% test accuracy (0.8571 pos-F1 / 0.9075 Macro-F1). On GoEmotions anger, adding 4 sibling-emotion vetoes (=annoyance=, =disapproval=, =disgust=) lifted test pos-F1 from 0.40 to 0.60 (96.0% accuracy), and pairwise sibling-contrast heads achieved 0.88--1.00 test AUC.
+
+** Quickstart
+
+#+begin_src python
+from mediapipe.tasks.python.decision import ChoiceQuestion, ScoreQuestion
+from gemma_decision import (
+    CompiledSchema,
+    ContrastQuestion,
+    GemmaEmbedder,
+    InputCache,
+    ParameterizedCEL,
+)
+
+MODEL = "models/embeddinggemma-2-text-270m.litertlm"
+
+# 1. Embed inputs once & persist cache (768d fp32 + 11.8x smaller 256d int8)
+cache = InputCache(store_256_int8=True)
+with GemmaEmbedder(MODEL) as emb:
+    schema = CompiledSchema.compile(
+        {
+            "topic": ChoiceQuestion(
+                instructions="Topic?",
+                criteria={"space": "Space and astronomy", "sports": "Sports and games"},
+            ),
+            "profanity": ContrastQuestion(
+                positive="Contains vulgar swear words or profanity.",
+                negative="Polite clean text with no profanity.",
+            ),
+            "severity": ScoreQuestion(
+                instructions="Severity",
+                rubric=["Benign", "Mild", "Moderate", "Severe", "Extreme"],
+            ),
+        },
+        embedder=emb,
+    )
+    schema.save("my_schema")
+    res, stats = schema.evaluate(["NASA launched a Mars rover."], cache, embedder=emb)
+    cache.save("my_inputs")
+
+# 2. Reload from disk & score with zero MediaPipe calls (pure OpenBLAS matmul)
+schema2 = CompiledSchema.load("my_schema")
+cache2 = InputCache.load("my_inputs")
+res2, stats2 = schema2.evaluate(
+    ["NASA launched a Mars rover."], cache2, dim=256, use_int8=True
+)
+
+# 3. Compile parameterized CEL policy to native C99 or vectorized NumPy
+policy = ParameterizedCEL("profanity >= op.t_prof || severity >= op.t_sev")
+policy.compile_c()
+#+end_src
+
+** Source
+
+- https://github.com/davidpham87/gemma-decision
+
+#+begin_src bibtex
+@misc{pham2026gemmadecision,
+  author       = {Pham, David},
+  title        = {gemma-decision: Fast Cached EmbeddingGemma 2 + MediaPipe DecisionMaker Inference Library},
+  year         = {2026},
+  howpublished = {\url{https://github.com/davidpham87/gemma-decision}},
+  note         = {GitHub repository}
+}
+#+end_src
+
+
+** See also (generated)
+
+   - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
+   - [[file:python.org][Python]]
