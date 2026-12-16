@@ -18,6 +18,7 @@
 
 ** See also (generated)
 
+   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]]
    - [[file:general.org][General Skills]] (similar: 0.83)
    - [[file:20201220130520-emacs_configuration.org][emacs]] (similar: 0.80)
    - [[file:20200430180442-org_mode.org][org mode]] (similar: 0.80)

@@ -52,6 +52,7 @@ Emacs settings:
 
 - [ETHZ](20200430153912-ethz.md)
 - [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md)
+- [Google Colab CLI and Antigravity Web Integration](20261216200111-google_colab_cli_antigravity_web.md)
 - [Learning tips](20200505111243-learning_tips.md)
 - [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md)
 - [R CRAN](r_cran.md) *(similarity: 0.82)*
