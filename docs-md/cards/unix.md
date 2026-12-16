@@ -21,6 +21,7 @@ id: ad215bf7-b067-41f4-8593-d59351e8a87d
 
 ## See also (generated)
 
+- [Google Colab CLI and Antigravity Web Integration](20261216200111-google_colab_cli_antigravity_web.md)
 - [General Skills](general.md) *(similar: 0.83)*
 - [emacs](20201220130520-emacs_configuration.md) *(similar: 0.80)*
 - [org mode](20200430180442-org_mode.md) *(similar: 0.80)*

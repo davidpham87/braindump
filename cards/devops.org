@@ -35,6 +35,7 @@
 
 ** See also (generated)
 
+   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]]
    - [[file:20200505093126-multipass.org][Multipass]] (similar: 0.88)
    - [[file:20200505093245-ansible.org][Ansible]] (similar: 0.87)
    - [[file:../todo.org][TODO]] (similar: 0.84)
