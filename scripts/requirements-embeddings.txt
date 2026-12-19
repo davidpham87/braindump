@@ -1,6 +1,6 @@
 numpy
 onnxruntime
-tokenizers
+tokenizers<1.0
 huggingface_hub
 scikit-learn
 scipy
