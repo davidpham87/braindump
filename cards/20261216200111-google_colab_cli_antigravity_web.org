@@ -94,5 +94,7 @@ colab --auth=adc run --gpu L4 train.py --epochs 3 > train_stdout.txt
 ** See also (generated)
 
    - [[file:20200430154352-cli_arguments.org][CLI Arguments]]
+   - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]]
    - [[file:devops.org][Devops]]
+   - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
    - [[file:python.org][Python]]

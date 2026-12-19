@@ -41,6 +41,7 @@ http://www.intuitivebiostatistics.com/
 
 ## See also (generated)
 
+- [Data Science Work with Google AI Subscription](20261219064307-data_science_google_ai_subscription.md)
 - [ETHZ](20200430153912-ethz.md)
 - [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md)
 - [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md)

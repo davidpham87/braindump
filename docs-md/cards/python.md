@@ -50,6 +50,7 @@ Emacs settings:
 
 ## See also (generated)
 
+- [Data Science Work with Google AI Subscription](20261219064307-data_science_google_ai_subscription.md)
 - [ETHZ](20200430153912-ethz.md)
 - [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md)
 - [Google Colab CLI and Antigravity Web Integration](20261216200111-google_colab_cli_antigravity_web.md)

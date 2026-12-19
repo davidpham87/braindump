@@ -42,6 +42,7 @@ https://gist.github.com/ricardozanini/fa65e485251913e1467837b1c5a8ed28
 
 ## See also (generated)
 
+- [Data Science Work with Google AI Subscription](20261219064307-data_science_google_ai_subscription.md)
 - [Google Colab CLI and Antigravity Web Integration](20261216200111-google_colab_cli_antigravity_web.md)
 - [Multipass](20200505093126-multipass.md) *(similar: 0.88)*
 - [Ansible](20200505093245-ansible.md) *(similar: 0.87)*

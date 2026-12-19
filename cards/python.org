@@ -42,6 +42,7 @@
 
 ** See also (generated)
 
+   - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]]
    - [[file:20200430153912-ethz.org][ETHZ]]
    - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
    - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]]
