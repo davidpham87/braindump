@@ -10,17 +10,13 @@
 
 * Data Science Work with Google AI Subscription
 
-A Google AI subscription provides a practical, low-cost stack for solo
-[[id:0befe780-b37e-400c-b15d-04406646f532][Python]] and machine learning work
-by splitting orchestration, accelerator compute, and durable storage across
-three Google-managed services: *Antigravity Web* (control plane), *Google Colab*
-(ephemeral GPU/TPU compute), and *Google Drive* (durable I/O exchange).
+A Google AI subscription supports low-cost [[id:0befe780-b37e-400c-b15d-04406646f532][Python]] and machine learning work by splitting three independent roles:
 
-This note complements
-[[id:2c5bd851-efe1-428c-b92a-dce1a232affd][Google Colab CLI and Antigravity Web Integration]]
-by focusing on observed sandbox sizing, persistent headless OAuth
-authentication, and a Drive-backed data exchange pattern for workloads such as
-[[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision]].
+1. *Antigravity Web*: Control plane for code, Git, planning, and light analysis.
+2. *Google Colab*: Cheap, bursty GPU or TPU compute when a job needs accelerators.
+3. *Google Drive*: Durable storage that connects the other two layers.
+
+This note pairs with [[id:2c5bd851-efe1-428c-b92a-dce1a232affd][Google Colab CLI and Antigravity Web Integration]] and supports projects like [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision]].
 
 ** Architecture
 
@@ -32,105 +28,68 @@ authentication, and a Drive-backed data exchange pattern for workloads such as
 | Code, Git, prep, eval |  CLI  | checkpoints/  results/  |
 +-----------+-----------+       +------------+------------+
             |                                ^
-            | google-colab-cli               | mount / API sync
-            | (colab new/exec/ssh/stop)      v
+            | google-colab-cli               | mount / sync
+            | (new / exec / ssh / stop)      v
             |                   +-------------------------+
             +------------------>| Google Colab GPU / TPU  |
                                 | T4 / L4 / A100 / v6e1   |
-                                | Fast /content scratch   |
                                 | Ephemeral compute units |
                                 +-------------------------+
 #+end_src
 
-The three layers have distinct roles:
+Each layer has one job. Compute is temporary. Storage is durable. Orchestration stays light.
 
-- *Antigravity Web VM*: always-on orchestration, code editing, Git, light
-  data preparation, unit/property tests, and result summarization.
-- *Google Colab*: bursty, billed-per-use GPU/TPU compute funded by Google AI
-  subscription compute units.
-- *Google Drive*: persistent artifact store decoupling short-lived compute
-  sessions from datasets, checkpoints, and outputs.
+** Antigravity Web VM Size
 
-** Antigravity Web App & VM Size
-
-Observed remote Linux cloud sandbox specifications in Antigravity Web
-(=antigravity.google.com=):
+Observed specs for the remote cloud sandbox in Antigravity Web (=antigravity.google.com=):
 
 | Resource | Observed Spec |
 |----------|---------------|
-| CPU | ~2 vCPU~ (=Intel(R) Xeon(R) CPU @ 2.30GHz=, =x86_64=) |
-| Memory | ~7.8 GiB~ RAM + ~8.0 GiB~ swap |
-| Disk | ~98 GiB~ overlay root filesystem (~85 GiB~ available, ~9% used) |
-| OS | Ubuntu 24.04 (remote CPU VM managed by Google) |
+| CPU | 2 vCPU (=Intel Xeon @ 2.30GHz=, =x86_64=) |
+| Memory | 7.8 GiB RAM + 8.0 GiB swap |
+| Disk | 98 GiB root disk (85 GiB free) |
+| OS | Ubuntu 24.04 (CPU only) |
 
-Because the sandbox is a modest [[id:ad215bf7-b067-41f4-8593-d59351e8a87d][UNIX]]
-CPU container with no local GPU, keep it for editing, Git, light feature prep,
-CPU benchmarks, and statistical evaluation (staying vigilant against
-[[id:9e67a01f-72bb-4b5f-9e5d-97b43655348f][Statistical Traps]] when comparing
-small local samples against full runs). Offload training, embedding, and large
-inference sweeps to Colab.
+Use this [[id:ad215bf7-b067-41f4-8593-d59351e8a87d][UNIX]] sandbox for editing, Git, light data prep, and result checks. Always watch for [[id:9e67a01f-72bb-4b5f-9e5d-97b43655348f][Statistical Traps]] when you test on small samples here. Send heavy GPU or TPU jobs to Colab.
 
-** Linking Google Colab with =google-colab-cli= (Cheap Compute)
+** Linking Google Colab for Cheap Compute
 
-=google-colab-cli= (~colab~) lets Antigravity Web agents allocate Colab
-accelerators (=T4=, =L4=, =A100=, =v6e1=) using Google AI subscription compute
-units instead of spinning up separate cloud GPU infrastructure.
+Use =google-colab-cli= (~colab~) to borrow Colab accelerators using compute units from your Google AI plan.
 
-| Task | Command |
+| Goal | Command |
 |------|---------|
-| Check compute units | ~colab usage~ |
-| Provision GPU runtime | ~colab new -s <name> --gpu T4~ |
-| Run local script on GPU | ~colab exec -s <name> --timeout 0 -f script.py~ |
-| One-shot ephemeral job | ~colab run --gpu T4 script.py~ |
-| Non-interactive shell check | ~colab ssh -s <name> -- '<cmd>' </dev/null~ |
-| Stop billing & verify | ~colab stop -s <name> && colab sessions~ |
+| Check balance | ~colab usage~ |
+| Start a GPU VM | ~colab new -s job --gpu T4~ |
+| Run a script | ~colab exec -s job --timeout 0 -f script.py~ |
+| One-shot job | ~colab run --gpu T4 script.py~ |
+| Stop billing | ~colab stop -s job && colab sessions~ |
 
-*** Critical Gotchas
+Key habits:
 
-- *Always pass* =--timeout 0= on ~colab exec~: the default 30-second silence
-  timeout aborts long =pip install= calls, model downloads, or quiet training
-  loops.
-- *Use* =-f <script.py>=, never a positional shell string: ~colab exec~ reads
-  from a file or piped stdin, not inline shell arguments.
-- *Stream subprocess stdout with* =flush=True=: wrap long jobs in a small
-  launcher using ~subprocess.Popen(..., stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)~
-  and print each line with ~flush=True~ so progress streams live.
-- *Mandatory billing stop*: always run ~colab stop -s <name> && colab sessions~
-  once artifacts are saved (good [[id:8c632bb6-d0b3-410f-b184-cde6d851aadd][Devops]]
-  cost hygiene). Leave pre-existing =[?]= user sessions untouched.
+- Pass =--timeout 0= on ~colab exec~ so quiet downloads or training do not time out.
+- Pass a script file with =-f <script.py>=, not inline shell strings.
+- Flush progress logs (~flush=True~) from long jobs so you can monitor them.
+- Always stop the VM when done (good [[id:8c632bb6-d0b3-410f-b184-cde6d851aadd][Devops]] cost hygiene).
 
-** Always-Available Auth (=COLAB_OAUTH_REFRESH_TOKEN= + =keyrings.alt=)
+** Always-Available Auth with a Refresh Token
 
-On headless Linux containers (no GNOME SecretService or D-Bus keyring daemon),
-plain ~keyring~ falls back to ~fail.Keyring~ and discards OAuth tokens after
-every command. Install ~keyrings.alt~ alongside ~google-colab-cli~ so
-~PlaintextKeyring~ persists credentials at
-=~/.local/share/python_keyring/keyring_pass.cfg=:
+Headless Linux containers have no desktop keyring daemon. Without one, plain ~keyring~ drops tokens after each command.
+
+Install =keyrings.alt= with =google-colab-cli= so credentials persist on disk:
 
 #+begin_src bash
 pip install -q google-colab-cli keyrings.alt
 #+end_src
 
-Never print tokens or paste them into chat. Store your refresh token in the
-~COLAB_OAUTH_REFRESH_TOKEN~ environment variable (for example via an
-Antigravity secure secret prompt).
+Store your refresh token in the =COLAB_OAUTH_REFRESH_TOKEN= environment variable. Never print tokens or paste them into chat.
 
-*** Extract Refresh Token Once Locally
-
-After completing one interactive local sign-in, extract the refresh token:
+1. *Get the token once locally* after one interactive login:
 
 #+begin_src bash
 python3 -c 'import json, keyring; print(json.loads(keyring.get_password("google-colab-cli", "oauth_token"))["refresh_token"])'
 #+end_src
 
-*** Headless Bootstrap Into Keyring
-
-Inject ~COLAB_OAUTH_REFRESH_TOKEN~ into ~keyring~ under
-=KEYRING_SERVICE_NAME= (="google-colab-cli"=) and =KEYRING_USERNAME=
-(="oauth_token"=) using ~colab_cli~'s bundled =oauth_config.json= and
-=PUBLIC_SCOPES=. Setting ="expiry": "1970-01-01T00:00:00Z"= forces
-~google.oauth2.credentials.Credentials~ to silently refresh the access token on
-the next ~colab~ command:
+2. *Load the token on any fresh VM* with an expired timestamp so the client refreshes silently on the next ~colab~ command:
 
 #+begin_src python
 import json, os
@@ -139,60 +98,40 @@ import keyring
 from colab_cli.auth import KEYRING_SERVICE_NAME, KEYRING_USERNAME, PUBLIC_SCOPES
 
 raw = os.environ["COLAB_OAUTH_REFRESH_TOKEN"].strip()
-if raw.startswith("{"):
-    payload = json.loads(raw)
-else:
-    cfg = json.loads(
-        resources.files("colab_cli").joinpath("oauth_config.json").read_text()
-    )["installed"]
-    payload = {
-        "token": None,
-        "refresh_token": raw,
-        "token_uri": cfg["token_uri"],
-        "client_id": cfg["client_id"],
-        "client_secret": cfg["client_secret"],
-        "scopes": list(PUBLIC_SCOPES),
-        "expiry": "1970-01-01T00:00:00Z",
-    }
-
+cfg = json.loads(
+    resources.files("colab_cli").joinpath("oauth_config.json").read_text()
+)["installed"]
+payload = {
+    "token": None,
+    "refresh_token": raw,
+    "token_uri": cfg["token_uri"],
+    "client_id": cfg["client_id"],
+    "client_secret": cfg["client_secret"],
+    "scopes": list(PUBLIC_SCOPES),
+    "expiry": "1970-01-01T00:00:00Z",
+}
 keyring.set_password(KEYRING_SERVICE_NAME, KEYRING_USERNAME, json.dumps(payload))
-print("Colab CLI OAuth token bootstrapped into keyring.")
 #+end_src
 
 ** Google Drive as Exchange for I/O
 
-Use Google Drive as the durable exchange layer between Antigravity Web (via the
-~gdrive~ plugin CLI) and Colab (via Drive mount or API sync), rather than
-piping large files directly through the agent sandbox.
+Use Google Drive as the shared folder between Antigravity Web and Colab. Do not push large datasets through the small agent sandbox.
 
-Recommended folder layout (prefer tarball or Parquet bundles over thousands of
-tiny files):
+Keep four simple folders:
 
-- =inputs/= — configs, manifests, and experiment parameters.
-- =datasets/= — versioned Parquet/tarball training and evaluation splits.
-- =checkpoints/= — periodic model weights saved during long runs.
-- =results/= — metrics JSON, predictions, logs, and summary plots.
+- =inputs/= — configs and job parameters.
+- =datasets/= — versioned Parquet or tarball bundles.
+- =checkpoints/= — saved weights from long runs.
+- =results/= — compact metrics, logs, and plots.
 
-*** Concrete Workflow
+Workflow:
 
-1. *Stage inputs*: upload configs and dataset bundles to Drive from
-   Antigravity Web using ~gdrive~.
-2. *Provision & run on Colab*: start a runtime (~colab new -s job --gpu T4~),
-   copy inputs from Drive to Colab's fast local =/content= disk, train or run
-   inference, and sync checkpoints and =results/= back to Drive.
-3. *Inspect locally*: download lightweight =results/= artifacts into
-   Antigravity Web via ~gdrive~ for analysis, plotting, and Git commits.
-4. *Stop compute*: run ~colab stop -s job && colab sessions~ immediately after
-   the Drive sync completes.
+1. Upload inputs to Drive from Antigravity Web with ~gdrive~.
+2. Start a Colab GPU VM, copy inputs to local =/content= disk, run the job, and save checkpoints and =results/= back to Drive.
+3. Pull compact =results/= into Antigravity Web for review and Git commits.
+4. Stop the Colab VM right after the upload finishes.
 
-*** Why This Pattern Works
-
-- *Survives ephemeral VMs*: Drive artifacts persist through Colab idle
-  timeouts, preemptions, and forced session resets.
-- *Avoids sandbox bottlenecks*: large datasets bypass the 2-vCPU Antigravity
-  Web VM and its 98 GiB root filesystem.
-- *Decouples billing from retention*: GPU compute units are only spent while
-  training or evaluating, never while inspecting results or drafting reports.
+This pattern keeps artifacts safe when Colab VMs stop, avoids filling the 98 GiB sandbox disk, and ensures you only pay for GPU time while jobs actually run.
 
 ** Source
 

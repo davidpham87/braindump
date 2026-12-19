@@ -10,68 +10,61 @@
 
 * Google Colab CLI and Antigravity Web Integration
 
-[[https://github.com/googlecolab/google-colab-cli][Google Colab CLI]] (=google-colab-cli=, command ~colab~) is Google's official Apache-2.0 command-line tool for provisioning and operating Google Colab CPU, GPU (=T4=, =L4=, =G4=, =A100=, =H100=), and TPU (=v5e1=, =v6e1=) runtimes directly from Linux or macOS shells. Combined with *Antigravity Web* (=antigravity.google.com=), it gives cloud-hosted coding agents a clean way to connect to Colab, allocate hardware accelerators on demand, run [[id:0befe780-b37e-400c-b15d-04406646f532][Python]] scripts or notebooks remotely, and pull results back without touching the browser notebook UI.
+[[https://github.com/googlecolab/google-colab-cli][Google Colab CLI]] (~colab~) lets you start and control Google Colab CPU, GPU, and TPU runtimes from a Linux or macOS shell.
 
-** How Google Colab CLI Interacts with Antigravity Web
+With *Antigravity Web*, this separates two jobs: the agent works inside a small cloud CPU sandbox, and Colab provides on-demand accelerators when heavy compute is needed.
 
-- *Bridging CPU cloud sandboxes to Colab accelerators*: Antigravity Web runs *Remote Agents* inside an isolated, Google-managed cloud Linux VM (with attached GitHub repositories, Google Drive files, or uploaded files) and can also connect to local desktop or CLI instances via *Remote Control*. Because the Remote Agent sandbox is a standard [[id:ad215bf7-b067-41f4-8593-d59351e8a87d][UNIX]] CPU container, running ~colab~ inside it lets the agent offload heavy training, evaluation, or inference workloads (such as GPU/TPU benchmarks for projects like [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision]]) onto provisioned Colab GPUs/TPUs while keeping code editing, Git, and orchestration inside Antigravity Web.
-- *Official Google Antigravity plugin*: the =google-colab-cli= repository ships a native =.antigravity-plugin/plugin.json= manifest (~google-colab~) bundling two pieces:
-  1. The ~colab-operator~ skill (=skills/colab-operator/SKILL.md=), which teaches agents the session mental model, authentication scopes, non-TTY execution patterns, and teardown hygiene.
-  2. The [[https://github.com/googlecolab/colab-mcp][Colab MCP Server]] (=mcp_config.json=, launched via ~uvx git+https://github.com/googlecolab/colab-mcp~) for interactive notebook-oriented agent workflows.
-- *Two complementary directions (avoiding naming confusion)*:
-  - *Antigravity Web / Agent -> Colab (=google-colab-cli=)*: an agent running in Antigravity Web (or a local terminal) provisions, drives, and tears down remote Colab VMs using ~colab~ commands.
-  - *Antigravity CLI inside Colab (=agy= in Colab)*: Colab runtimes also embed the Antigravity CLI (~agy~) right beside the notebook kernel (via Colab's Terminal or Command Palette) for interactive, in-notebook agent sessions.
-- *Browser handoff*: if a human wants to inspect a runtime that an Antigravity Web agent provisioned, ~colab url -s <name>~ prints a URL that attaches the Colab Web UI directly to that existing session instead of allocating a second VM. (Otherwise, CLI-created runtimes appear as "Unknown notebook" in Colab Web.)
+** How They Fit Together
 
-** Mental Model & Core Commands
+- *Control vs. compute*: Antigravity Web handles code, Git, planning, and light [[id:0befe780-b37e-400c-b15d-04406646f532][Python]] work on a standard [[id:ad215bf7-b067-41f4-8593-d59351e8a87d][UNIX]] CPU VM. When a task needs a GPU or TPU (for example, Stage 1 embedding work in [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision]]), the agent calls ~colab~ to run that step remotely.
+- *Two separate directions*:
+  - *Agent to Colab (=google-colab-cli=)*: An external agent creates, runs, and stops remote Colab VMs from its shell.
+  - *Agent inside Colab (~agy~)*: The Antigravity CLI also runs inside a Colab notebook runtime next to the kernel.
+- *Optional browser view*: Run ~colab url -s <name>~ to open the Colab web UI on an existing CLI session instead of starting a new VM.
 
-A ~colab~ session corresponds to a *live, billable Jupyter kernel* running on a rented Colab VM (default working directory =/content=). Each CLI command is fire-and-forget, but kernel state (imports, variables, loaded models) *persists* across ~colab exec~ invocations until ~colab restart-kernel~ or ~colab stop~ is called.
+** Mental Model
 
-| Command | Purpose |
-|---------|---------|
-| ~colab new -s NAME [--gpu GPU] [--tpu TPU] [--high-mem]~ | Provision a CPU, GPU (=T4=, =L4=, =G4=, =A100=, =H100=), or TPU (=v5e1=, =v6e1=) runtime |
-| ~colab run [--gpu GPU] [--tpu TPU] [--keep] SCRIPT [ARGS...]~ | Ephemeral one-shot job: ~new~ + ~exec~ + ~stop~ in one command, preserving CPython exit codes |
-| ~colab exec -s NAME -f FILE~ | Stream a local ~.py~ script or ~.ipynb~ notebook to the remote kernel (no manual upload needed) |
-| ~colab ssh -s NAME -- CMD~ | Run a one-shot remote shell command over WebSocket SSH with exact exit status |
-| ~colab install -s NAME [-r FILE \| PKG...]~ | Install Python packages on the VM via ~uv~ (falls back to ~pip~) |
-| ~colab upload / download / ls / rm~ | Transfer and manage files via Colab's Jupyter Contents API |
-| ~colab sessions / status / usage~ | List active backend assignments, inspect IDLE/BUSY hardware state, and check compute-unit balance |
-| ~colab log -s NAME -o out.ipynb~ | Export structured session history as ~.ipynb~, ~.md~, ~.txt~, or ~.jsonl~ |
-| ~colab stop -s NAME~ | Terminate the VM and stop compute-unit billing |
+A ~colab~ session is a *live, billed remote kernel*.
 
-** Authentication & Agent Safety in Antigravity Web
+- Each CLI call runs one action and exits.
+- Python state (imports and variables) stays alive inside the remote kernel until you restart the kernel or stop the VM.
+- Stop the VM when work ends so it does not waste compute units.
 
-- *Headless authentication (=--auth=adc= vs. =--auth=oauth2=)*: the default =oauth2= flow opens a local browser consent screen and caches tokens in the OS keyring, which is inconvenient inside a headless Antigravity Web VM. For autonomous or remote-VM agents, pass global flag ~--auth=adc~ before the subcommand using Application Default Credentials minted with all four required scopes (=openid=, =cloud-platform=, =userinfo.email=, and =colaboratory=).
-- *Verify credentials vs. VM-side auth*: check active identity and scopes with ~colab whoami~ or ~colab sessions~. Do not confuse CLI authentication with ~colab auth~, which injects *VM-side* GCP credentials into the remote kernel (for BigQuery/GCS) and requires an interactive TTY.
-- *Non-TTY execution discipline*: autonomous agents should avoid interactive TTY commands (~colab repl~, bare ~colab ssh~, ~colab auth~, ~colab drivemount~) and prefer ~colab exec -s <name> -f script.py~, piped ~colab exec~, or one-shot ~colab ssh -s <name> -- <cmd>~.
-- *Accelerator gotchas & cost hygiene*:
-  - Always pass an explicit ~-s <name>~ (omitting it generates a random 6-hex name).
-  - Unrecognized ~--gpu~ values silently fall back to =A100=, and HTTP 400 typically means missing tier quota/entitlement (fall back to ~--gpu T4~ or CPU).
-  - Isolate concurrent or multi-agent runs with ~--config /tmp/agent-sessions.json~ so parallel agents do not collide on =~/.config/colab-cli/sessions.json= (good [[id:8c632bb6-d0b3-410f-b184-cde6d851aadd][Devops]] isolation).
-  - Always run ~colab stop -s <name>~ (or use ephemeral ~colab run~ without ~--keep~) so an idle Colab VM does not keep burning compute units after an Antigravity Web session pauses.
+| Command | Action |
+|---------|--------|
+| ~colab new -s NAME --gpu T4~ | Start a GPU or TPU runtime |
+| ~colab run --gpu T4 script.py~ | Start, run one script, and stop automatically |
+| ~colab exec -s NAME --timeout 0 -f script.py~ | Run a local Python script on the VM |
+| ~colab ssh -s NAME -- CMD~ | Run one shell command on the VM |
+| ~colab install -s NAME PKG...~ | Install packages on the VM |
+| ~colab upload / download~ | Copy files to or from the VM |
+| ~colab sessions / usage~ | Check active runtimes and compute units |
+| ~colab stop -s NAME~ | Stop the VM and end billing |
+
+** Safe Habits for Automated Agents
+
+- *Keep auth headless*: Use Application Default Credentials (~--auth=adc~) or a stored refresh token instead of interactive browser logins. See [[id:c729e6ac-3560-4d2a-951f-39bdb51b065e][Data Science Work with Google AI Subscription]] for the refresh-token setup.
+- *Avoid interactive commands*: Do not run interactive REPLs, mounts, or bare SSH sessions from automated scripts. Pass commands explicitly instead.
+- *Always name sessions*: Pass ~-s <name>~ so commands target the right VM.
+- *Isolate parallel runs*: Use ~--config <path>~ when multiple agents run at the same time (good [[id:8c632bb6-d0b3-410f-b184-cde6d851aadd][Devops]] practice).
+- *Stop what you start*: Always run ~colab stop -s <name>~ after saving outputs.
 
 ** Quickstart
 
 #+begin_src bash
-# 1. Install Colab CLI (uv recommended) and the Antigravity plugin
+# Install the CLI and Antigravity plugin
 uv tool install google-colab-cli
 agy plugin install https://github.com/googlecolab/google-colab-cli
 
-# 2. Headless auth via ADC (preferred inside remote/cloud agent VMs)
-gcloud auth application-default login \
-  --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
-colab --auth=adc whoami
+# Run a one-shot GPU job (starts VM, runs script, stops VM)
+colab run --gpu T4 train.py
 
-# 3. Provision a GPU runtime, install deps, execute local code, pull artifacts, tear down
-colab --auth=adc new -s train --gpu T4
-colab --auth=adc install -s train torch transformers
-colab --auth=adc exec -s train -f train.py
-colab --auth=adc download -s train /content/checkpoints/model.pt ./model.pt
-colab --auth=adc log -s train -o run_summary.ipynb
-colab --auth=adc stop -s train
-
-# 4. Or run an ephemeral one-shot GPU job (auto-provisions & auto-stops)
-colab --auth=adc run --gpu L4 train.py --epochs 3 > train_stdout.txt
+# Or manage a named session directly
+colab new -s train --gpu T4
+colab install -s train torch transformers
+colab exec -s train --timeout 0 -f train.py
+colab download -s train /content/model.pt ./model.pt
+colab stop -s train
 #+end_src
 
 ** Source
