@@ -36,9 +36,8 @@
 ** See also (generated)
 
    - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]]
-   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]]
+   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]] (similarity: 0.81)
    - [[file:20200505093126-multipass.org][Multipass]] (similar: 0.88)
    - [[file:20200505093245-ansible.org][Ansible]] (similar: 0.87)
    - [[file:../todo.org][TODO]] (similar: 0.84)
    - [[file:20200505112918-nginx.org][nginx]] (similar: 0.83)
-   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.81)

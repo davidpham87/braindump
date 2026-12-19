@@ -4,7 +4,7 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-19T07:25:52Z",
+  "generated_at": "2026-12-19T07:29:54Z",
   "clusters": {
     "0": {
       "id": 0,
@@ -32,7 +32,7 @@
     },
     "3": {
       "id": 3,
-      "label": "Goals & Check",
+      "label": "Goals & Search",
       "color": "#34d399",
       "count": 6,
       "centroid_doc_id": 0,
@@ -40,31 +40,31 @@
     },
     "4": {
       "id": 4,
-      "label": "Neanderthal & Clojure Cuda",
-      "color": "#fb7185",
-      "count": 6,
-      "centroid_doc_id": 48,
-      "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
-    },
-    "5": {
-      "id": 5,
       "label": "Statistics & Data Science",
-      "color": "#60a5fa",
+      "color": "#fb7185",
       "count": 6,
       "centroid_doc_id": 52,
       "centroid_rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org"
     },
-    "6": {
-      "id": 6,
-      "label": "Devops & Ansible",
-      "color": "#facc15",
+    "5": {
+      "id": 5,
+      "label": "Devops & Multipass",
+      "color": "#60a5fa",
       "count": 6,
       "centroid_doc_id": 68,
       "centroid_rel_path": "cards/devops.org"
     },
+    "6": {
+      "id": 6,
+      "label": "Neanderthal & Clojure Cuda",
+      "color": "#facc15",
+      "count": 5,
+      "centroid_doc_id": 48,
+      "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
+    },
     "7": {
       "id": 7,
-      "label": "Emacs & Command",
+      "label": "Emacs & Kbd",
       "color": "#f472b6",
       "count": 5,
       "centroid_doc_id": 69,
@@ -80,17 +80,17 @@
     },
     "9": {
       "id": 9,
-      "label": "Antigravity & Colab CLI",
+      "label": "Python & Machine Learning",
       "color": "#fb923c",
-      "count": 2,
-      "centroid_doc_id": 65,
-      "centroid_rel_path": "cards/20261219064307-data_science_google_ai_subscription.org"
+      "count": 3,
+      "centroid_doc_id": 64,
+      "centroid_rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org"
     }
   },
   "neighbors": {
     "README.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Search",
       "top_k": [
         {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
@@ -121,7 +121,7 @@
     },
     "blog/20200502171331-first_blog_ticket.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Search",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -275,7 +275,7 @@
       ]
     },
     "cards/20200430153912-ethz.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -524,7 +524,7 @@
     },
     "cards/20200430180442-org_mode.org": {
       "cluster_id": 7,
-      "cluster_label": "Emacs & Command",
+      "cluster_label": "Emacs & Kbd",
       "top_k": [
         {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
@@ -617,7 +617,7 @@
     },
     "cards/20200501163355-goals.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Search",
       "top_k": [
         {
           "rel_path": "todo.org",
@@ -741,7 +741,7 @@
     },
     "cards/20200503222619-org_roam_clj.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Search",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -895,8 +895,8 @@
       ]
     },
     "cards/20200505093126-multipass.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Ansible",
+      "cluster_id": 5,
+      "cluster_label": "Devops & Multipass",
       "top_k": [
         {
           "rel_path": "cards/devops.org",
@@ -916,7 +916,7 @@
         {
           "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
           "title": "Google Colab CLI and Antigravity Web Integration",
-          "score": 0.7919
+          "score": 0.8063
         },
         {
           "rel_path": "todo.org",
@@ -926,8 +926,8 @@
       ]
     },
     "cards/20200505093245-ansible.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Ansible",
+      "cluster_id": 5,
+      "cluster_label": "Devops & Multipass",
       "top_k": [
         {
           "rel_path": "cards/devops.org",
@@ -1019,8 +1019,8 @@
       ]
     },
     "cards/20200505112918-nginx.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Ansible",
+      "cluster_id": 5,
+      "cluster_label": "Devops & Multipass",
       "top_k": [
         {
           "rel_path": "cards/20200430154647-shadow_cljs.org",
@@ -1175,7 +1175,7 @@
     },
     "cards/20200505164639-cider.org": {
       "cluster_id": 7,
-      "cluster_label": "Emacs & Command",
+      "cluster_label": "Emacs & Kbd",
       "top_k": [
         {
           "rel_path": "cards/20201220130520-emacs_configuration.org",
@@ -1330,7 +1330,7 @@
     },
     "cards/20200516210112-john_hughes.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Search",
       "top_k": [
         {
           "rel_path": "cards/20220104113109-how_to_solve_it.org",
@@ -1577,7 +1577,7 @@
       ]
     },
     "cards/20201003150521-clojurecuda.org": {
-      "cluster_id": 4,
+      "cluster_id": 6,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1608,7 +1608,7 @@
       ]
     },
     "cards/20201003214304-clojurecl.org": {
-      "cluster_id": 4,
+      "cluster_id": 6,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1639,7 +1639,7 @@
       ]
     },
     "cards/20201011155722-jna.org": {
-      "cluster_id": 4,
+      "cluster_id": 6,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1670,7 +1670,7 @@
       ]
     },
     "cards/20201012113409-micromaster_statistics_and_data_science.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -1701,7 +1701,7 @@
       ]
     },
     "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -1732,8 +1732,8 @@
       ]
     },
     "cards/20201129163941-kafka.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Ansible",
+      "cluster_id": 5,
+      "cluster_label": "Devops & Multipass",
       "top_k": [
         {
           "rel_path": "todo.org",
@@ -1764,7 +1764,7 @@
     },
     "cards/20201220130520-emacs_configuration.org": {
       "cluster_id": 7,
-      "cluster_label": "Emacs & Command",
+      "cluster_label": "Emacs & Kbd",
       "top_k": [
         {
           "rel_path": "cards/general.org",
@@ -1825,7 +1825,7 @@
       ]
     },
     "cards/20210409170511-clojure_for_data_science.org": {
-      "cluster_id": 4,
+      "cluster_id": 6,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -2011,7 +2011,7 @@
       ]
     },
     "cards/20220427105143-statistical_traps.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2042,95 +2042,95 @@
       ]
     },
     "cards/20261210092942-gemma_decision.org": {
-      "cluster_id": 4,
-      "cluster_label": "Neanderthal & Clojure Cuda",
+      "cluster_id": 9,
+      "cluster_label": "Python & Machine Learning",
       "top_k": [
         {
           "rel_path": "cards/20210409170511-clojure_for_data_science.org",
           "title": "Clojure for Data Science",
-          "score": 0.8487
+          "score": 0.8441
         },
         {
-          "rel_path": "cards/20200505113402-high_performance_clojurescript.org",
-          "title": "High Performance CLJS",
-          "score": 0.8116
+          "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
+          "title": "Google Colab CLI and Antigravity Web Integration",
+          "score": 0.8191
         },
         {
           "rel_path": "cards/20261219064307-data_science_google_ai_subscription.org",
           "title": "Data Science Work with Google AI Subscription",
-          "score": 0.8092
-        },
-        {
-          "rel_path": "cards/20201003214304-clojurecl.org",
-          "title": "clojurecl",
-          "score": 0.8084
+          "score": 0.8121
         },
         {
           "rel_path": "cards/20201011155722-jna.org",
           "title": "JNA",
-          "score": 0.8072
+          "score": 0.8074
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8054
         }
       ]
     },
     "cards/20261216200111-google_colab_cli_antigravity_web.org": {
       "cluster_id": 9,
-      "cluster_label": "Antigravity & Colab CLI",
+      "cluster_label": "Python & Machine Learning",
       "top_k": [
         {
           "rel_path": "cards/20261219064307-data_science_google_ai_subscription.org",
           "title": "Data Science Work with Google AI Subscription",
-          "score": 0.9273
-        },
-        {
-          "rel_path": "cards/devops.org",
-          "title": "Devops",
-          "score": 0.8053
-        },
-        {
-          "rel_path": "todo.org",
-          "title": "TODO",
-          "score": 0.8003
-        },
-        {
-          "rel_path": "cards/python.org",
-          "title": "Python",
-          "score": 0.7983
+          "score": 0.9298
         },
         {
           "rel_path": "cards/20261210092942-gemma_decision.org",
           "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
-          "score": 0.7971
+          "score": 0.8191
+        },
+        {
+          "rel_path": "cards/devops.org",
+          "title": "Devops",
+          "score": 0.8108
+        },
+        {
+          "rel_path": "cards/20200505093126-multipass.org",
+          "title": "Multipass",
+          "score": 0.8063
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8019
         }
       ]
     },
     "cards/20261219064307-data_science_google_ai_subscription.org": {
       "cluster_id": 9,
-      "cluster_label": "Antigravity & Colab CLI",
+      "cluster_label": "Python & Machine Learning",
       "top_k": [
         {
           "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
           "title": "Google Colab CLI and Antigravity Web Integration",
-          "score": 0.9273
+          "score": 0.9298
         },
         {
           "rel_path": "cards/20261210092942-gemma_decision.org",
           "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
-          "score": 0.8092
+          "score": 0.8121
         },
         {
           "rel_path": "todo.org",
           "title": "TODO",
-          "score": 0.8016
-        },
-        {
-          "rel_path": "cards/python.org",
-          "title": "Python",
-          "score": 0.799
+          "score": 0.7942
         },
         {
           "rel_path": "cards/20210409170511-clojure_for_data_science.org",
           "title": "Clojure for Data Science",
-          "score": 0.7929
+          "score": 0.7857
+        },
+        {
+          "rel_path": "cards/20200505093126-multipass.org",
+          "title": "Multipass",
+          "score": 0.7812
         }
       ]
     },
@@ -2166,7 +2166,7 @@
       ]
     },
     "cards/cpp.org": {
-      "cluster_id": 4,
+      "cluster_id": 6,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -2197,8 +2197,8 @@
       ]
     },
     "cards/devops.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Ansible",
+      "cluster_id": 5,
+      "cluster_label": "Devops & Multipass",
       "top_k": [
         {
           "rel_path": "cards/20200505093126-multipass.org",
@@ -2221,15 +2221,15 @@
           "score": 0.8288
         },
         {
-          "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
-          "title": "Clojure - How to get started",
-          "score": 0.8059
+          "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
+          "title": "Google Colab CLI and Antigravity Web Integration",
+          "score": 0.8108
         }
       ]
     },
     "cards/general.org": {
       "cluster_id": 7,
-      "cluster_label": "Emacs & Command",
+      "cluster_label": "Emacs & Kbd",
       "top_k": [
         {
           "rel_path": "cards/20201220130520-emacs_configuration.org",
@@ -2259,7 +2259,7 @@
       ]
     },
     "cards/python.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2290,7 +2290,7 @@
       ]
     },
     "cards/r_cran.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2353,7 +2353,7 @@
     },
     "cards/unix.org": {
       "cluster_id": 7,
-      "cluster_label": "Emacs & Command",
+      "cluster_label": "Emacs & Kbd",
       "top_k": [
         {
           "rel_path": "cards/general.org",
@@ -2383,8 +2383,8 @@
       ]
     },
     "cards/website.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Ansible",
+      "cluster_id": 5,
+      "cluster_label": "Devops & Multipass",
       "top_k": [
         {
           "rel_path": "cards/20200506224558-enlive.org",
@@ -2477,7 +2477,7 @@
     },
     "todo.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Search",
       "top_k": [
         {
           "rel_path": "README.org",

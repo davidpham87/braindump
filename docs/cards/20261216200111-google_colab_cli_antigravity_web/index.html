@@ -2293,10 +2293,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-google-colab-cli-interacts-with-antigravity-web" class="md-nav__link">
+  <a href="#how-they-fit-together" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Google Colab CLI Interacts with Antigravity Web
+        How They Fit Together
       
     </span>
   </a>
@@ -2304,10 +2304,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mental-model-core-commands" class="md-nav__link">
+  <a href="#mental-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mental Model &amp; Core Commands
+        Mental Model
       
     </span>
   </a>
@@ -2315,10 +2315,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#authentication-agent-safety-in-antigravity-web" class="md-nav__link">
+  <a href="#safe-habits-for-automated-agents" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Authentication &amp; Agent Safety in Antigravity Web
+        Safe Habits for Automated Agents
       
     </span>
   </a>
@@ -2681,10 +2681,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-google-colab-cli-interacts-with-antigravity-web" class="md-nav__link">
+  <a href="#how-they-fit-together" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Google Colab CLI Interacts with Antigravity Web
+        How They Fit Together
       
     </span>
   </a>
@@ -2692,10 +2692,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mental-model-core-commands" class="md-nav__link">
+  <a href="#mental-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mental Model &amp; Core Commands
+        Mental Model
       
     </span>
   </a>
@@ -2703,10 +2703,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#authentication-agent-safety-in-antigravity-web" class="md-nav__link">
+  <a href="#safe-habits-for-automated-agents" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Authentication &amp; Agent Safety in Antigravity Web
+        Safe Habits for Automated Agents
       
     </span>
   </a>
@@ -2764,103 +2764,89 @@
 
 
 <h1 id="google-colab-cli-and-antigravity-web-integration">Google Colab CLI and Antigravity Web Integration<a class="headerlink" href="#google-colab-cli-and-antigravity-web-integration" title="Permanent link">&para;</a></h1>
-<p><a href="https://github.com/googlecolab/google-colab-cli">Google Colab CLI</a> (<code>google-colab-cli</code>, command <code>colab</code>) is Google's official Apache-2.0 command-line tool for provisioning and operating Google Colab CPU, GPU (<code>T4</code>, <code>L4</code>, <code>G4</code>, <code>A100</code>, <code>H100</code>), and TPU (<code>v5e1</code>, <code>v6e1</code>) runtimes directly from Linux or macOS shells. Combined with <strong>Antigravity Web</strong> (<code>antigravity.google.com</code>), it gives cloud-hosted coding agents a clean way to connect to Colab, allocate hardware accelerators on demand, run <a href="../python/">Python</a> scripts or notebooks remotely, and pull results back without touching the browser notebook UI.</p>
-<h2 id="how-google-colab-cli-interacts-with-antigravity-web">How Google Colab CLI Interacts with Antigravity Web<a class="headerlink" href="#how-google-colab-cli-interacts-with-antigravity-web" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/googlecolab/google-colab-cli">Google Colab CLI</a> (<code>colab</code>) lets you start and control Google Colab CPU, GPU, and TPU runtimes from a Linux or macOS shell.</p>
+<p>With <strong>Antigravity Web</strong>, this separates two jobs: the agent works inside a small cloud CPU sandbox, and Colab provides on-demand accelerators when heavy compute is needed.</p>
+<h2 id="how-they-fit-together">How They Fit Together<a class="headerlink" href="#how-they-fit-together" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Bridging CPU cloud sandboxes to Colab accelerators</strong>: Antigravity Web runs <strong>Remote Agents</strong> inside an isolated, Google-managed cloud Linux VM (with attached GitHub repositories, Google Drive files, or uploaded files) and can also connect to local desktop or CLI instances via <strong>Remote Control</strong>. Because the Remote Agent sandbox is a standard <a href="../unix/">UNIX</a> CPU container, running <code>colab</code> inside it lets the agent offload heavy training, evaluation, or inference workloads (such as GPU/TPU benchmarks for projects like <a href="../20261210092942-gemma_decision/">gemma-decision</a>) onto provisioned Colab GPUs/TPUs while keeping code editing, Git, and orchestration inside Antigravity Web.</li>
-<li><strong>Official Google Antigravity plugin</strong>: the <code>google-colab-cli</code> repository ships a native <code>.antigravity-plugin/plugin.json</code> manifest (<code>google-colab</code>) bundling two pieces:<ol>
-<li>The <code>colab-operator</code> skill (<code>skills/colab-operator/SKILL.md</code>), which teaches agents the session mental model, authentication scopes, non-TTY execution patterns, and teardown hygiene.</li>
-<li>The <a href="https://github.com/googlecolab/colab-mcp">Colab MCP Server</a> (<code>mcp_config.json</code>, launched via <code>uvx git+https://github.com/googlecolab/colab-mcp</code>) for interactive notebook-oriented agent workflows.</li>
-</ol>
-</li>
-<li><strong>Two complementary directions (avoiding naming confusion)</strong>:<ul>
-<li><strong>Antigravity Web / Agent -&gt; Colab (<code>google-colab-cli</code>)</strong>: an agent running in Antigravity Web (or a local terminal) provisions, drives, and tears down remote Colab VMs using <code>colab</code> commands.</li>
-<li><strong>Antigravity CLI inside Colab (<code>agy</code> in Colab)</strong>: Colab runtimes also embed the Antigravity CLI (<code>agy</code>) right beside the notebook kernel (via Colab's Terminal or Command Palette) for interactive, in-notebook agent sessions.</li>
+<li><strong>Control vs. compute</strong>: Antigravity Web handles code, Git, planning, and light <a href="../python/">Python</a> work on a standard <a href="../unix/">UNIX</a> CPU VM. When a task needs a GPU or TPU (for example, Stage 1 embedding work in <a href="../20261210092942-gemma_decision/">gemma-decision</a>), the agent calls <code>colab</code> to run that step remotely.</li>
+<li><strong>Two separate directions</strong>:<ul>
+<li><strong>Agent to Colab (<code>google-colab-cli</code>)</strong>: An external agent creates, runs, and stops remote Colab VMs from its shell.</li>
+<li><strong>Agent inside Colab (<code>agy</code>)</strong>: The Antigravity CLI also runs inside a Colab notebook runtime next to the kernel.</li>
 </ul>
 </li>
-<li><strong>Browser handoff</strong>: if a human wants to inspect a runtime that an Antigravity Web agent provisioned, <code>colab url -s &lt;name&gt;</code> prints a URL that attaches the Colab Web UI directly to that existing session instead of allocating a second VM. (Otherwise, CLI-created runtimes appear as "Unknown notebook" in Colab Web.)</li>
+<li><strong>Optional browser view</strong>: Run <code>colab url -s &lt;name&gt;</code> to open the Colab web UI on an existing CLI session instead of starting a new VM.</li>
 </ul>
-<h2 id="mental-model-core-commands">Mental Model &amp; Core Commands<a class="headerlink" href="#mental-model-core-commands" title="Permanent link">&para;</a></h2>
-<p>A <code>colab</code> session corresponds to a <strong>live, billable Jupyter kernel</strong> running on a rented Colab VM (default working directory <code>/content</code>). Each CLI command is fire-and-forget, but kernel state (imports, variables, loaded models) <strong>persists</strong> across <code>colab exec</code> invocations until <code>colab restart-kernel</code> or <code>colab stop</code> is called.</p>
+<h2 id="mental-model">Mental Model<a class="headerlink" href="#mental-model" title="Permanent link">&para;</a></h2>
+<p>A <code>colab</code> session is a <strong>live, billed remote kernel</strong>.</p>
+<ul>
+<li>Each CLI call runs one action and exits.</li>
+<li>Python state (imports and variables) stays alive inside the remote kernel until you restart the kernel or stop the VM.</li>
+<li>Stop the VM when work ends so it does not waste compute units.</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th>Command</th>
-<th>Purpose</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>colab new -s NAME [--gpu GPU] [--tpu TPU] [--high-mem]</code></td>
-<td>Provision a CPU, GPU (<code>T4</code>, <code>L4</code>, <code>G4</code>, <code>A100</code>, <code>H100</code>), or TPU (<code>v5e1</code>, <code>v6e1</code>) runtime</td>
+<td><code>colab new -s NAME --gpu T4</code></td>
+<td>Start a GPU or TPU runtime</td>
 </tr>
 <tr>
-<td><code>colab run [--gpu GPU] [--tpu TPU] [--keep] SCRIPT [ARGS...]</code></td>
-<td>Ephemeral one-shot job: <code>new</code> + <code>exec</code> + <code>stop</code> in one command, preserving CPython exit codes</td>
+<td><code>colab run --gpu T4 script.py</code></td>
+<td>Start, run one script, and stop automatically</td>
 </tr>
 <tr>
-<td><code>colab exec -s NAME -f FILE</code></td>
-<td>Stream a local <code>.py</code> script or <code>.ipynb</code> notebook to the remote kernel (no manual upload needed)</td>
+<td><code>colab exec -s NAME --timeout 0 -f script.py</code></td>
+<td>Run a local Python script on the VM</td>
 </tr>
 <tr>
 <td><code>colab ssh -s NAME -- CMD</code></td>
-<td>Run a one-shot remote shell command over WebSocket SSH with exact exit status</td>
+<td>Run one shell command on the VM</td>
 </tr>
 <tr>
-<td><code>colab install -s NAME [-r FILE \| PKG...]</code></td>
-<td>Install Python packages on the VM via <code>uv</code> (falls back to <code>pip</code>)</td>
+<td><code>colab install -s NAME PKG...</code></td>
+<td>Install packages on the VM</td>
 </tr>
 <tr>
-<td><code>colab upload / download / ls / rm</code></td>
-<td>Transfer and manage files via Colab's Jupyter Contents API</td>
+<td><code>colab upload / download</code></td>
+<td>Copy files to or from the VM</td>
 </tr>
 <tr>
-<td><code>colab sessions / status / usage</code></td>
-<td>List active backend assignments, inspect IDLE/BUSY hardware state, and check compute-unit balance</td>
-</tr>
-<tr>
-<td><code>colab log -s NAME -o out.ipynb</code></td>
-<td>Export structured session history as <code>.ipynb</code>, <code>.md</code>, <code>.txt</code>, or <code>.jsonl</code></td>
+<td><code>colab sessions / usage</code></td>
+<td>Check active runtimes and compute units</td>
 </tr>
 <tr>
 <td><code>colab stop -s NAME</code></td>
-<td>Terminate the VM and stop compute-unit billing</td>
+<td>Stop the VM and end billing</td>
 </tr>
 </tbody>
 </table>
-<h2 id="authentication-agent-safety-in-antigravity-web">Authentication &amp; Agent Safety in Antigravity Web<a class="headerlink" href="#authentication-agent-safety-in-antigravity-web" title="Permanent link">&para;</a></h2>
+<h2 id="safe-habits-for-automated-agents">Safe Habits for Automated Agents<a class="headerlink" href="#safe-habits-for-automated-agents" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Headless authentication (<code>--auth=adc</code> vs. <code>--auth=oauth2</code>)</strong>: the default <code>oauth2</code> flow opens a local browser consent screen and caches tokens in the OS keyring, which is inconvenient inside a headless Antigravity Web VM. For autonomous or remote-VM agents, pass global flag <code>--auth=adc</code> before the subcommand using Application Default Credentials minted with all four required scopes (<code>openid</code>, <code>cloud-platform</code>, <code>userinfo.email</code>, and <code>colaboratory</code>).</li>
-<li><strong>Verify credentials vs. VM-side auth</strong>: check active identity and scopes with <code>colab whoami</code> or <code>colab sessions</code>. Do not confuse CLI authentication with <code>colab auth</code>, which injects <strong>VM-side</strong> GCP credentials into the remote kernel (for BigQuery/GCS) and requires an interactive TTY.</li>
-<li><strong>Non-TTY execution discipline</strong>: autonomous agents should avoid interactive TTY commands (<code>colab repl</code>, bare <code>colab ssh</code>, <code>colab auth</code>, <code>colab drivemount</code>) and prefer <code>colab exec -s &lt;name&gt; -f script.py</code>, piped <code>colab exec</code>, or one-shot <code>colab ssh -s &lt;name&gt; -- &lt;cmd&gt;</code>.</li>
-<li><strong>Accelerator gotchas &amp; cost hygiene</strong>:<ul>
-<li>Always pass an explicit <code>-s &lt;name&gt;</code> (omitting it generates a random 6-hex name).</li>
-<li>Unrecognized <code>--gpu</code> values silently fall back to <code>A100</code>, and HTTP 400 typically means missing tier quota/entitlement (fall back to <code>--gpu T4</code> or CPU).</li>
-<li>Isolate concurrent or multi-agent runs with <code>--config /tmp/agent-sessions.json</code> so parallel agents do not collide on <code>~/.config/colab-cli/sessions.json</code> (good <a href="../devops/">Devops</a> isolation).</li>
-<li>Always run <code>colab stop -s &lt;name&gt;</code> (or use ephemeral <code>colab run</code> without <code>--keep</code>) so an idle Colab VM does not keep burning compute units after an Antigravity Web session pauses.</li>
-</ul>
-</li>
+<li><strong>Keep auth headless</strong>: Use Application Default Credentials (<code>--auth=adc</code>) or a stored refresh token instead of interactive browser logins. See <a href="../20261219064307-data_science_google_ai_subscription/">Data Science Work with Google AI Subscription</a> for the refresh-token setup.</li>
+<li><strong>Avoid interactive commands</strong>: Do not run interactive REPLs, mounts, or bare SSH sessions from automated scripts. Pass commands explicitly instead.</li>
+<li><strong>Always name sessions</strong>: Pass <code>-s &lt;name&gt;</code> so commands target the right VM.</li>
+<li><strong>Isolate parallel runs</strong>: Use <code>--config &lt;path&gt;</code> when multiple agents run at the same time (good <a href="../devops/">Devops</a> practice).</li>
+<li><strong>Stop what you start</strong>: Always run <code>colab stop -s &lt;name&gt;</code> after saving outputs.</li>
 </ul>
 <h2 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="c1"># 1. Install Colab CLI (uv recommended) and the Antigravity plugin</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Install the CLI and Antigravity plugin</span>
 uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>google-colab-cli
 agy<span class="w"> </span>plugin<span class="w"> </span>install<span class="w"> </span>https://github.com/googlecolab/google-colab-cli
 
-<span class="c1"># 2. Headless auth via ADC (preferred inside remote/cloud agent VMs)</span>
-gcloud<span class="w"> </span>auth<span class="w"> </span>application-default<span class="w"> </span>login<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--scopes<span class="o">=</span>openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span>whoami
+<span class="c1"># Run a one-shot GPU job (starts VM, runs script, stops VM)</span>
+colab<span class="w"> </span>run<span class="w"> </span>--gpu<span class="w"> </span>T4<span class="w"> </span>train.py
 
-<span class="c1"># 3. Provision a GPU runtime, install deps, execute local code, pull artifacts, tear down</span>
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>--gpu<span class="w"> </span>T4
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span>install<span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>torch<span class="w"> </span>transformers
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>-f<span class="w"> </span>train.py
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span>download<span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>/content/checkpoints/model.pt<span class="w"> </span>./model.pt
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span>log<span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>-o<span class="w"> </span>run_summary.ipynb
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span>stop<span class="w"> </span>-s<span class="w"> </span>train
-
-<span class="c1"># 4. Or run an ephemeral one-shot GPU job (auto-provisions &amp; auto-stops)</span>
-colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> </span>run<span class="w"> </span>--gpu<span class="w"> </span>L4<span class="w"> </span>train.py<span class="w"> </span>--epochs<span class="w"> </span><span class="m">3</span><span class="w"> </span>&gt;<span class="w"> </span>train_stdout.txt
+<span class="c1"># Or manage a named session directly</span>
+colab<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>--gpu<span class="w"> </span>T4
+colab<span class="w"> </span>install<span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>torch<span class="w"> </span>transformers
+colab<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>--timeout<span class="w"> </span><span class="m">0</span><span class="w"> </span>-f<span class="w"> </span>train.py
+colab<span class="w"> </span>download<span class="w"> </span>-s<span class="w"> </span>train<span class="w"> </span>/content/model.pt<span class="w"> </span>./model.pt
+colab<span class="w"> </span>stop<span class="w"> </span>-s<span class="w"> </span>train
 </code></pre></div>
 <h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2881,8 +2867,9 @@ colab<span class="w"> </span>--auth<span class="o">=</span>adc<span class="w"> <
 <li><a href="../20200430154352-cli_arguments/">CLI Arguments</a></li>
 <li><a href="../20261219064307-data_science_google_ai_subscription/">Data Science Work with Google AI Subscription</a> <em>(similarity: 0.93)</em></li>
 <li><a href="../devops/">Devops</a> <em>(similarity: 0.81)</em></li>
-<li><a href="../20261210092942-gemma_decision/">gemma-decision: Cached EmbeddingGemma 2 &amp; Compiled CEL Inference</a> <em>(similarity: 0.80)</em></li>
-<li><a href="../python/">Python</a> <em>(similarity: 0.80)</em></li>
+<li><a href="../20261210092942-gemma_decision/">gemma-decision: Cached EmbeddingGemma 2 &amp; Compiled CEL Inference</a> <em>(similarity: 0.82)</em></li>
+<li><a href="../python/">Python</a></li>
+<li><a href="../20200505093126-multipass/">Multipass</a> <em>(similar: 0.81)</em></li>
 <li><a href="../../todo/">TODO</a> <em>(similar: 0.80)</em></li>
 </ul>
 
