@@ -106,7 +106,8 @@ colab --auth=adc run --gpu L4 train.py --epochs 3 > train_stdout.txt
 ## See also (generated)
 
 - [CLI Arguments](20200430154352-cli_arguments.md)
-- [Data Science Work with Google AI Subscription](20261219064307-data_science_google_ai_subscription.md)
-- [Devops](devops.md)
-- [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md)
-- [Python](python.md)
+- [Data Science Work with Google AI Subscription](20261219064307-data_science_google_ai_subscription.md) *(similarity: 0.93)*
+- [Devops](devops.md) *(similarity: 0.81)*
+- [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md) *(similarity: 0.80)*
+- [Python](python.md) *(similarity: 0.80)*
+- [TODO](../todo.md) *(similar: 0.80)*

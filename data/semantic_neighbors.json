@@ -4,92 +4,92 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-12T10:13:27Z",
+  "generated_at": "2026-12-19T07:25:52Z",
   "clusters": {
     "0": {
       "id": 0,
-      "label": "Clojure & Core Async",
+      "label": "Clojure Toolkit & ClojureScript",
       "color": "#38bdf8",
-      "count": 15,
-      "centroid_doc_id": 73,
-      "centroid_rel_path": "decks/clojure.org"
-    },
-    "1": {
-      "id": 1,
-      "label": "Clojure Toolkit & Build",
-      "color": "#f59e0b",
-      "count": 12,
+      "count": 21,
       "centroid_doc_id": 33,
       "centroid_rel_path": "cards/20200505124946-clj_toolkit.org"
     },
+    "1": {
+      "id": 1,
+      "label": "Clojure & Core Async",
+      "color": "#f59e0b",
+      "count": 15,
+      "centroid_doc_id": 75,
+      "centroid_rel_path": "decks/clojure.org"
+    },
     "2": {
       "id": 2,
-      "label": "ClojureScript & Clojure Toolkit",
-      "color": "#a78bfa",
-      "count": 9,
-      "centroid_doc_id": 9,
-      "centroid_rel_path": "cards/20200430154647-shadow_cljs.org"
-    },
-    "3": {
-      "id": 3,
       "label": "Simplicity & Design",
-      "color": "#34d399",
+      "color": "#a78bfa",
       "count": 7,
       "centroid_doc_id": 15,
       "centroid_rel_path": "cards/20200430190921-design.org"
     },
-    "4": {
-      "id": 4,
+    "3": {
+      "id": 3,
       "label": "Goals & Check",
-      "color": "#fb7185",
+      "color": "#34d399",
       "count": 6,
       "centroid_doc_id": 0,
       "centroid_rel_path": "README.org"
     },
-    "5": {
-      "id": 5,
+    "4": {
+      "id": 4,
       "label": "Neanderthal & Clojure Cuda",
-      "color": "#60a5fa",
+      "color": "#fb7185",
       "count": 6,
       "centroid_doc_id": 48,
       "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
     },
-    "6": {
-      "id": 6,
+    "5": {
+      "id": 5,
       "label": "Statistics & Data Science",
-      "color": "#facc15",
+      "color": "#60a5fa",
       "count": 6,
       "centroid_doc_id": 52,
       "centroid_rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org"
     },
+    "6": {
+      "id": 6,
+      "label": "Devops & Ansible",
+      "color": "#facc15",
+      "count": 6,
+      "centroid_doc_id": 68,
+      "centroid_rel_path": "cards/devops.org"
+    },
     "7": {
       "id": 7,
-      "label": "Devops & Multipass",
+      "label": "Emacs & Command",
       "color": "#f472b6",
-      "count": 6,
-      "centroid_doc_id": 66,
-      "centroid_rel_path": "cards/devops.org"
+      "count": 5,
+      "centroid_doc_id": 69,
+      "centroid_rel_path": "cards/general.org"
     },
     "8": {
       "id": 8,
-      "label": "Emacs & Command",
-      "color": "#2dd4bf",
-      "count": 5,
-      "centroid_doc_id": 67,
-      "centroid_rel_path": "cards/general.org"
-    },
-    "9": {
-      "id": 9,
       "label": "Skepticism & Problem Solving",
-      "color": "#fb923c",
+      "color": "#2dd4bf",
       "count": 4,
       "centroid_doc_id": 3,
       "centroid_rel_path": "blog/20220103-how_i_solve_problems.org"
+    },
+    "9": {
+      "id": 9,
+      "label": "Antigravity & Colab CLI",
+      "color": "#fb923c",
+      "count": 2,
+      "centroid_doc_id": 65,
+      "centroid_rel_path": "cards/20261219064307-data_science_google_ai_subscription.org"
     }
   },
   "neighbors": {
     "README.org": {
-      "cluster_id": 4,
+      "cluster_id": 3,
       "cluster_label": "Goals & Check",
       "top_k": [
         {
@@ -120,7 +120,7 @@
       ]
     },
     "blog/20200502171331-first_blog_ticket.org": {
-      "cluster_id": 4,
+      "cluster_id": 3,
       "cluster_label": "Goals & Check",
       "top_k": [
         {
@@ -151,8 +151,8 @@
       ]
     },
     "blog/20210329211501-clojure_how_to_get_started.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200504213225-rich_hickey.org",
@@ -182,7 +182,7 @@
       ]
     },
     "blog/20220103-how_i_solve_problems.org": {
-      "cluster_id": 9,
+      "cluster_id": 8,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -213,7 +213,7 @@
       ]
     },
     "cards/20200430141226-life_in_dynamic_typing.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -244,7 +244,7 @@
       ]
     },
     "cards/20200430141609-david_nolen.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -275,7 +275,7 @@
       ]
     },
     "cards/20200430153912-ethz.org": {
-      "cluster_id": 6,
+      "cluster_id": 5,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -306,8 +306,8 @@
       ]
     },
     "cards/20200430154352-cli_arguments.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200514114627-tools_deps.org",
@@ -337,8 +337,8 @@
       ]
     },
     "cards/20200430154528-multiple_environment.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200430154647-shadow_cljs.org",
@@ -368,8 +368,8 @@
       ]
     },
     "cards/20200430154647-shadow_cljs.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20210131100641-webapp_testing.org",
@@ -399,7 +399,7 @@
       ]
     },
     "cards/20200430155438-mastering_clojure_macro.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -430,7 +430,7 @@
       ]
     },
     "cards/20200430155637-applied_clojure.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -461,7 +461,7 @@
       ]
     },
     "cards/20200430155819-core_async.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -492,7 +492,7 @@
       ]
     },
     "cards/20200430160432-clojure_for_the_brave_and_the_true.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -523,7 +523,7 @@
       ]
     },
     "cards/20200430180442-org_mode.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Emacs & Command",
       "top_k": [
         {
@@ -554,7 +554,7 @@
       ]
     },
     "cards/20200430190921-design.org": {
-      "cluster_id": 3,
+      "cluster_id": 2,
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
@@ -585,7 +585,7 @@
       ]
     },
     "cards/20200430235013-specs.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -616,7 +616,7 @@
       ]
     },
     "cards/20200501163355-goals.org": {
-      "cluster_id": 4,
+      "cluster_id": 3,
       "cluster_label": "Goals & Check",
       "top_k": [
         {
@@ -647,7 +647,7 @@
       ]
     },
     "cards/20200501201607-quotes.org": {
-      "cluster_id": 3,
+      "cluster_id": 2,
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
@@ -678,7 +678,7 @@
       ]
     },
     "cards/20200502122138-simple_made_easy.org": {
-      "cluster_id": 3,
+      "cluster_id": 2,
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
@@ -709,8 +709,8 @@
       ]
     },
     "cards/20200503165952-materiala.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200514114627-tools_deps.org",
@@ -740,7 +740,7 @@
       ]
     },
     "cards/20200503222619-org_roam_clj.org": {
-      "cluster_id": 4,
+      "cluster_id": 3,
       "cluster_label": "Goals & Check",
       "top_k": [
         {
@@ -771,7 +771,7 @@
       ]
     },
     "cards/20200504204808-why_clojure.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -802,8 +802,8 @@
       ]
     },
     "cards/20200504212017-edn_and_transit.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200430141609-david_nolen.org",
@@ -833,7 +833,7 @@
       ]
     },
     "cards/20200504213118-effective_programs_10_years_of_clojure.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -864,7 +864,7 @@
       ]
     },
     "cards/20200504213225-rich_hickey.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -895,8 +895,8 @@
       ]
     },
     "cards/20200505093126-multipass.org": {
-      "cluster_id": 7,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 6,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/devops.org",
@@ -914,20 +914,20 @@
           "score": 0.8096
         },
         {
+          "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
+          "title": "Google Colab CLI and Antigravity Web Integration",
+          "score": 0.7919
+        },
+        {
           "rel_path": "todo.org",
           "title": "TODO",
           "score": 0.7917
-        },
-        {
-          "rel_path": "cards/website.org",
-          "title": "Website",
-          "score": 0.7807
         }
       ]
     },
     "cards/20200505093245-ansible.org": {
-      "cluster_id": 7,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 6,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/devops.org",
@@ -957,7 +957,7 @@
       ]
     },
     "cards/20200505111243-learning_tips.org": {
-      "cluster_id": 3,
+      "cluster_id": 2,
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
@@ -988,7 +988,7 @@
       ]
     },
     "cards/20200505112138-clojure_reducers.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -1019,8 +1019,8 @@
       ]
     },
     "cards/20200505112918-nginx.org": {
-      "cluster_id": 7,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 6,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/20200430154647-shadow_cljs.org",
@@ -1050,8 +1050,8 @@
       ]
     },
     "cards/20200505113402-high_performance_clojurescript.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200505112138-clojure_reducers.org",
@@ -1081,8 +1081,8 @@
       ]
     },
     "cards/20200505124708-potemkin.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200505124946-clj_toolkit.org",
@@ -1112,8 +1112,8 @@
       ]
     },
     "cards/20200505124946-clj_toolkit.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200514114627-tools_deps.org",
@@ -1143,8 +1143,8 @@
       ]
     },
     "cards/20200505125105-medley.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200505124946-clj_toolkit.org",
@@ -1174,7 +1174,7 @@
       ]
     },
     "cards/20200505164639-cider.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Emacs & Command",
       "top_k": [
         {
@@ -1205,8 +1205,8 @@
       ]
     },
     "cards/20200506224558-enlive.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200505124946-clj_toolkit.org",
@@ -1236,8 +1236,8 @@
       ]
     },
     "cards/20200514104809-clojure_debug.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200517212936-postmortem.org",
@@ -1267,8 +1267,8 @@
       ]
     },
     "cards/20200514114627-tools_deps.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200505124946-clj_toolkit.org",
@@ -1298,7 +1298,7 @@
       ]
     },
     "cards/20200516171955-generative_testing.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -1329,7 +1329,7 @@
       ]
     },
     "cards/20200516210112-john_hughes.org": {
-      "cluster_id": 4,
+      "cluster_id": 3,
       "cluster_label": "Goals & Check",
       "top_k": [
         {
@@ -1360,7 +1360,7 @@
       ]
     },
     "cards/20200517205339-clojure_zippers.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -1391,8 +1391,8 @@
       ]
     },
     "cards/20200517212936-postmortem.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200514104809-clojure_debug.org",
@@ -1422,7 +1422,7 @@
       ]
     },
     "cards/20200521223909-computer_science_interview.org": {
-      "cluster_id": 3,
+      "cluster_id": 2,
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
@@ -1453,8 +1453,8 @@
       ]
     },
     "cards/20200521232124-cljss.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20220308142758-tailwindcss.org",
@@ -1484,7 +1484,7 @@
       ]
     },
     "cards/20200524185034-clojure_functional_programming_principles.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -1515,8 +1515,8 @@
       ]
     },
     "cards/202005291001-starting_scripting_clojure.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
@@ -1546,8 +1546,8 @@
       ]
     },
     "cards/20200823205222-datascript.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200430141609-david_nolen.org",
@@ -1577,7 +1577,7 @@
       ]
     },
     "cards/20201003150521-clojurecuda.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1608,7 +1608,7 @@
       ]
     },
     "cards/20201003214304-clojurecl.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1639,7 +1639,7 @@
       ]
     },
     "cards/20201011155722-jna.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1670,7 +1670,7 @@
       ]
     },
     "cards/20201012113409-micromaster_statistics_and_data_science.org": {
-      "cluster_id": 6,
+      "cluster_id": 5,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -1701,7 +1701,7 @@
       ]
     },
     "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org": {
-      "cluster_id": 6,
+      "cluster_id": 5,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -1732,8 +1732,8 @@
       ]
     },
     "cards/20201129163941-kafka.org": {
-      "cluster_id": 7,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 6,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "todo.org",
@@ -1763,7 +1763,7 @@
       ]
     },
     "cards/20201220130520-emacs_configuration.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Emacs & Command",
       "top_k": [
         {
@@ -1794,8 +1794,8 @@
       ]
     },
     "cards/20210131100641-webapp_testing.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200430154647-shadow_cljs.org",
@@ -1825,7 +1825,7 @@
       ]
     },
     "cards/20210409170511-clojure_for_data_science.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1856,8 +1856,8 @@
       ]
     },
     "cards/20211020-clojureclr.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/202005291001-starting_scripting_clojure.org",
@@ -1887,7 +1887,7 @@
       ]
     },
     "cards/20220103-skepticism.org": {
-      "cluster_id": 9,
+      "cluster_id": 8,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -1918,7 +1918,7 @@
       ]
     },
     "cards/20220104113109-how_to_solve_it.org": {
-      "cluster_id": 9,
+      "cluster_id": 8,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -1949,7 +1949,7 @@
       ]
     },
     "cards/20220104115124-bad_science.org": {
-      "cluster_id": 9,
+      "cluster_id": 8,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -1980,8 +1980,8 @@
       ]
     },
     "cards/20220308142758-tailwindcss.org": {
-      "cluster_id": 2,
-      "cluster_label": "ClojureScript & Clojure Toolkit",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "cards/20200521232124-cljss.org",
@@ -2011,7 +2011,7 @@
       ]
     },
     "cards/20220427105143-statistical_traps.org": {
-      "cluster_id": 6,
+      "cluster_id": 5,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2042,38 +2042,100 @@
       ]
     },
     "cards/20261210092942-gemma_decision.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
           "rel_path": "cards/20210409170511-clojure_for_data_science.org",
           "title": "Clojure for Data Science",
-          "score": 0.8355
+          "score": 0.8487
         },
         {
           "rel_path": "cards/20200505113402-high_performance_clojurescript.org",
           "title": "High Performance CLJS",
-          "score": 0.8104
+          "score": 0.8116
         },
         {
-          "rel_path": "cards/cpp.org",
-          "title": "C, C++",
-          "score": 0.8098
+          "rel_path": "cards/20261219064307-data_science_google_ai_subscription.org",
+          "title": "Data Science Work with Google AI Subscription",
+          "score": 0.8092
+        },
+        {
+          "rel_path": "cards/20201003214304-clojurecl.org",
+          "title": "clojurecl",
+          "score": 0.8084
         },
         {
           "rel_path": "cards/20201011155722-jna.org",
           "title": "JNA",
-          "score": 0.803
+          "score": 0.8072
+        }
+      ]
+    },
+    "cards/20261216200111-google_colab_cli_antigravity_web.org": {
+      "cluster_id": 9,
+      "cluster_label": "Antigravity & Colab CLI",
+      "top_k": [
+        {
+          "rel_path": "cards/20261219064307-data_science_google_ai_subscription.org",
+          "title": "Data Science Work with Google AI Subscription",
+          "score": 0.9273
         },
         {
-          "rel_path": "cards/20201003150521-clojurecuda.org",
-          "title": "ClojureCuda",
-          "score": 0.7962
+          "rel_path": "cards/devops.org",
+          "title": "Devops",
+          "score": 0.8053
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8003
+        },
+        {
+          "rel_path": "cards/python.org",
+          "title": "Python",
+          "score": 0.7983
+        },
+        {
+          "rel_path": "cards/20261210092942-gemma_decision.org",
+          "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
+          "score": 0.7971
+        }
+      ]
+    },
+    "cards/20261219064307-data_science_google_ai_subscription.org": {
+      "cluster_id": 9,
+      "cluster_label": "Antigravity & Colab CLI",
+      "top_k": [
+        {
+          "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
+          "title": "Google Colab CLI and Antigravity Web Integration",
+          "score": 0.9273
+        },
+        {
+          "rel_path": "cards/20261210092942-gemma_decision.org",
+          "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
+          "score": 0.8092
+        },
+        {
+          "rel_path": "todo.org",
+          "title": "TODO",
+          "score": 0.8016
+        },
+        {
+          "rel_path": "cards/python.org",
+          "title": "Python",
+          "score": 0.799
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.7929
         }
       ]
     },
     "cards/continuing_education.org": {
-      "cluster_id": 3,
+      "cluster_id": 2,
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
@@ -2104,7 +2166,7 @@
       ]
     },
     "cards/cpp.org": {
-      "cluster_id": 5,
+      "cluster_id": 4,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -2135,8 +2197,8 @@
       ]
     },
     "cards/devops.org": {
-      "cluster_id": 7,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 6,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/20200505093126-multipass.org",
@@ -2166,7 +2228,7 @@
       ]
     },
     "cards/general.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Emacs & Command",
       "top_k": [
         {
@@ -2197,7 +2259,7 @@
       ]
     },
     "cards/python.org": {
-      "cluster_id": 6,
+      "cluster_id": 5,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2228,7 +2290,7 @@
       ]
     },
     "cards/r_cran.org": {
-      "cluster_id": 6,
+      "cluster_id": 5,
       "cluster_label": "Statistics & Data Science",
       "top_k": [
         {
@@ -2259,7 +2321,7 @@
       ]
     },
     "cards/readings.org": {
-      "cluster_id": 3,
+      "cluster_id": 2,
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
@@ -2290,7 +2352,7 @@
       ]
     },
     "cards/unix.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Emacs & Command",
       "top_k": [
         {
@@ -2321,8 +2383,8 @@
       ]
     },
     "cards/website.org": {
-      "cluster_id": 7,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 6,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/20200506224558-enlive.org",
@@ -2352,7 +2414,7 @@
       ]
     },
     "decks/clojure.org": {
-      "cluster_id": 0,
+      "cluster_id": 1,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -2383,8 +2445,8 @@
       ]
     },
     "decks/index.org": {
-      "cluster_id": 1,
-      "cluster_label": "Clojure Toolkit & Build",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
@@ -2414,7 +2476,7 @@
       ]
     },
     "todo.org": {
-      "cluster_id": 4,
+      "cluster_id": 3,
       "cluster_label": "Goals & Check",
       "top_k": [
         {

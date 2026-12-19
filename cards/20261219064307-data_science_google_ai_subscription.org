@@ -214,6 +214,9 @@ tiny files):
 ** See also (generated)
 
    - [[file:devops.org][Devops]]
-   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]]
+   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]] (similarity: 0.93)
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
-   - [[file:python.org][Python]]
+   - [[file:python.org][Python]] (similarity: 0.80)
+   - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]] (similar: 0.81)
+   - [[file:../todo.org][TODO]] (similar: 0.80)
+   - [[file:20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.79)
