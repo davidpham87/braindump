@@ -10,58 +10,29 @@
 
 * easy-cv: Local-First CV Fact Archive
 
-[[https://github.com/davidpham87/easy-cv][easy-cv]] treats a career as an append-only **fact archive**, not a mutable document. Built with [[id:9336fa0f-85f3-4943-b374-6ca2f01ee0f8][Clojure]]/ClojureScript, zero backend, all data stays in the browser.
+[[https://github.com/davidpham87/easy-cv][easy-cv]] treats a career as an append-only **fact archive**, not a mutable document. Clojure/ClojureScript, zero backend, data stays in the browser.
 
-The core insight: authoring a CV entangles three concerns — *gathering facts*, *selecting relevant facts per job*, and *styling*. Mixing them creates cognitive load and fragility. Easy-CV decomplects all three.
+Core insight: authoring a CV entangles *gathering facts*, *selecting per job*, *styling*. Easy-CV decomplects all three.
 
 ** Schema Design
 
-*** Dual-Engine Storage
+- Dual-engine storage :: [[id:aea0aa1b-64be-44f9-a9f5-cc3e215d9d4c][DataScript]] in RAM (immutable EAV, Datalog, epochal =@conn= snapshots) + SQLite WASM/OPFS for durable ACID persistence. Rendering never observes half-edited state.
+- Namespaced EAV :: stable =:item/uuid= identities, namespaced attributes (=:person/*=, =:history/*=, =:skill/*=, =:cv/*=). Growth by accretion, never mutation.
+- Malli Canonical IR :: denormalized tree validated only at boundaries (import, export). Open maps ({:closed false}) so user keys survive round-trips.
+- Multi-CV Solver :: pure =(solve-cv db cv-id)= applies include/exclude rules, overrides, section ordering. One archive feeds many targeted CVs.
 
-- [[id:aea0aa1b-64be-44f9-a9f5-cc3e215d9d4c][DataScript]] (RAM): immutable EAV facts, Datalog queries, epochal time-travel via =@conn= snapshots. Sub-millisecond reactive queries.
-- SQLite WASM (Web Worker + OPFS/IndexedDB): durable ACID persistence, SQL export, large-archive filtering.
+** Challenges
 
-The split follows the *epochal time model*: =conn= is an identity, every =@conn= is an immutable value at time =t=. Rendering never observes half-edited state.
-
-*** Namespaced EAV Schema
-
-Entities use stable =:item/uuid= identities with namespaced attributes (=:person/*=, =:history/*=, =:skill/*=, =:project/*=, =:document/*=, =:cv/*=). New capabilities arrive as new attributes (accretion), never breaking existing facts.
-
-*** Malli Canonical IR
-
-[[id:a6d4dd25-46d6-49d4-b83d-1fed62894a4e][Malli]] defines a denormalized *Canonical CV IR* tree consumed by all renderers. DataScript stores open EAV facts; Malli validates only at boundary checkpoints (import, persistence, strict export). Core IR maps stay open ({:closed false}) so user-added keys survive round-trips.
-
-*** Multi-CV Solver
-
-A pure function =(solve-cv db cv-id) -> CanonicalCV= that applies include/exclude rules, per-CV overrides, and section ordering without mutating underlying facts. One fact archive feeds unlimited targeted CVs.
-
-** Challenges on the Way
-
-*** Tailwind v4 Oxide Scanner vs Dynamic Classes
-
-Tailwind v4's Rust scanner reads .cljs files as plain text — =(str "bg-" color)= is invisible to the compiler and breaks in production. Solution: static Clojure lookup maps for all class names.
-
-*** COOP/COEP Headers for OPFS
-
-SQLite WASM's fastest storage (OpfsDb) requires Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy headers. GitHub Pages doesn't send them. Solution: automatic fallback chain — OpfsDb → opfs-sahpool VFS → IndexedDB.
-
-*** Re-frame Blast-Radius Isolation
-
-Preventing one view's changes from breaking unrelated views. Solution: partitioned =:app-db= keys per domain, co-located events/subs, layered subscription DAG (Layer 2 extractors → Layer 3 derived), pure event handlers with effects isolated in =fx/*= namespaces.
-
-*** In-Browser LaTeX WASM Tradeoffs
-
-BusyTeX (~30 MB WASM + 90-400 MB TeX Live) vs Typst WASM (~7.6 MB gz, faster but no .tex export) vs pure .tex generation (0 MB, always available). Decision: pure .cljc .tex/.bib export as mandatory core, WASM compilation lazy-loaded on demand.
-
-*** Reactive DataScript Bridge
-
-Connecting DataScript's immutable snapshots to Reagent's reactive atoms without copying the whole store into app-db. Solution: =d/listen!= increments a =ds-version= atom; =reg-sub-raw= exposes it as a Layer 2 signal; Layer 3 subs run pure Datalog queries against =@conn=.
+- Tailwind v4 scanner :: Rust scanner cannot see dynamic =(str "bg-" color)= classes. Fix: static Clojure lookup maps.
+- COOP/COEP for OPFS :: GitHub Pages lacks headers for fastest SQLite WASM storage. Fix: fallback chain OpfsDb → opfs-sahpool → IndexedDB.
+- Re-frame blast radius :: partition =:app-db= per domain, layered subscription DAG, effects isolated in =fx/*= namespaces.
+- LaTeX WASM tradeoffs :: BusyTeX ~30 MB vs Typst ~7.6 MB vs pure .tex export (0 MB). Decision: pure .cljc export as core, WASM lazy-loaded.
+- Reactive DataScript bridge :: =d/listen!= increments a =ds-version= atom; =reg-sub-raw= exposes it; Layer 3 subs run pure Datalog against =@conn=. No full-store copy into app-db.
 
 ** Source
 
 - Repository: https://github.com/davidpham87/easy-cv
 - Live Demo: https://davidpham87.github.io/easy-cv/
-- Design docs: https://github.com/davidpham87/easy-cv/tree/main/docs/design
 
 ** See also
 
