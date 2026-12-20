@@ -234,6 +234,7 @@ function as a *generator*. Read `test.check.generator` for more [details](https:
 
 - [Applied Clojure](../cards/20200430155637-applied_clojure.md) *(similarity: 0.92)*
 - [core.async](../cards/20200430155819-core_async.md) *(similarity: 0.92)*
+- [easy-cv: Local-First CV Fact Archive](../cards/20261220061225-easy_cv.md)
 - [Home for ideas for my Zettelkasten](../README.md)
 - [Life In Dynamic Typing](../cards/20200430141226-life_in_dynamic_typing.md)
 - [Mastering Clojure Macro](../cards/20200430155438-mastering_clojure_macro.md)

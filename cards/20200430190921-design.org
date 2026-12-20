@@ -239,6 +239,7 @@
 
    - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
    - [[file:../decks/clojure.org][Clojure]]
+   - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]]
    - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]]
    - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similarity: 0.85)
    - [[file:20200502122138-simple_made_easy.org][Simple Made Easy]] (similarity: 0.94)

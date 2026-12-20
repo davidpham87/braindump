@@ -142,6 +142,7 @@ insure that your implementation is correct.
 
 ** See also (generated)
 
+   - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]]
    - [[file:20200430235013-specs.org][Specs]] (similarity: 0.92)
    - [[file:../decks/clojure.org][Clojure]] (similar: 0.89)
    - [[file:20200430141226-life_in_dynamic_typing.org][Life In Dynamic Typing]] (similar: 0.88)

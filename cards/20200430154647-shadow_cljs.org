@@ -99,6 +99,7 @@ configuration.
 
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.87)
+   - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]]
    - [[file:20200505112918-nginx.org][nginx]]
    - [[file:20210131100641-webapp_testing.org][Web App Testing]] (similar: 0.90)
    - [[file:20200430154528-multiple_environment.org][Multiple Environment]] (similar: 0.88)

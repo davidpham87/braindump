@@ -43,4 +43,4 @@ Library for extending org-roam.
    - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.86)
    - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.86)
    - [[file:../todo.org][TODO]] (similar: 0.85)
-   - [[file:20200503165952-materiala.org][Materiala]] (similar: 0.85)
+   - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]] (similar: 0.85)

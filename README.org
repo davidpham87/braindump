@@ -49,4 +49,4 @@ See org-roam-clj on how to use the library.
    - [[file:cards/20200503222619-org_roam_clj.org][Org-roam-clj: Org-roam extension with Clojure]] (similar: 0.91)
    - [[file:todo.org][TODO]] (similar: 0.88)
    - [[file:cards/general.org][General Skills]] (similar: 0.85)
-   - [[file:cards/20200503165952-materiala.org][Materiala]] (similar: 0.84)
+   - [[file:cards/20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]] (similar: 0.85)

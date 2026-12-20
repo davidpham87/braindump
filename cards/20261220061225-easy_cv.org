@@ -76,3 +76,12 @@ Connecting DataScript's immutable snapshots to Reagent's reactive atoms without 
    - [[id:187c080d-b3ef-4f46-8ba9-2a62fbbb9876][Web App Testing]]
    - [[id:843bd7e1-7106-4c45-ba46-fd2691b349b6][core.async]]
    - [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
+
+
+** See also (generated)
+
+   - [[file:../decks/clojure.org][Clojure]] (similarity: 0.86)
+   - [[file:20200823205222-datascript.org][Datascript]] (similarity: 0.85)
+   - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.86)
+   - [[file:20200503222619-org_roam_clj.org][Org-roam-clj: Org-roam extension with Clojure]] (similar: 0.85)
+   - [[file:20200505113402-high_performance_clojurescript.org][High Performance CLJS]] (similar: 0.85)

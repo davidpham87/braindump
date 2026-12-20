@@ -409,6 +409,7 @@
 ** See also (generated)
 
    - [[file:../decks/clojure.org][Clojure]] (similarity: 0.88)
+   - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]]
    - [[file:20200504204808-why_clojure.org][Why Clojure?]]
    - [[file:20200516171955-generative_testing.org][Generative Testing]] (similar: 0.92)
    - [[file:20200430141226-life_in_dynamic_typing.org][Life In Dynamic Typing]] (similar: 0.89)

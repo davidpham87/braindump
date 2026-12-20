@@ -218,6 +218,7 @@
 
    - [[file:../cards/20200430155637-applied_clojure.org][Applied Clojure]] (similarity: 0.92)
    - [[file:../cards/20200430155819-core_async.org][core.async]] (similarity: 0.92)
+   - [[file:../cards/20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]]
    - [[file:../README.org][Home for ideas for my Zettelkasten]]
    - [[file:../cards/20200430141226-life_in_dynamic_typing.org][Life In Dynamic Typing]]
    - [[file:../cards/20200430155438-mastering_clojure_macro.org][Mastering Clojure Macro]]

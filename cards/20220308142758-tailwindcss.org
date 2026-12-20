@@ -15,8 +15,8 @@
 
 ** See also (generated)
 
+   - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]] (similarity: 0.82)
    - [[file:20200521232124-cljss.org][cljss]] (similar: 0.88)
    - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similar: 0.82)
    - [[file:website.org][Website]] (similar: 0.82)
    - [[file:20200430154647-shadow_cljs.org][shadow-cljs]] (similar: 0.82)
-   - [[file:../decks/index.org][Index]] (similar: 0.82)

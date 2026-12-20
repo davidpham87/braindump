@@ -146,6 +146,7 @@ insure that your implementation is correct.
 
 ## See also (generated)
 
+- [easy-cv: Local-First CV Fact Archive](20261220061225-easy_cv.md)
 - [Specs](20200430235013-specs.md) *(similarity: 0.92)*
 - [Clojure](../decks/clojure.md) *(similar: 0.89)*
 - [Life In Dynamic Typing](20200430141226-life_in_dynamic_typing.md) *(similar: 0.88)*
