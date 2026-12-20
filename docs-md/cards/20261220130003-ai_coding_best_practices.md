@@ -37,4 +37,8 @@ LLM throughput and feedback loops produce code faster than I can write it manual
 
 ## See also (generated)
 
-- [Simple Made Easy](20200502122138-simple_made_easy.md)
+- [Simple Made Easy](20200502122138-simple_made_easy.md) *(similarity: 0.84)*
+- [Design](20200430190921-design.md) *(similar: 0.85)*
+- [Effective Programs - 10 years of clojure](20200504213118-effective_programs_10_years_of_clojure.md) *(similar: 0.85)*
+- [Generative Testing](20200516171955-generative_testing.md) *(similar: 0.84)*
+- [Clojure Functional Programming Principles](20200524185034-clojure_functional_programming_principles.md) *(similar: 0.83)*
