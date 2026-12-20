@@ -1,0 +1,78 @@
+:PROPERTIES:
+:ID:       5a1c2456-93cf-4130-83b2-2d136ba6e1c9
+:ROAM_ALIASES: easy-cv easy_cv "Easy CV"
+:ROAM_REFS: https://github.com/davidpham87/easy-cv
+:END:
+#+TITLE: easy-cv: Local-First CV Fact Archive
+#+OPTIONS: toc:nil
+#+filetags: :easy_cv:clojurescript:datascript:malli:sqlite:wasm:re_frame:local_first:project:
+#+DATE: 2026-12-20
+
+* easy-cv: Local-First CV Fact Archive
+
+[[https://github.com/davidpham87/easy-cv][easy-cv]] treats a career as an append-only **fact archive**, not a mutable document. Built with [[id:9336fa0f-85f3-4943-b374-6ca2f01ee0f8][Clojure]]/ClojureScript, zero backend, all data stays in the browser.
+
+The core insight: authoring a CV entangles three concerns — *gathering facts*, *selecting relevant facts per job*, and *styling*. Mixing them creates cognitive load and fragility. Easy-CV decomplects all three.
+
+** Schema Design
+
+*** Dual-Engine Storage
+
+- [[id:aea0aa1b-64be-44f9-a9f5-cc3e215d9d4c][DataScript]] (RAM): immutable EAV facts, Datalog queries, epochal time-travel via =@conn= snapshots. Sub-millisecond reactive queries.
+- SQLite WASM (Web Worker + OPFS/IndexedDB): durable ACID persistence, SQL export, large-archive filtering.
+
+The split follows the *epochal time model*: =conn= is an identity, every =@conn= is an immutable value at time =t=. Rendering never observes half-edited state.
+
+*** Namespaced EAV Schema
+
+Entities use stable =:item/uuid= identities with namespaced attributes (=:person/*=, =:history/*=, =:skill/*=, =:project/*=, =:document/*=, =:cv/*=). New capabilities arrive as new attributes (accretion), never breaking existing facts.
+
+*** Malli Canonical IR
+
+[[id:a6d4dd25-46d6-49d4-b83d-1fed62894a4e][Malli]] defines a denormalized *Canonical CV IR* tree consumed by all renderers. DataScript stores open EAV facts; Malli validates only at boundary checkpoints (import, persistence, strict export). Core IR maps stay open ({:closed false}) so user-added keys survive round-trips.
+
+*** Multi-CV Solver
+
+A pure function =(solve-cv db cv-id) -> CanonicalCV= that applies include/exclude rules, per-CV overrides, and section ordering without mutating underlying facts. One fact archive feeds unlimited targeted CVs.
+
+** Challenges on the Way
+
+*** Tailwind v4 Oxide Scanner vs Dynamic Classes
+
+Tailwind v4's Rust scanner reads .cljs files as plain text — =(str "bg-" color)= is invisible to the compiler and breaks in production. Solution: static Clojure lookup maps for all class names.
+
+*** COOP/COEP Headers for OPFS
+
+SQLite WASM's fastest storage (OpfsDb) requires Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy headers. GitHub Pages doesn't send them. Solution: automatic fallback chain — OpfsDb → opfs-sahpool VFS → IndexedDB.
+
+*** Re-frame Blast-Radius Isolation
+
+Preventing one view's changes from breaking unrelated views. Solution: partitioned =:app-db= keys per domain, co-located events/subs, layered subscription DAG (Layer 2 extractors → Layer 3 derived), pure event handlers with effects isolated in =fx/*= namespaces.
+
+*** In-Browser LaTeX WASM Tradeoffs
+
+BusyTeX (~30 MB WASM + 90-400 MB TeX Live) vs Typst WASM (~7.6 MB gz, faster but no .tex export) vs pure .tex generation (0 MB, always available). Decision: pure .cljc .tex/.bib export as mandatory core, WASM compilation lazy-loaded on demand.
+
+*** Reactive DataScript Bridge
+
+Connecting DataScript's immutable snapshots to Reagent's reactive atoms without copying the whole store into app-db. Solution: =d/listen!= increments a =ds-version= atom; =reg-sub-raw= exposes it as a Layer 2 signal; Layer 3 subs run pure Datalog queries against =@conn=.
+
+** Source
+
+- Repository: https://github.com/davidpham87/easy-cv
+- Live Demo: https://davidpham87.github.io/easy-cv/
+- Design docs: https://github.com/davidpham87/easy-cv/tree/main/docs/design
+
+** See also
+
+   - [[id:9336fa0f-85f3-4943-b374-6ca2f01ee0f8][Clojure]]
+   - [[id:aea0aa1b-64be-44f9-a9f5-cc3e215d9d4c][Datascript]]
+   - [[id:f65785b4-b6c7-48bf-b53f-046512a74952][Design]]
+   - [[id:a6d4dd25-46d6-49d4-b83d-1fed62894a4e][Specs]]
+   - [[id:495f759c-a06a-45bd-842f-31ed7b2d4736][Generative Testing]]
+   - [[id:a5ae204f-2b2a-4bbc-8e67-86bfe3f1e350][shadow-cljs]]
+   - [[id:987b8c22-2bab-4536-9be6-2f3eec3b667d][tailwindcss]]
+   - [[id:87c93bc1-a6ef-47e3-b81e-dc7ba09324a8][High Performance CLJS]]
+   - [[id:187c080d-b3ef-4f46-8ba9-2a62fbbb9876][Web App Testing]]
+   - [[id:843bd7e1-7106-4c45-ba46-fd2691b349b6][core.async]]
+   - [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
