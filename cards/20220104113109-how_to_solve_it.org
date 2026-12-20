@@ -24,6 +24,7 @@
 
 ** See also (generated)
 
+   - [[file:20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]]
    - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]] (similarity: 0.93)
    - [[file:20220103-skepticism.org][Scientific Method: Skepticism]] (similar: 0.89)
    - [[file:20220104115124-bad_science.org][Bad Science]] (similar: 0.88)

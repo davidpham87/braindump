@@ -1,0 +1,33 @@
+:PROPERTIES:
+:ID:       a5e42c00-34ca-495e-99e5-0069f75232e5
+:ROAM_ALIASES: ai-coding ai-coding-best-practices "AI coding best practices"
+:END:
+#+TITLE: AI Coding: Best Practices and Tips
+#+OPTIONS: toc:nil
+#+filetags: :braindump:ai:ai_coding:simplicity:determinism:property_based_testing:
+#+DATE: 2026-12-20
+
+* AI Coding: Best Practices and Tips
+
+LLM throughput and feedback loops produce code faster than I can write it manually. Limited context still makes it hard for one model to enforce every constraint. Split work across focused subagents: each solves one part; others check independent constraints.
+
+** Practices
+
+- *Fundamentals first*: apply [[id:1eec7b94-0959-400a-87a6-11161a0464d7][How to Solve It]] and [[id:0d37c851-9fb3-4633-9ca4-7f814a83bf0e][Simple Made Easy]]. Prefer simplicity over complecting and composition over inheritance; design pieces that can reconstruct the whole.
+- *Determinism over randomness*: capture repeated work in skills, scripts, and references. The same input should produce the same output with less context loaded.
+- *System 1 and System 2*: spend thinking budget and subagents only where many constraints need verification; prefer workflows that need no System 2 check.
+- *Constraints enable simplicity*: in [[id:9336fa0f-85f3-4943-b374-6ca2f01ee0f8][Clojure]], keep functions below 20 lines and namespaces below 500 lines. For documents, use Simplified Technical English and fixed formats: tweet-like notes, 90-second YouTube Shorts scripts with image cues, and audience-specific blog posts.
+- *Independent review*: always request a separate abstraction and simplicity review. A fresh agent with different constraints can escape the implementation funnel view.
+- *Grounding*: use LSP and local RAG with Gemini/EmbeddingGemma embeddings to save tokens and search local content; see [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision]] for cached embeddings.
+- *Property-based testing*: ask agents to discover invariants and intelligent properties, not only example tests; see [[id:495f759c-a06a-45bd-842f-31ed7b2d4736][Generative Testing]].
+
+** See also
+
+- [[id:f5738e4e-2f64-412a-92bd-64917b118c58][Rich Hickey]]
+- [[id:f65785b4-b6c7-48bf-b53f-046512a74952][Design]]
+- [[id:5a1c2456-93cf-4130-83b2-2d136ba6e1c9][easy-cv: Local-First CV Fact Archive]]
+
+
+** See also (generated)
+
+   - [[file:20200502122138-simple_made_easy.org][Simple Made Easy]]

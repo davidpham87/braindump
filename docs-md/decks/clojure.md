@@ -232,6 +232,7 @@ function as a *generator*. Read `test.check.generator` for more [details](https:
 
 ## See also (generated)
 
+- [AI Coding: Best Practices and Tips](../cards/20261220130003-ai_coding_best_practices.md)
 - [Applied Clojure](../cards/20200430155637-applied_clojure.md) *(similarity: 0.92)*
 - [core.async](../cards/20200430155819-core_async.md) *(similarity: 0.92)*
 - [easy-cv: Local-First CV Fact Archive](../cards/20261220061225-easy_cv.md)

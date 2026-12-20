@@ -118,6 +118,7 @@ policy.compile_c()
 
 ** See also (generated)
 
+   - [[file:20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]]
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]] (similarity: 0.81)
    - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]] (similarity: 0.82)

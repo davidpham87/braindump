@@ -146,6 +146,7 @@ insure that your implementation is correct.
 
 ## See also (generated)
 
+- [AI Coding: Best Practices and Tips](20261220130003-ai_coding_best_practices.md)
 - [easy-cv: Local-First CV Fact Archive](20261220061225-easy_cv.md)
 - [Specs](20200430235013-specs.md) *(similarity: 0.92)*
 - [Clojure](../decks/clojure.md) *(similar: 0.89)*
