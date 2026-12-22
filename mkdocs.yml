@@ -8,7 +8,11 @@ theme:
   palette:
     primary: red
   font:
-    code: Source Sans Pro
+    text: STIX Two Text
+    code: JetBrains Mono
+
+extra_css:
+  - stylesheets/latex-article.css
 
 markdown_extensions:
   - admonition

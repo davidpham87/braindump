@@ -10,6 +10,7 @@ on:
       - "blog/**/*.org"
       - "README.org"
       - "todo.org"
+      - "docs-md/stylesheets/**"
       - "web/graph/**"
       - "scripts/**"
       - "mkdocs.yml"

@@ -1,0 +1,209 @@
+/* Scoped LaTeX.css-inspired academic typography for MkDocs Material.
+ * Applies strictly inside .md-typeset so Material's header, sidebar,
+ * search bar, and table of contents remain intact.
+ */
+
+:root {
+  --latex-font-serif: "Latin Modern Roman", "Computer Modern Serif",
+    "STIX Two Text", Georgia, "Times New Roman", serif;
+  --latex-font-mono: "Latin Modern Mono", "JetBrains Mono",
+    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --latex-measure: 68ch;
+  --latex-rule-strong: 0.125rem solid currentColor;
+  --latex-rule-thin: 0.0625rem solid
+    color-mix(in srgb, currentColor 30%, transparent);
+  --latex-rule-heavy: 0.125rem solid
+    color-mix(in srgb, currentColor 75%, transparent);
+  --latex-paper-border: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.md-typeset {
+  font-family: var(--latex-font-serif);
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--md-typeset-color);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  overflow-wrap: break-word;
+
+  /* Keep reading measure comfortable without constraining wide tables or code */
+  & > :is(p, ul, ol, dl, blockquote) {
+    max-inline-size: var(--latex-measure);
+    text-align: start;
+  }
+
+  & p,
+  & blockquote {
+    text-wrap: pretty;
+  }
+
+  /* Classic LaTeX heading hierarchy */
+  & :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--latex-font-serif);
+    font-weight: 700;
+    color: var(--md-default-fg-color);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  & h1 {
+    font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2.1rem);
+    text-align: center;
+    margin-block: 0.5rem 1.75rem;
+    padding-block-end: 0.75rem;
+    border-block-end: var(--latex-rule-thin);
+  }
+
+  & h2 {
+    font-size: 1.35rem;
+    margin-block: 2rem 0.75rem;
+    padding-block-end: 0.2rem;
+    border-block-end: var(--latex-rule-thin);
+  }
+
+  & h3 {
+    font-size: 1.15rem;
+    margin-block: 1.5rem 0.5rem;
+  }
+
+  & h4 {
+    font-size: 1.02rem;
+    font-style: italic;
+    margin-block: 1.25rem 0.4rem;
+  }
+
+  & a.headerlink {
+    font-family: var(--latex-font-serif);
+    font-weight: 400;
+    margin-inline-start: 0.35rem;
+    text-decoration: none;
+  }
+
+  /* Subtle academic links with underline on hover */
+  & a:not(.headerlink) {
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.16em;
+  }
+
+  & a:not(.headerlink):hover {
+    text-decoration: underline;
+  }
+
+  /* Lists */
+  & :is(ul, ol) {
+    padding-inline-start: 1.6em;
+  }
+
+  & li {
+    margin-block: 0.25em;
+  }
+
+  /* Horizontal rules */
+  & hr {
+    border: 0;
+    border-block-start: var(--latex-rule-thin);
+    margin-block: 2rem;
+  }
+
+  /* Blockquotes styled like theorem/excerpt blocks */
+  & blockquote {
+    border-inline-start: var(--latex-rule-strong);
+    padding-inline-start: 1rem;
+    margin-block: 1.25rem;
+    margin-inline: 0.25rem;
+    font-style: italic;
+    color: color-mix(in srgb, var(--md-typeset-color) 86%, transparent);
+  }
+
+  & blockquote :is(code, pre) {
+    font-style: normal;
+  }
+
+  /* LaTeX booktabs-style tables (horizontal rules only, no vertical grid) */
+  & table:not([class]) {
+    font-size: 0.92rem;
+    border: 0;
+    border-collapse: collapse;
+    border-block-start: var(--latex-rule-heavy);
+    border-block-end: var(--latex-rule-heavy);
+    box-shadow: none;
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & table:not([class]) thead tr {
+    border-block-end: var(--latex-rule-thin);
+  }
+
+  & table:not([class]) th {
+    font-weight: 700;
+    text-align: start;
+    text-wrap: balance;
+    background: transparent;
+    color: var(--md-default-fg-color);
+    padding-block: 0.55rem;
+    padding-inline: 0.75rem;
+    border: 0;
+  }
+
+  & table:not([class]) td {
+    border: 0;
+    padding-block: 0.45rem;
+    padding-inline: 0.75rem;
+    vertical-align: top;
+  }
+
+  & table:not([class]) tbody tr:not(:last-child) {
+    border-block-end: 0.0625rem solid
+      color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  & table:not([class]) tbody tr:hover {
+    background-color: color-mix(in srgb, currentColor 4%, transparent);
+  }
+
+  /* Monospace code blocks and inline code */
+  & :is(code, kbd, pre, samp) {
+    font-family: var(--latex-font-mono);
+  }
+
+  & :not(pre) > code {
+    font-size: 0.875em;
+    padding-block: 0.08em;
+    padding-inline: 0.3em;
+    border-radius: 0.2rem;
+    border: 0.0625rem solid var(--latex-paper-border);
+  }
+
+  & .highlight pre {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    border: 0.0625rem solid var(--latex-paper-border);
+    border-radius: 0.2rem;
+  }
+
+  & .highlighttable {
+    border: 0.0625rem solid var(--latex-paper-border);
+    border-radius: 0.2rem;
+    box-shadow: none;
+  }
+
+  & .highlighttable pre {
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Keep images centered and bordered cleanly like figures */
+  & figure {
+    margin-block: 1.5rem;
+    text-align: center;
+  }
+
+  & figcaption {
+    font-size: 0.88rem;
+    font-style: italic;
+    margin-block-start: 0.5rem;
+    color: color-mix(in srgb, var(--md-typeset-color) 75%, transparent);
+  }
+}
