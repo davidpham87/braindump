@@ -128,10 +128,35 @@
 }
 
 @media screen and (max-width: 76.234375em) {
-  .md-nav__title .md-nav__button.md-logo {
-    display: inline-flex;
+  .md-nav--primary .md-nav__title {
+    position: relative;
+    height: 5.6rem;
+    padding: 3.1rem 0.8rem 0.2rem;
+    line-height: 2.2rem;
+    border-block-end: var(--latex-rule-thin);
+  }
+
+  .md-nav--primary .md-nav__title[for="__drawer"] {
+    background-color: var(--md-primary-fg-color);
+    color: var(--md-primary-bg-color);
+    border-block-end: 0;
+  }
+
+  .md-nav--primary .md-nav .md-nav__title {
+    background-color: var(--latex-sidebar-bg);
+    color: var(--md-default-fg-color);
+  }
+
+  .md-nav--primary .md-nav__title .md-nav__button.md-logo {
+    position: absolute;
+    inset-block-start: 0.55rem;
+    inset-inline: 0;
+    margin-inline: auto;
+    display: flex;
     align-items: center;
     justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
     padding: 0;
   }
 }
@@ -139,6 +164,16 @@
 @media screen and (min-width: 76.25em) {
   .md-nav--primary .md-nav__title .md-nav__button.md-logo {
     display: none;
+  }
+
+  .md-nav--primary .md-nav__title {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: var(--latex-sidebar-bg);
+    box-shadow: none;
+    border-block-end: var(--latex-rule-thin);
+    padding-block: 0.65rem;
   }
 }
 
@@ -175,7 +210,7 @@
   background-color: rgba(255, 255, 255, 0.18);
 }
 
-/* --- 3. Sidebar & TOC Chrome (fixes sticky-title text bleed) --- */
+/* --- 3. Sidebar & TOC Chrome --- */
 
 .md-sidebar__scrollwrap {
   scrollbar-width: thin;
@@ -187,16 +222,6 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--md-default-fg-color--light);
-}
-
-.md-nav--primary .md-nav__title {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 2;
-  background-color: var(--latex-sidebar-bg);
-  box-shadow: none;
-  border-block-end: var(--latex-rule-thin);
-  padding-block: 0.65rem;
 }
 
 .md-nav__link {
@@ -262,14 +287,14 @@
     text-wrap: balance;
   }
 
-  & h1 {
+  &.md-content__inner > h1 {
     font-size: clamp(1.7rem, 1.4rem + 0.9vw, 2.2rem);
     margin-block: 0.15rem 1.5rem;
     padding-block-end: 0.75rem;
     border-block-end: 0.1875rem double var(--md-default-fg-color--light);
   }
 
-  & h2 {
+  &.md-content__inner > h2 {
     font-size: 1.38rem;
     margin-block: 2.25rem 0.85rem;
     padding-block-end: 0.28rem;
