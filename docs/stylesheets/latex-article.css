@@ -1,32 +1,247 @@
-/* Scoped LaTeX.css-inspired academic typography for MkDocs Material.
- * Applies strictly inside .md-typeset so Material's header, sidebar,
- * search bar, and table of contents remain intact.
+/* Academic LaTeX.css monograph theme layered onto MkDocs Material.
+ * Provides a warm parchment light palette and charcoal slate dark palette,
+ * fixes Material header/sidebar scroll overlap, centers the Clojure logo
+ * inside a clean medallion, and elevates tables, code, admonitions, and
+ * related-note cards without breaking Material navigation or search.
  */
+
+/* --- 1. Design Tokens (Light & Dark Schemes) --- */
+
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #7d1e24;
+  --md-primary-fg-color--light: #9e3138;
+  --md-primary-fg-color--dark: #5c1419;
+  --md-primary-bg-color: #fcfbf7;
+  --md-accent-fg-color: #8f2329;
+  --md-accent-fg-color--transparent: rgba(143, 35, 41, 0.1);
+  --md-default-bg-color: #f6f3ec;
+  --md-default-fg-color: #1f1d1a;
+  --md-default-fg-color--light: #4e4942;
+  --md-default-fg-color--lighter: #777066;
+  --md-default-fg-color--lightest: rgba(31, 29, 26, 0.1);
+  --md-typeset-color: #26231f;
+  --md-typeset-a-color: #7d1e24;
+  --md-code-bg-color: #efeae0;
+  --md-code-fg-color: #2c2823;
+  --md-footer-bg-color: #ece7dc;
+  --md-footer-bg-color--dark: #e4ded0;
+  --md-footer-fg-color: #3f3a34;
+  --md-footer-fg-color--light: #635c52;
+  --md-footer-fg-color--lighter: #7d7569;
+
+  --latex-paper-bg: #fffdf9;
+  --latex-paper-shadow: 0 1px 2px rgba(31, 29, 26, 0.04),
+    0 12px 32px rgba(31, 29, 26, 0.06);
+  --latex-paper-border: rgba(31, 29, 26, 0.12);
+  --latex-rule-strong: 0.125rem solid #2f2a24;
+  --latex-rule-thin: 0.0625rem solid rgba(31, 29, 26, 0.18);
+  --latex-table-stripe: rgba(31, 29, 26, 0.025);
+  --latex-table-head-bg: rgba(125, 30, 36, 0.04);
+  --latex-card-bg: #faf7f0;
+  --latex-card-hover: #f3ede1;
+  --latex-sidebar-bg: #f6f3ec;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #1f1a1b;
+  --md-primary-fg-color--light: #2d2527;
+  --md-primary-fg-color--dark: #151213;
+  --md-primary-bg-color: #efeae2;
+  --md-accent-fg-color: #e07b80;
+  --md-accent-fg-color--transparent: rgba(224, 123, 128, 0.14);
+  --md-default-bg-color: #161514;
+  --md-default-fg-color: #ece6dc;
+  --md-default-fg-color--light: #bdb5a8;
+  --md-default-fg-color--lighter: #91897d;
+  --md-default-fg-color--lightest: rgba(236, 230, 220, 0.12);
+  --md-typeset-color: #e4ddd2;
+  --md-typeset-a-color: #e68a8f;
+  --md-code-bg-color: #25221f;
+  --md-code-fg-color: #f0e8dc;
+  --md-footer-bg-color: #121110;
+  --md-footer-bg-color--dark: #0e0d0c;
+  --md-footer-fg-color: #cec7bb;
+  --md-footer-fg-color--light: #9f988c;
+  --md-footer-fg-color--lighter: #7f786d;
+
+  --latex-paper-bg: #1e1c1a;
+  --latex-paper-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 34px rgba(0, 0, 0, 0.3);
+  --latex-paper-border: rgba(236, 230, 220, 0.11);
+  --latex-rule-strong: 0.125rem solid #d8cfc2;
+  --latex-rule-thin: 0.0625rem solid rgba(236, 230, 220, 0.16);
+  --latex-table-stripe: rgba(236, 230, 220, 0.03);
+  --latex-table-head-bg: rgba(224, 123, 128, 0.08);
+  --latex-card-bg: #24211e;
+  --latex-card-hover: #2d2925;
+  --latex-sidebar-bg: #161514;
+}
 
 :root {
   --latex-font-serif: "Latin Modern Roman", "Computer Modern Serif",
-    "STIX Two Text", Georgia, "Times New Roman", serif;
+    "STIX Two Text", "Liberation Serif", Georgia, "Times New Roman", serif;
   --latex-font-mono: "Latin Modern Mono", "JetBrains Mono",
     ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --latex-measure: 68ch;
-  --latex-rule-strong: 0.125rem solid currentColor;
-  --latex-rule-thin: 0.0625rem solid
-    color-mix(in srgb, currentColor 30%, transparent);
-  --latex-rule-heavy: 0.125rem solid
-    color-mix(in srgb, currentColor 75%, transparent);
-  --latex-paper-border: color-mix(in srgb, currentColor 18%, transparent);
 }
+
+/* --- 2. Header, Logo Medallion, & Scroll Overlap Fixes --- */
+
+.md-header {
+  border-block-end: 0.0625rem solid rgba(255, 255, 255, 0.1);
+}
+
+.md-header__title {
+  font-family: var(--latex-font-serif);
+  letter-spacing: 0.005em;
+}
+
+/* Prevent dual-title ghosting/overlap during scroll transitions */
+.md-header__topic {
+  visibility: visible;
+  transition: opacity 0.14s ease, visibility 0s linear 0s;
+}
+
+.md-header__topic + .md-header__topic {
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0s linear 0.14s;
+}
+
+.md-header__title--active .md-header__topic {
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0s linear 0.14s;
+}
+
+.md-header__title--active .md-header__topic + .md-header__topic {
+  visibility: visible;
+  transition: opacity 0.14s ease, visibility 0s linear 0s;
+}
+
+/* Center the Clojure logo cleanly inside a crisp white circular medallion */
+.md-header__button.md-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-inline: 0.35rem;
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-nav__title .md-nav__button.md-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__title .md-nav__button.md-logo {
+    display: none;
+  }
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  display: block;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0.1rem;
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: contain;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.md-nav__title .md-nav__button.md-logo img,
+.md-nav__title .md-nav__button.md-logo svg {
+  display: block;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0.12rem;
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: contain;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.md-search__form {
+  border-radius: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.md-search__form:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* --- 3. Sidebar & TOC Chrome (fixes sticky-title text bleed) --- */
+
+.md-sidebar__scrollwrap {
+  scrollbar-width: thin;
+}
+
+.md-nav__title {
+  font-family: var(--latex-font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-nav--primary .md-nav__title {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--latex-sidebar-bg);
+  box-shadow: none;
+  border-block-end: var(--latex-rule-thin);
+  padding-block: 0.65rem;
+}
+
+.md-nav__link {
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.md-nav__link--active {
+  color: var(--md-typeset-a-color);
+  font-weight: 700;
+}
+
+.md-nav--secondary .md-nav__link--active {
+  border-inline-start: 0.125rem solid var(--md-typeset-a-color);
+  padding-inline-start: 0.5rem;
+  margin-inline-start: -0.625rem;
+}
+
+/* --- 4. Elevated Paper Sheet Container --- */
+
+.md-main__inner {
+  margin-block-start: 1.25rem;
+}
+
+.md-content__inner {
+  background: var(--latex-paper-bg);
+  border: 0.0625rem solid var(--latex-paper-border);
+  border-radius: 0.25rem;
+  box-shadow: var(--latex-paper-shadow);
+  padding-block: 2rem 2.25rem;
+  padding-inline: clamp(1.25rem, 3.5vw, 2.75rem);
+  margin-block-end: 2rem;
+}
+
+/* --- 5. Scoped Academic Article Typography (.md-typeset) --- */
 
 .md-typeset {
   font-family: var(--latex-font-serif);
-  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
-  line-height: 1.55;
+  font-size: clamp(0.96rem, 0.92rem + 0.16vw, 1.06rem);
+  line-height: 1.6;
   color: var(--md-typeset-color);
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   overflow-wrap: break-word;
 
-  /* Keep reading measure comfortable without constraining wide tables or code */
   & > :is(p, ul, ol, dl, blockquote) {
     max-inline-size: var(--latex-measure);
     text-align: start;
@@ -37,34 +252,34 @@
     text-wrap: pretty;
   }
 
-  /* Classic LaTeX heading hierarchy */
+  /* Headings: editorial academic hierarchy */
   & :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--latex-font-serif);
     font-weight: 700;
     color: var(--md-default-fg-color);
     letter-spacing: -0.01em;
-    line-height: 1.25;
+    line-height: 1.24;
     text-wrap: balance;
   }
 
   & h1 {
-    font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2.1rem);
-    text-align: center;
-    margin-block: 0.5rem 1.75rem;
+    font-size: clamp(1.7rem, 1.4rem + 0.9vw, 2.2rem);
+    margin-block: 0.15rem 1.5rem;
     padding-block-end: 0.75rem;
-    border-block-end: var(--latex-rule-thin);
+    border-block-end: 0.1875rem double var(--md-default-fg-color--light);
   }
 
   & h2 {
-    font-size: 1.35rem;
-    margin-block: 2rem 0.75rem;
-    padding-block-end: 0.2rem;
+    font-size: 1.38rem;
+    margin-block: 2.25rem 0.85rem;
+    padding-block-end: 0.28rem;
     border-block-end: var(--latex-rule-thin);
   }
 
   & h3 {
-    font-size: 1.15rem;
-    margin-block: 1.5rem 0.5rem;
+    font-size: 1.14rem;
+    margin-block: 1.6rem 0.55rem;
+    color: var(--md-default-fg-color);
   }
 
   & h4 {
@@ -78,62 +293,84 @@
     font-weight: 400;
     margin-inline-start: 0.35rem;
     text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
   }
 
-  /* Subtle academic links with underline on hover */
+  & :is(h1, h2, h3, h4, h5, h6):hover a.headerlink,
+  & a.headerlink:focus-visible {
+    opacity: 0.7;
+  }
+
   & a:not(.headerlink) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
     text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.16em;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.15s ease;
   }
 
   & a:not(.headerlink):hover {
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 
   /* Lists */
   & :is(ul, ol) {
-    padding-inline-start: 1.6em;
+    padding-inline-start: 1.5em;
   }
 
   & li {
-    margin-block: 0.25em;
+    margin-block: 0.28em;
   }
 
-  /* Horizontal rules */
+  & li::marker {
+    color: var(--md-typeset-a-color);
+  }
+
+  /* Ornamental horizontal rules */
   & hr {
     border: 0;
     border-block-start: var(--latex-rule-thin);
     margin-block: 2rem;
   }
 
-  /* Blockquotes styled like theorem/excerpt blocks */
+  /* Blockquotes styled as theorem / excerpt blocks */
   & blockquote {
     border-inline-start: var(--latex-rule-strong);
-    padding-inline-start: 1rem;
-    margin-block: 1.25rem;
-    margin-inline: 0.25rem;
+    background: var(--latex-card-bg);
+    padding-block: 0.75rem;
+    padding-inline: 1.15rem;
+    margin-block: 1.35rem;
+    margin-inline: 0;
+    border-radius: 0 0.2rem 0.2rem 0;
     font-style: italic;
-    color: color-mix(in srgb, var(--md-typeset-color) 86%, transparent);
+    color: color-mix(in srgb, var(--md-typeset-color) 88%, transparent);
   }
 
   & blockquote :is(code, pre) {
     font-style: normal;
   }
 
-  /* LaTeX booktabs-style tables (horizontal rules only, no vertical grid) */
+  /* LaTeX booktabs-style tables */
+  & .md-typeset__scrollwrap {
+    margin-block: 1.4rem;
+  }
+
   & table:not([class]) {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
     border: 0;
     border-collapse: collapse;
-    border-block-start: var(--latex-rule-heavy);
-    border-block-end: var(--latex-rule-heavy);
+    border-block-start: 0.125rem solid var(--md-default-fg-color);
+    border-block-end: 0.125rem solid var(--md-default-fg-color);
     box-shadow: none;
     background: transparent;
     font-variant-numeric: tabular-nums;
   }
 
   & table:not([class]) thead tr {
-    border-block-end: var(--latex-rule-thin);
+    background: var(--latex-table-head-bg);
+    border-block-end: 0.0625rem solid var(--md-default-fg-color--light);
   }
 
   & table:not([class]) th {
@@ -142,45 +379,64 @@
     text-wrap: balance;
     background: transparent;
     color: var(--md-default-fg-color);
-    padding-block: 0.55rem;
-    padding-inline: 0.75rem;
+    padding-block: 0.6rem;
+    padding-inline: 0.85rem;
     border: 0;
   }
 
   & table:not([class]) td {
     border: 0;
-    padding-block: 0.45rem;
-    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.85rem;
     vertical-align: top;
   }
 
+  & table:not([class]) tbody tr:nth-child(even) {
+    background: var(--latex-table-stripe);
+  }
+
   & table:not([class]) tbody tr:not(:last-child) {
-    border-block-end: 0.0625rem solid
-      color-mix(in srgb, currentColor 10%, transparent);
+    border-block-end: 0.0625rem solid var(--latex-paper-border);
   }
 
   & table:not([class]) tbody tr:hover {
-    background-color: color-mix(in srgb, currentColor 4%, transparent);
+    background: var(--latex-card-hover);
   }
 
-  /* Monospace code blocks and inline code */
+  /* Seamless inline code (no broken box borders when wrapping lines) */
   & :is(code, kbd, pre, samp) {
     font-family: var(--latex-font-mono);
   }
 
   & :not(pre) > code {
-    font-size: 0.875em;
+    font-size: 0.84em;
     padding-block: 0.08em;
-    padding-inline: 0.3em;
+    padding-inline: 0.32em;
     border-radius: 0.2rem;
-    border: 0.0625rem solid var(--latex-paper-border);
+    background-color: var(--md-code-bg-color);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Fenced code blocks and ASCII diagrams */
+  & .highlight {
+    margin-block: 1.25rem;
   }
 
   & .highlight pre {
-    font-size: 0.85rem;
-    line-height: 1.45;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    background-color: var(--md-code-bg-color);
     border: 0.0625rem solid var(--latex-paper-border);
+    border-inline-start: 0.1875rem solid
+      color-mix(in srgb, var(--md-typeset-a-color) 55%, transparent);
     border-radius: 0.2rem;
+    scrollbar-width: thin;
+  }
+
+  & .highlight pre code {
+    font-variant-ligatures: none;
+    background: transparent;
   }
 
   & .highlighttable {
@@ -194,7 +450,64 @@
     border-radius: 0;
   }
 
-  /* Keep images centered and bordered cleanly like figures */
+  /* Classic theorem / remark style admonitions & details */
+  & :is(.admonition, details) {
+    font-family: var(--latex-font-serif);
+    font-size: 0.94rem;
+    background: var(--latex-card-bg);
+    border: 0.0625rem solid var(--latex-paper-border);
+    border-inline-start: 0.2rem solid var(--md-typeset-a-color);
+    border-radius: 0.2rem;
+    box-shadow: none;
+  }
+
+  & :is(.admonition-title, summary) {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  /* Related-notes card grid for "See also (generated)" */
+  & h2#see-also-generated + ul {
+    list-style: none;
+    padding-inline-start: 0;
+    max-inline-size: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.65rem;
+    margin-block-start: 1rem;
+  }
+
+  & h2#see-also-generated + ul > li {
+    margin: 0;
+    padding-block: 0.6rem;
+    padding-inline: 0.85rem;
+    background: var(--latex-card-bg);
+    border: 0.0625rem solid var(--latex-paper-border);
+    border-radius: 0.25rem;
+    font-size: 0.88rem;
+    line-height: 1.38;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  & h2#see-also-generated + ul > li:hover {
+    background: var(--latex-card-hover);
+    border-color: color-mix(in srgb, var(--md-typeset-a-color) 45%, transparent);
+  }
+
+  & h2#see-also-generated + ul > li a {
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  & h2#see-also-generated + ul > li em {
+    display: block;
+    margin-block-start: 0.2rem;
+    font-size: 0.78rem;
+    font-style: normal;
+    color: var(--md-default-fg-color--lighter);
+  }
+
+  /* Figures and captions */
   & figure {
     margin-block: 1.5rem;
     text-align: center;
@@ -204,6 +517,28 @@
     font-size: 0.88rem;
     font-style: italic;
     margin-block-start: 0.5rem;
-    color: color-mix(in srgb, var(--md-typeset-color) 75%, transparent);
+    color: var(--md-default-fg-color--light);
   }
+
+  /* Keep display equations spacious and scrollable on narrow viewports */
+  & .arithmatex {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
+/* --- 6. Colophon Footer --- */
+
+.md-footer {
+  border-block-start: var(--latex-rule-thin);
+  font-family: var(--latex-font-serif);
+}
+
+.md-footer-meta {
+  background-color: var(--md-footer-bg-color);
+}
+
+.md-copyright {
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
 }

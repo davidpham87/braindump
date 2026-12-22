@@ -6,10 +6,28 @@ theme:
   name: material
   logo: images/logo.svg
   palette:
-    primary: red
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   font:
     text: STIX Two Text
     code: JetBrains Mono
+  features:
+    - content.code.copy
+    - navigation.top
+    - navigation.tracking
+    - toc.follow
 
 extra_css:
   - stylesheets/latex-article.css
@@ -18,7 +36,9 @@ markdown_extensions:
   - admonition
   - toc:
       permalink: true
-  - pymdownx.arithmatex
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.magiclink
   - pymdownx.superfences
   - pymdownx.inlinehilite
   - pymdownx.details
@@ -26,11 +46,11 @@ markdown_extensions:
       linenums: true
 
 extra_javascript:
-  - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 plugins:
   - search # necessary for search to work
   - awesome-pages #: collapse_single_pages: true
 
-
-copyright: "Copyright (C) 2022 David Pham"
+copyright: "Copyright (C) 2022–2026 David Pham"

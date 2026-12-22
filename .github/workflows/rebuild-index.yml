@@ -11,6 +11,8 @@ on:
       - "README.org"
       - "todo.org"
       - "docs-md/stylesheets/**"
+      - "docs-md/images/**"
+      - "docs-md/javascripts/**"
       - "web/graph/**"
       - "scripts/**"
       - "mkdocs.yml"
