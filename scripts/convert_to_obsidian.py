@@ -58,6 +58,7 @@ ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LIST_ITEM_RE = re.compile(r"^([ \t]*)([-+*]|(?:\d+[.)]))([ \t]+)(.*)$")
 CHECKBOX_RE = re.compile(r"^\[([ Xx-])\][ \t]+(.*)$")
 DESC_LIST_RE = re.compile(r"^(.+?)[ \t]+::[ \t]*(.*)$")
+ORG_TABLE_SEP_RE = re.compile(r"^[ \t]*\|[-+:]+\|[ \t]*$")
 ORG_COMMENT_RE = re.compile(r"^[ \t]*#(?:[ \t].*|$)")
 PLANNING_RE = re.compile(r"^[ \t]*(?:CLOSED|SCHEDULED|DEADLINE):[ \t]+.*$")
 
@@ -616,6 +617,13 @@ def convert_body(doc: OrgDocument, index: VaultIndex, include_see_also: bool = T
             i += 1
             continue
 
+        # Org table separator line: convert + junctions to | without inline markup
+        if ORG_TABLE_SEP_RE.match(line):
+            list_indent_stack.clear()
+            out.append(line.strip().replace("+", "|"))
+            i += 1
+            continue
+
         # Regular text / continuation line
         indent = len(line) - len(line.lstrip(" \t"))
         stripped = line.strip()
@@ -625,6 +633,8 @@ def convert_body(doc: OrgDocument, index: VaultIndex, include_see_also: bool = T
             out.append(f"{cont_indent}{convert_inline(stripped, doc, index)}")
         else:
             list_indent_stack.clear()
+            if stripped.startswith("|") and out and out[-1] != "" and not out[-1].startswith("|"):
+                out.append("")
             out.append(convert_inline(stripped, doc, index))
         i += 1
 

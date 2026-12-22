@@ -66,7 +66,7 @@ Keep the [UNIX](unix.md) control VM light. Pull only compact metrics, plots, and
 ## When to Use Each Layer
 
 | Layer | Best For | Storage | Cost & Lifecycle |
-|-------~~----------~~---------+------------------|
+|-------|----------|---------|------------------|
 | Antigravity Web | Code, Git, tests, light analysis | Repo + small local files | Always-on CPU sandbox |
 | Google Colab | Short interactive GPU/TPU bursts | Google Drive (`gdrive`) | Compute units; stop manually with `colab stop` |
 | GCP Cloud Batch (Spot) | Repeatable, unattended GPU runs | Same-region GCS bucket | GCP credits; auto-deletes VM on exit |
@@ -101,7 +101,7 @@ Hardware defaults in Belgium (`europe-west1`):
 
 ### Pre-Flight Checks
 
-Verify quotas (`GPUS_ALL_REGIONS >` 1= and regional `PREEMPTIBLE_NVIDIA_L4_GPUS >` 1=) and confirm zero orphaned jobs or VMs before starting a run:
+Verify quotas (`GPUS_ALL_REGIONS >= 1` and regional `PREEMPTIBLE_NVIDIA_L4_GPUS >= 1`) and confirm zero orphaned jobs or VMs before starting a run:
 
 ```bash
 gcloud compute project-info describe \
@@ -155,8 +155,8 @@ Cloud Batch uses HTTPS APIs (no SSH needed), schedules across `europe-west1-b` a
 
 ### Live-Tested Cloud Batch Gotchas
 
-- **Omit =reservation: NO_RESERVATION=** when `provisioningModel` is `SPOT`. Including it triggers `CODE_GCE_UNSUPPORTED_OPERATION` before VM creation.
-- *Use POSIX `set -eu~* inside ~script.text`. Cloud Batch runs inline scripts under `/bin/sh` (`dash`), where `set -o pipefail` fails immediately with exit code 2.
+- **Omit** `reservation: NO_RESERVATION` when `provisioningModel` is `SPOT`. Including it triggers `CODE_GCE_UNSUPPORTED_OPERATION` before VM creation.
+- **Use POSIX** `set -eu` inside `script.text`. Cloud Batch runs inline scripts under `/bin/sh` (`dash`), where `set -o pipefail` fails immediately with exit code 2.
 - **Account for driver install time**: `installGpuDrivers: true` takes about 3 minutes before switching from `SCHEDULED` to `RUNNING`.
 - **Checkpoint to GCS**: Save intermediate state to `gs://${BUCKET}/runs/${RUN_ID}/` so Spot preemption never loses long progress.
 - **Container GCS access**: Default Batch host images include `gcloud`; isolated `container` runnables should mount GCS via Batch `volumes`.
