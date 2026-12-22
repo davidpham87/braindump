@@ -4,7 +4,7 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-22T12:52:39Z",
+  "generated_at": "2026-12-22T18:10:19Z",
   "clusters": {
     "0": {
       "id": 0,
@@ -32,7 +32,7 @@
     },
     "3": {
       "id": 3,
-      "label": "Goals & Check",
+      "label": "Goals & Leverage",
       "color": "#34d399",
       "count": 6,
       "centroid_doc_id": 0,
@@ -90,7 +90,7 @@
   "neighbors": {
     "README.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Leverage",
       "top_k": [
         {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
@@ -121,7 +121,7 @@
     },
     "blog/20200502171331-first_blog_ticket.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Leverage",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -617,7 +617,7 @@
     },
     "cards/20200501163355-goals.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Leverage",
       "top_k": [
         {
           "rel_path": "todo.org",
@@ -741,7 +741,7 @@
     },
     "cards/20200503222619-org_roam_clj.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Leverage",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -1330,7 +1330,7 @@
     },
     "cards/20200516210112-john_hughes.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Leverage",
       "top_k": [
         {
           "rel_path": "cards/20220104113109-how_to_solve_it.org",
@@ -2570,7 +2570,7 @@
     },
     "todo.org": {
       "cluster_id": 3,
-      "cluster_label": "Goals & Check",
+      "cluster_label": "Goals & Leverage",
       "top_k": [
         {
           "rel_path": "README.org",
