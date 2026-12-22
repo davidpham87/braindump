@@ -86,6 +86,7 @@ colab stop -s train
 
 ** See also (generated)
 
+   - [[file:20261222075409-antigravity_colab_gcp_workflow.org][Antigravity Web, Google Colab, and GCP GPU Workflow]]
    - [[file:20200430154352-cli_arguments.org][CLI Arguments]]
    - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]] (similarity: 0.93)
    - [[file:devops.org][Devops]] (similarity: 0.81)

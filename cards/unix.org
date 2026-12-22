@@ -18,6 +18,7 @@
 
 ** See also (generated)
 
+   - [[file:20261222075409-antigravity_colab_gcp_workflow.org][Antigravity Web, Google Colab, and GCP GPU Workflow]]
    - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]]
    - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]]
    - [[file:general.org][General Skills]] (similar: 0.83)
