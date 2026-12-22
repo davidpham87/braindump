@@ -169,6 +169,7 @@ const state = {
 
   layoutMode: 'semantic',
   forceAlpha: 0,
+  forceShellRadius: 8,
   umapConfig: {
     space: 'clustering',
     metric: 'cosine',
@@ -1110,15 +1111,20 @@ function stepForceSimulation() {
     forces[e.b].sub(delta);
   }
 
-  // Centering gravity + integration
+  // Spherical shell constraint + integration
+  const shellRadius = state.forceShellRadius;
+  const invShellSq = 1 / (shellRadius * shellRadius);
   for (let i = 0; i < n; i++) {
     const rec = nodes[i];
-    forces[i].addScaledVector(rec.forcePos, -0.022 * alpha);
+    const radius = rec.forcePos.length() || 0.001;
+    forces[i].addScaledVector(rec.forcePos, ((shellRadius - radius) * 0.06 * alpha) / radius);
     rec.forceVel.add(forces[i]).multiplyScalar(0.82);
     if (rec.forceVel.lengthSq() > 0.25) {
       rec.forceVel.setLength(0.5);
     }
     rec.forcePos.add(rec.forceVel);
+    rec.forcePos.setLength(shellRadius);
+    rec.forceVel.addScaledVector(rec.forcePos, -rec.forceVel.dot(rec.forcePos) * invShellSq);
   }
 
   state.forceAlpha *= 0.991;
@@ -1991,8 +1997,19 @@ function setLayoutMode(mode) {
 
   if (mode === 'force') {
     state.forceAlpha = 1.0;
-    for (const rec of sceneCtx.nodeRecords) {
+    const records = sceneCtx.nodeRecords;
+    let radiusSum = 0;
+    for (const rec of records) {
+      radiusSum += rec.currentPos.length();
+    }
+    state.forceShellRadius = records.length > 0 ? Math.max(radiusSum / records.length, 1) : 8;
+    for (const rec of records) {
       rec.forcePos.copy(rec.currentPos);
+      if (rec.forcePos.lengthSq() < 1e-6) {
+        rec.forcePos.set(0, 0, state.forceShellRadius);
+      } else {
+        rec.forcePos.setLength(state.forceShellRadius);
+      }
       rec.forceVel.set(0, 0, 0);
     }
   } else if (mode === 'umap') {
