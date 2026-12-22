@@ -217,4 +217,4 @@ Retry in `europe-west1-c` if `europe-west1-b` has a Spot stockout. Delete the VM
 - [Data Science Work with Google AI Subscription](20261219064307-data_science_google_ai_subscription.md) *(similar: 0.94)*
 - [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md) *(similar: 0.81)*
 - [TODO](../todo.md) *(similar: 0.80)*
-- [Multipass](20200505093126-multipass.md) *(similar: 0.79)*
+- [Multipass](20200505093126-multipass.md) *(similar: 0.80)*

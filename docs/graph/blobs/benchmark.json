@@ -34,17 +34,17 @@
         "raw": 41472,
         "gzip": 38600,
         "zlib": 38588,
-        "brotli": 38341,
-        "zstd": 38560,
-        "lzma": 38584
+        "brotli": 38348,
+        "zstd": 38561,
+        "lzma": 38588
       },
       "bundle_bytes": {
-        "raw": 186624,
-        "gzip": 107974,
-        "zlib": 107962,
-        "brotli": 101063,
-        "zstd": 105565,
-        "lzma": 103672
+        "raw": 186632,
+        "gzip": 107954,
+        "zlib": 107942,
+        "brotli": 101075,
+        "zstd": 105521,
+        "lzma": 103720
       },
       "bytes_per_doc_raw": 512.0,
       "bytes_per_doc_gzip": 476.54,
@@ -55,45 +55,45 @@
       "top5_recall_search": 0.6074,
       "top5_ndcg_clustering": 0.9931,
       "spearman_rho_clustering": 0.9264,
-      "mae_cosine_clustering": 0.085653,
+      "mae_cosine_clustering": 0.085643,
       "max_abs_cosine_err_clustering": 0.160665,
-      "encode_ms": 7.158,
-      "decode_ms": 1.498,
-      "naive_scan_75_docs_ms": 0.0038
+      "encode_ms": 7.134,
+      "decode_ms": 1.478,
+      "naive_scan_75_docs_ms": 0.0036
     },
     {
       "dim": 128,
       "dtype": "float16",
       "vector_only_bytes": {
         "raw": 20736,
-        "gzip": 19302,
-        "zlib": 19290,
-        "brotli": 18457,
-        "zstd": 19249,
-        "lzma": 18940
+        "gzip": 19304,
+        "zlib": 19292,
+        "brotli": 18459,
+        "zstd": 19252,
+        "lzma": 18944
       },
       "bundle_bytes": {
-        "raw": 145152,
-        "gzip": 69355,
-        "zlib": 69343,
-        "brotli": 62503,
-        "zstd": 66843,
-        "lzma": 64324
+        "raw": 145160,
+        "gzip": 69323,
+        "zlib": 69311,
+        "brotli": 62492,
+        "zstd": 66795,
+        "lzma": 64308
       },
       "bytes_per_doc_raw": 256.0,
-      "bytes_per_doc_gzip": 238.3,
-      "projected_gzip_kb_1k_docs": 232.71,
+      "bytes_per_doc_gzip": 238.32,
+      "projected_gzip_kb_1k_docs": 232.74,
       "projected_gzip_mb_10k_docs": 2.273,
       "compression_ratio_vs_768_fp32_raw": 12.89,
       "top5_recall_clustering": 0.7086,
       "top5_recall_search": 0.6074,
       "top5_ndcg_clustering": 0.9932,
-      "spearman_rho_clustering": 0.9265,
-      "mae_cosine_clustering": 0.085677,
+      "spearman_rho_clustering": 0.9264,
+      "mae_cosine_clustering": 0.08567,
       "max_abs_cosine_err_clustering": 0.16064,
-      "encode_ms": 5.774,
-      "decode_ms": 1.387,
-      "naive_scan_75_docs_ms": 0.0037
+      "encode_ms": 5.767,
+      "decode_ms": 1.374,
+      "naive_scan_75_docs_ms": 0.0036
     },
     {
       "dim": 128,
@@ -102,17 +102,17 @@
         "raw": 10692,
         "gzip": 8227,
         "zlib": 8215,
-        "brotli": 7932,
-        "zstd": 8169,
+        "brotli": 7930,
+        "zstd": 8170,
         "lzma": 8156
       },
       "bundle_bytes": {
-        "raw": 125060,
-        "gzip": 47830,
-        "zlib": 47818,
-        "brotli": 40918,
-        "zstd": 45276,
-        "lzma": 43164
+        "raw": 125068,
+        "gzip": 47792,
+        "zlib": 47780,
+        "brotli": 40729,
+        "zstd": 45178,
+        "lzma": 43176
       },
       "bytes_per_doc_raw": 132.0,
       "bytes_per_doc_gzip": 101.57,
@@ -123,238 +123,238 @@
       "top5_recall_search": 0.6049,
       "top5_ndcg_clustering": 0.993,
       "spearman_rho_clustering": 0.9258,
-      "mae_cosine_clustering": 0.085363,
+      "mae_cosine_clustering": 0.085359,
       "max_abs_cosine_err_clustering": 0.160565,
-      "encode_ms": 5.156,
-      "decode_ms": 1.377,
-      "naive_scan_75_docs_ms": 0.0038
+      "encode_ms": 5.139,
+      "decode_ms": 1.371,
+      "naive_scan_75_docs_ms": 0.0037
     },
     {
       "dim": 256,
       "dtype": "float32",
       "vector_only_bytes": {
         "raw": 82944,
-        "gzip": 77128,
-        "zlib": 77116,
-        "brotli": 76375,
-        "zstd": 76990,
-        "lzma": 76980
+        "gzip": 77126,
+        "zlib": 77114,
+        "brotli": 76380,
+        "zstd": 76980,
+        "lzma": 76984
       },
       "bundle_bytes": {
-        "raw": 269568,
-        "gzip": 184959,
-        "zlib": 184947,
-        "brotli": 177639,
-        "zstd": 182861,
-        "lzma": 180384
+        "raw": 269576,
+        "gzip": 184920,
+        "zlib": 184908,
+        "brotli": 177620,
+        "zstd": 182808,
+        "lzma": 180744
       },
       "bytes_per_doc_raw": 1024.0,
-      "bytes_per_doc_gzip": 952.2,
-      "projected_gzip_kb_1k_docs": 929.88,
+      "bytes_per_doc_gzip": 952.17,
+      "projected_gzip_kb_1k_docs": 929.86,
       "projected_gzip_mb_10k_docs": 9.081,
       "compression_ratio_vs_768_fp32_raw": 3.23,
-      "top5_recall_clustering": 0.8222,
+      "top5_recall_clustering": 0.8247,
       "top5_recall_search": 0.7951,
       "top5_ndcg_clustering": 0.9981,
-      "spearman_rho_clustering": 0.9833,
-      "mae_cosine_clustering": 0.018005,
+      "spearman_rho_clustering": 0.9834,
+      "mae_cosine_clustering": 0.018001,
       "max_abs_cosine_err_clustering": 0.052716,
-      "encode_ms": 9.966,
-      "decode_ms": 1.801,
-      "naive_scan_75_docs_ms": 0.0042
+      "encode_ms": 9.957,
+      "decode_ms": 1.787,
+      "naive_scan_75_docs_ms": 0.0039
     },
     {
       "dim": 256,
       "dtype": "float16",
       "vector_only_bytes": {
         "raw": 41472,
-        "gzip": 38426,
-        "zlib": 38414,
+        "gzip": 38417,
+        "zlib": 38405,
         "brotli": 36709,
-        "zstd": 38343,
-        "lzma": 37636
+        "zstd": 38330,
+        "lzma": 37632
       },
       "bundle_bytes": {
-        "raw": 186624,
-        "gzip": 107703,
-        "zlib": 107691,
-        "brotli": 100046,
-        "zstd": 105194,
-        "lzma": 101724
+        "raw": 186632,
+        "gzip": 107668,
+        "zlib": 107656,
+        "brotli": 100044,
+        "zstd": 105145,
+        "lzma": 101712
       },
       "bytes_per_doc_raw": 512.0,
-      "bytes_per_doc_gzip": 474.4,
-      "projected_gzip_kb_1k_docs": 463.28,
-      "projected_gzip_mb_10k_docs": 4.524,
+      "bytes_per_doc_gzip": 474.28,
+      "projected_gzip_kb_1k_docs": 463.17,
+      "projected_gzip_mb_10k_docs": 4.523,
       "compression_ratio_vs_768_fp32_raw": 6.48,
-      "top5_recall_clustering": 0.8198,
+      "top5_recall_clustering": 0.8222,
       "top5_recall_search": 0.7951,
       "top5_ndcg_clustering": 0.9981,
       "spearman_rho_clustering": 0.9833,
-      "mae_cosine_clustering": 0.01801,
+      "mae_cosine_clustering": 0.018007,
       "max_abs_cosine_err_clustering": 0.052696,
-      "encode_ms": 7.131,
-      "decode_ms": 1.584,
-      "naive_scan_75_docs_ms": 0.0042
+      "encode_ms": 7.126,
+      "decode_ms": 1.57,
+      "naive_scan_75_docs_ms": 0.0041
     },
     {
       "dim": 256,
       "dtype": "int8",
       "vector_only_bytes": {
         "raw": 21060,
-        "gzip": 15879,
-        "zlib": 15867,
-        "brotli": 15361,
-        "zstd": 15714,
+        "gzip": 15877,
+        "zlib": 15865,
+        "brotli": 15357,
+        "zstd": 15713,
         "lzma": 15704
       },
       "bundle_bytes": {
-        "raw": 145796,
-        "gzip": 63474,
-        "zlib": 63462,
-        "brotli": 56209,
-        "zstd": 60969,
+        "raw": 145804,
+        "gzip": 63438,
+        "zlib": 63426,
+        "brotli": 56205,
+        "zstd": 60898,
         "lzma": 58624
       },
       "bytes_per_doc_raw": 260.0,
-      "bytes_per_doc_gzip": 196.04,
-      "projected_gzip_kb_1k_docs": 191.44,
-      "projected_gzip_mb_10k_docs": 1.87,
+      "bytes_per_doc_gzip": 196.01,
+      "projected_gzip_kb_1k_docs": 191.42,
+      "projected_gzip_mb_10k_docs": 1.869,
       "compression_ratio_vs_768_fp32_raw": 15.67,
       "top5_recall_clustering": 0.8198,
       "top5_recall_search": 0.8,
       "top5_ndcg_clustering": 0.9981,
       "spearman_rho_clustering": 0.983,
-      "mae_cosine_clustering": 0.017715,
+      "mae_cosine_clustering": 0.01772,
       "max_abs_cosine_err_clustering": 0.052406,
-      "encode_ms": 5.719,
-      "decode_ms": 1.482,
-      "naive_scan_75_docs_ms": 0.0042
+      "encode_ms": 5.735,
+      "decode_ms": 1.473,
+      "naive_scan_75_docs_ms": 0.0039
     },
     {
       "dim": 512,
       "dtype": "float32",
       "vector_only_bytes": {
         "raw": 165888,
-        "gzip": 154556,
-        "zlib": 154544,
-        "brotli": 152699,
-        "zstd": 154298,
-        "lzma": 153844
+        "gzip": 154555,
+        "zlib": 154543,
+        "brotli": 152705,
+        "zstd": 154294,
+        "lzma": 153848
       },
       "bundle_bytes": {
-        "raw": 435456,
-        "gzip": 339798,
-        "zlib": 339786,
-        "brotli": 330381,
-        "zstd": 338181,
-        "lzma": 334164
+        "raw": 435464,
+        "gzip": 339766,
+        "zlib": 339754,
+        "brotli": 330360,
+        "zstd": 338139,
+        "lzma": 334188
       },
       "bytes_per_doc_raw": 2048.0,
-      "bytes_per_doc_gzip": 1908.1,
-      "projected_gzip_kb_1k_docs": 1863.38,
+      "bytes_per_doc_gzip": 1908.09,
+      "projected_gzip_kb_1k_docs": 1863.37,
       "projected_gzip_mb_10k_docs": 18.197,
       "compression_ratio_vs_768_fp32_raw": 1.61,
       "top5_recall_clustering": 0.9309,
       "top5_recall_search": 0.9235,
       "top5_ndcg_clustering": 0.9997,
       "spearman_rho_clustering": 0.9966,
-      "mae_cosine_clustering": 0.004131,
+      "mae_cosine_clustering": 0.00413,
       "max_abs_cosine_err_clustering": 0.016941,
-      "encode_ms": 15.377,
-      "decode_ms": 2.398,
-      "naive_scan_75_docs_ms": 0.0051
+      "encode_ms": 15.273,
+      "decode_ms": 2.366,
+      "naive_scan_75_docs_ms": 0.005
     },
     {
       "dim": 512,
       "dtype": "float16",
       "vector_only_bytes": {
         "raw": 82944,
-        "gzip": 76867,
-        "zlib": 76855,
-        "brotli": 73397,
-        "zstd": 76603,
-        "lzma": 75348
+        "gzip": 76864,
+        "zlib": 76852,
+        "brotli": 73402,
+        "zstd": 76607,
+        "lzma": 75352
       },
       "bundle_bytes": {
-        "raw": 269568,
-        "gzip": 184523,
-        "zlib": 184511,
-        "brotli": 171727,
-        "zstd": 182129,
-        "lzma": 177044
+        "raw": 269576,
+        "gzip": 184483,
+        "zlib": 184471,
+        "brotli": 171715,
+        "zstd": 182076,
+        "lzma": 177036
       },
       "bytes_per_doc_raw": 1024.0,
-      "bytes_per_doc_gzip": 948.98,
-      "projected_gzip_kb_1k_docs": 926.73,
+      "bytes_per_doc_gzip": 948.94,
+      "projected_gzip_kb_1k_docs": 926.7,
       "projected_gzip_mb_10k_docs": 9.05,
       "compression_ratio_vs_768_fp32_raw": 3.24,
       "top5_recall_clustering": 0.9284,
       "top5_recall_search": 0.9235,
       "top5_ndcg_clustering": 0.9997,
       "spearman_rho_clustering": 0.9966,
-      "mae_cosine_clustering": 0.004126,
+      "mae_cosine_clustering": 0.004125,
       "max_abs_cosine_err_clustering": 0.01691,
-      "encode_ms": 9.728,
-      "decode_ms": 2.0,
-      "naive_scan_75_docs_ms": 0.0051
+      "encode_ms": 9.633,
+      "decode_ms": 1.942,
+      "naive_scan_75_docs_ms": 0.0047
     },
     {
       "dim": 512,
       "dtype": "int8",
       "vector_only_bytes": {
         "raw": 41796,
-        "gzip": 30584,
-        "zlib": 30572,
-        "brotli": 29448,
+        "gzip": 30585,
+        "zlib": 30573,
+        "brotli": 29455,
         "zstd": 30025,
         "lzma": 30024
       },
       "bundle_bytes": {
-        "raw": 187268,
-        "gzip": 93515,
-        "zlib": 93503,
-        "brotli": 85335,
-        "zstd": 91370,
-        "lzma": 88004
+        "raw": 187276,
+        "gzip": 93482,
+        "zlib": 93470,
+        "brotli": 85262,
+        "zstd": 91224,
+        "lzma": 87984
       },
       "bytes_per_doc_raw": 516.0,
-      "bytes_per_doc_gzip": 377.58,
-      "projected_gzip_kb_1k_docs": 368.73,
+      "bytes_per_doc_gzip": 377.59,
+      "projected_gzip_kb_1k_docs": 368.74,
       "projected_gzip_mb_10k_docs": 3.601,
       "compression_ratio_vs_768_fp32_raw": 8.14,
       "top5_recall_clustering": 0.9309,
       "top5_recall_search": 0.921,
       "top5_ndcg_clustering": 0.9997,
       "spearman_rho_clustering": 0.9964,
-      "mae_cosine_clustering": 0.004055,
+      "mae_cosine_clustering": 0.004062,
       "max_abs_cosine_err_clustering": 0.016627,
-      "encode_ms": 6.991,
-      "decode_ms": 1.745,
-      "naive_scan_75_docs_ms": 0.0051
+      "encode_ms": 6.877,
+      "decode_ms": 1.694,
+      "naive_scan_75_docs_ms": 0.0047
     },
     {
       "dim": 768,
       "dtype": "float32",
       "vector_only_bytes": {
         "raw": 248832,
-        "gzip": 231593,
-        "zlib": 231581,
-        "brotli": 228700,
-        "zstd": 231328,
-        "lzma": 230868
+        "gzip": 231589,
+        "zlib": 231577,
+        "brotli": 228687,
+        "zstd": 231323,
+        "lzma": 230856
       },
       "bundle_bytes": {
-        "raw": 601344,
-        "gzip": 493923,
-        "zlib": 493911,
-        "brotli": 482352,
-        "zstd": 492911,
-        "lzma": 488096
+        "raw": 601352,
+        "gzip": 493887,
+        "zlib": 493875,
+        "brotli": 482345,
+        "zstd": 492852,
+        "lzma": 487864
       },
       "bytes_per_doc_raw": 3072.0,
-      "bytes_per_doc_gzip": 2859.17,
-      "projected_gzip_kb_1k_docs": 2792.16,
+      "bytes_per_doc_gzip": 2859.12,
+      "projected_gzip_kb_1k_docs": 2792.11,
       "projected_gzip_mb_10k_docs": 27.267,
       "compression_ratio_vs_768_fp32_raw": 1.07,
       "top5_recall_clustering": 1.0,
@@ -363,32 +363,32 @@
       "spearman_rho_clustering": 1.0,
       "mae_cosine_clustering": 0.0,
       "max_abs_cosine_err_clustering": 0.0,
-      "encode_ms": 20.959,
-      "decode_ms": 2.966,
-      "naive_scan_75_docs_ms": 0.0056
+      "encode_ms": 20.868,
+      "decode_ms": 2.959,
+      "naive_scan_75_docs_ms": 0.0058
     },
     {
       "dim": 768,
       "dtype": "float16",
       "vector_only_bytes": {
         "raw": 124416,
-        "gzip": 115251,
-        "zlib": 115239,
-        "brotli": 109955,
+        "gzip": 115248,
+        "zlib": 115236,
+        "brotli": 109957,
         "zstd": 114931,
-        "lzma": 113020
+        "lzma": 113012
       },
       "bundle_bytes": {
-        "raw": 352512,
-        "gzip": 261230,
-        "zlib": 261218,
-        "brotli": 244875,
-        "zstd": 259017,
-        "lzma": 252304
+        "raw": 352520,
+        "gzip": 261207,
+        "zlib": 261195,
+        "brotli": 244856,
+        "zstd": 258968,
+        "lzma": 252260
       },
       "bytes_per_doc_raw": 1536.0,
-      "bytes_per_doc_gzip": 1422.85,
-      "projected_gzip_kb_1k_docs": 1389.5,
+      "bytes_per_doc_gzip": 1422.81,
+      "projected_gzip_kb_1k_docs": 1389.47,
       "projected_gzip_mb_10k_docs": 13.569,
       "compression_ratio_vs_768_fp32_raw": 2.16,
       "top5_recall_clustering": 1.0,
@@ -397,8 +397,8 @@
       "spearman_rho_clustering": 1.0,
       "mae_cosine_clustering": 3.8e-05,
       "max_abs_cosine_err_clustering": 0.000168,
-      "encode_ms": 12.359,
-      "decode_ms": 2.385,
+      "encode_ms": 12.211,
+      "decode_ms": 2.315,
       "naive_scan_75_docs_ms": 0.0059
     },
     {
@@ -406,34 +406,34 @@
       "dtype": "int8",
       "vector_only_bytes": {
         "raw": 62532,
-        "gzip": 45158,
-        "zlib": 45146,
+        "gzip": 45157,
+        "zlib": 45145,
         "brotli": 43420,
-        "zstd": 44056,
-        "lzma": 44116
+        "zstd": 44053,
+        "lzma": 44108
       },
       "bundle_bytes": {
-        "raw": 228740,
-        "gzip": 123179,
-        "zlib": 123167,
-        "brotli": 114146,
-        "zstd": 121108,
-        "lzma": 116916
+        "raw": 228748,
+        "gzip": 123139,
+        "zlib": 123127,
+        "brotli": 114109,
+        "zstd": 121081,
+        "lzma": 116900
       },
       "bytes_per_doc_raw": 772.0,
-      "bytes_per_doc_gzip": 557.51,
-      "projected_gzip_kb_1k_docs": 544.44,
+      "bytes_per_doc_gzip": 557.49,
+      "projected_gzip_kb_1k_docs": 544.43,
       "projected_gzip_mb_10k_docs": 5.317,
       "compression_ratio_vs_768_fp32_raw": 5.51,
       "top5_recall_clustering": 0.9852,
       "top5_recall_search": 0.9951,
       "top5_ndcg_clustering": 1.0,
       "spearman_rho_clustering": 0.9999,
-      "mae_cosine_clustering": 0.000593,
+      "mae_cosine_clustering": 0.000595,
       "max_abs_cosine_err_clustering": 0.002991,
-      "encode_ms": 8.033,
-      "decode_ms": 1.951,
-      "naive_scan_75_docs_ms": 0.0057
+      "encode_ms": 7.938,
+      "decode_ms": 1.914,
+      "naive_scan_75_docs_ms": 0.0056
     }
   ],
   "blobs_manifest": [
@@ -441,64 +441,64 @@
       "dim": 128,
       "dtype": "float16",
       "file": "blobs/vectors_128d_float16.bin.gz",
-      "gzip_bytes": 69355,
-      "raw_bytes": 145152
+      "gzip_bytes": 69323,
+      "raw_bytes": 145160
     },
     {
       "dim": 128,
       "dtype": "int8",
       "file": "blobs/vectors_128d_int8.bin.gz",
-      "gzip_bytes": 47830,
-      "raw_bytes": 125060
+      "gzip_bytes": 47792,
+      "raw_bytes": 125068
     },
     {
       "dim": 256,
       "dtype": "float16",
       "file": "blobs/vectors_256d_float16.bin.gz",
-      "gzip_bytes": 107703,
-      "raw_bytes": 186624
+      "gzip_bytes": 107668,
+      "raw_bytes": 186632
     },
     {
       "dim": 256,
       "dtype": "int8",
       "file": "blobs/vectors_256d_int8.bin.gz",
-      "gzip_bytes": 63474,
-      "raw_bytes": 145796
+      "gzip_bytes": 63438,
+      "raw_bytes": 145804
     },
     {
       "dim": 512,
       "dtype": "float16",
       "file": "blobs/vectors_512d_float16.bin.gz",
-      "gzip_bytes": 184523,
-      "raw_bytes": 269568
+      "gzip_bytes": 184483,
+      "raw_bytes": 269576
     },
     {
       "dim": 512,
       "dtype": "int8",
       "file": "blobs/vectors_512d_int8.bin.gz",
-      "gzip_bytes": 93515,
-      "raw_bytes": 187268
+      "gzip_bytes": 93482,
+      "raw_bytes": 187276
     },
     {
       "dim": 768,
       "dtype": "float16",
       "file": "blobs/vectors_768d_float16.bin.gz",
-      "gzip_bytes": 261230,
-      "raw_bytes": 352512
+      "gzip_bytes": 261207,
+      "raw_bytes": 352520
     },
     {
       "dim": 768,
       "dtype": "float32",
       "file": "blobs/vectors_768d_float32.bin.gz",
-      "gzip_bytes": 493923,
-      "raw_bytes": 601344
+      "gzip_bytes": 493887,
+      "raw_bytes": 601352
     },
     {
       "dim": 768,
       "dtype": "int8",
       "file": "blobs/vectors_768d_int8.bin.gz",
-      "gzip_bytes": 123179,
-      "raw_bytes": 228740
+      "gzip_bytes": 123139,
+      "raw_bytes": 228748
     }
   ]
 }

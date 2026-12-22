@@ -21,4 +21,4 @@
    - [[file:20200505093245-ansible.org][Ansible]] (similar: 0.85)
    - [[file:20200505112918-nginx.org][nginx]] (similar: 0.81)
    - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]] (similar: 0.81)
-   - [[file:20261222075409-antigravity_colab_gcp_workflow.org][Antigravity Web, Google Colab, and GCP GPU Workflow]] (similar: 0.79)
+   - [[file:20261222075409-antigravity_colab_gcp_workflow.org][Antigravity Web, Google Colab, and GCP GPU Workflow]] (similar: 0.80)

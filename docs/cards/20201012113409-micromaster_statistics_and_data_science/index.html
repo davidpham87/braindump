@@ -62,10 +62,12 @@
   
     
     
+      
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="indigo">
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -117,7 +119,33 @@
     </div>
     
       
+        <form class="md-header__option" data-md-component="palette">
+  
     
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
@@ -2081,10 +2109,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#delta-deltadelta-method" class="md-nav__link">
+  <a href="#delta-delta-method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Delta \Delta\Delta method
+        Delta \(\Delta\) method
       
     </span>
   </a>
@@ -3113,10 +3141,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#delta-deltadelta-method" class="md-nav__link">
+  <a href="#delta-delta-method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Delta \Delta\Delta method
+        Delta \(\Delta\) method
       
     </span>
   </a>
@@ -3242,779 +3270,503 @@
   <h1>Micromaster Statistics and Data Science</h1>
 
 <h3 id="partitions">Partitions<a class="headerlink" href="#partitions" title="Permanent link">&para;</a></h3>
-<p>Given <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span> elements, and <span class="arithmatex"><span class="MathJax_Preview">k_i \in \mathbb{N}, i=1, \dots, r</span><script type="math/tex">k_i \in \mathbb{N}, i=1, \dots, r</script></span> with <span class="arithmatex"><span class="MathJax_Preview">\sum_i k_i = n</span><script type="math/tex">\sum_i k_i = n</script></span>, the number
-of partition of the set into <span class="arithmatex"><span class="MathJax_Preview">r</span><script type="math/tex">r</script></span> disjoint subset with the <span class="arithmatex"><span class="MathJax_Preview">i^{th}</span><script type="math/tex">i^{th}</script></span> subset
-containing exactly <span class="arithmatex"><span class="MathJax_Preview">k_i</span><script type="math/tex">k_i</script></span> elements is equal to</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>Given <span class="arithmatex">\(n\)</span> elements, and <span class="arithmatex">\(k_i \in \mathbb{N}, i=1, \dots, r\)</span> with <span class="arithmatex">\(\sum_i k_i = n\)</span>, the number
+of partition of the set into <span class="arithmatex">\(r\)</span> disjoint subset with the <span class="arithmatex">\(i^{th}\)</span> subset
+containing exactly <span class="arithmatex">\(k_i\)</span> elements is equal to</p>
+<div class="arithmatex">\[
 \begin{aligned}
 \binom{n}{k_1 \cdots k_r} = \frac{n!}{k_1!\dots k_r!}.
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\binom{n}{k_1 \cdots k_r} = \frac{n!}{k_1!\dots k_r!}.
-\end{aligned}
-</script>
-</div>
+\]</div>
 <h3 id="transformation">Transformation<a class="headerlink" href="#transformation" title="Permanent link">&para;</a></h3>
-<p>Let <span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span> be a continuous r.v and <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> monotonoic when <span class="arithmatex"><span class="MathJax_Preview">f_X(x) &gt; 0</span><script type="math/tex">f_X(x) &gt; 0</script></span> then for
-<span class="arithmatex"><span class="MathJax_Preview">Y=g(X)</span><script type="math/tex">Y=g(X)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">f_y(y) = f_X(h(y))\vert \partial_yh(y)\vert</span><script type="math/tex">f_y(y) = f_X(h(y))\vert \partial_yh(y)\vert</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">h = g^{-1}</span><script type="math/tex">h = g^{-1}</script></span> where <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span>
-is monotonic. If <span class="arithmatex"><span class="MathJax_Preview">Z=X+Y</span><script type="math/tex">Z=X+Y</script></span> then <span class="arithmatex"><span class="MathJax_Preview">f_z(z) = \int f_X(x)f_Y(z-x) dz</span><script type="math/tex">f_z(z) = \int f_X(x)f_Y(z-x) dz</script></span>.</p>
+<p>Let <span class="arithmatex">\(X\)</span> be a continuous r.v and <span class="arithmatex">\(g\)</span> monotonoic when <span class="arithmatex">\(f_X(x) &gt; 0\)</span> then for
+<span class="arithmatex">\(Y=g(X)\)</span>, <span class="arithmatex">\(f_y(y) = f_X(h(y))\vert \partial_yh(y)\vert\)</span>, where <span class="arithmatex">\(h = g^{-1}\)</span> where <span class="arithmatex">\(g\)</span>
+is monotonic. If <span class="arithmatex">\(Z=X+Y\)</span> then <span class="arithmatex">\(f_z(z) = \int f_X(x)f_Y(z-x) dz\)</span>.</p>
 <h3 id="expectation">Expectation<a class="headerlink" href="#expectation" title="Permanent link">&para;</a></h3>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<div class="arithmatex">\[
 \begin{aligned}
 Eg(\vec X) &amp; = \sum_{\vec x} g(\vec x) p_{\vec X}(\vec x), \quad g: \mathbb{R}^n \to \mathbb{R} \\
 Eg(\vec X) &amp; = \int_{\mathbb{R}^n} g(\vec x) f_{\vec X}(\vec x) d\vec x
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-Eg(\vec X) &amp; = \sum_{\vec x} g(\vec x) p_{\vec X}(\vec x), \quad g: \mathbb{R}^n \to \mathbb{R} \\
-Eg(\vec X) &amp; = \int_{\mathbb{R}^n} g(\vec x) f_{\vec X}(\vec x) d\vec x
-\end{aligned}
-</script>
-</div>
+\]</div>
 <h3 id="dependence">Dependence<a class="headerlink" href="#dependence" title="Permanent link">&para;</a></h3>
-<p><span class="arithmatex"><span class="MathJax_Preview">Cov(X,Y)</span><script type="math/tex">Cov(X,Y)</script></span> is bilinear, and <span class="arithmatex"><span class="MathJax_Preview">Cov(X,Y) = E[(X-\mu)(Y-\nu)] = EXY -
-EXEY</span><script type="math/tex">Cov(X,Y) = E[(X-\mu)(Y-\nu)] = EXY -
-EXEY</script></span>. <span class="arithmatex"><span class="MathJax_Preview">\rho_{X,Y}=Cov(x,y)/\sigma_x\sigma_y</span><script type="math/tex">\rho_{X,Y}=Cov(x,y)/\sigma_x\sigma_y</script></span> The total variance is
-<span class="arithmatex"><span class="MathJax_Preview">Var(Y) = E[Var(Y\vert X)] + Var(E[Y\vert X])</span><script type="math/tex">Var(Y) = E[Var(Y\vert X)] + Var(E[Y\vert X])</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">N</span><script type="math/tex">N</script></span> random,
-<span class="arithmatex"><span class="MathJax_Preview">X_1, \dots, X_N</span><script type="math/tex">X_1, \dots, X_N</script></span> are iid, then</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p><span class="arithmatex">\(Cov(X,Y)\)</span> is bilinear, and <span class="arithmatex">\(Cov(X,Y) = E[(X-\mu)(Y-\nu)] = EXY -
+EXEY\)</span>. <span class="arithmatex">\(\rho_{X,Y}=Cov(x,y)/\sigma_x\sigma_y\)</span> The total variance is
+<span class="arithmatex">\(Var(Y) = E[Var(Y\vert X)] + Var(E[Y\vert X])\)</span>. If <span class="arithmatex">\(N\)</span> random,
+<span class="arithmatex">\(X_1, \dots, X_N\)</span> are iid, then</p>
+<div class="arithmatex">\[
 \begin{aligned}
 EY &amp; = EN \cdot EX \\
 Var(Y) &amp; = EN \cdot Var(X) + (EX)^2 Var(N)
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-EY &amp; = EN \cdot EX \\
-Var(Y) &amp; = EN \cdot Var(X) + (EX)^2 Var(N)
-\end{aligned}
-</script>
-</div>
-<p>Iterated expectetation <span class="arithmatex"><span class="MathJax_Preview">E[E[X \vert Y] = E[X]</span><script type="math/tex">E[E[X \vert Y] = E[X]</script></span>. <span class="arithmatex"><span class="MathJax_Preview">E[X\vert Y]</span><script type="math/tex">E[X\vert Y]</script></span> is the rv that
-take value <span class="arithmatex"><span class="MathJax_Preview">E[X \vert Y = y]</span><script type="math/tex">E[X \vert Y = y]</script></span> whenever <span class="arithmatex"><span class="MathJax_Preview">Y=y</span><script type="math/tex">Y=y</script></span>.</p>
+\]</div>
+<p>Iterated expectetation <span class="arithmatex">\(E[E[X \vert Y] = E[X]\)</span>. <span class="arithmatex">\(E[X\vert Y]\)</span> is the rv that
+take value <span class="arithmatex">\(E[X \vert Y = y]\)</span> whenever <span class="arithmatex">\(Y=y\)</span>.</p>
 <h3 id="conditional-pmf">Conditional PMF<a class="headerlink" href="#conditional-pmf" title="Permanent link">&para;</a></h3>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<div class="arithmatex">\[
 \begin{aligned}
 p_{X\vert Y}(x \vert y) &amp; = \frac{p_{X,Y}(x,y)}{p_Y(y)} \\
 f_{X\vert Y}(x \vert y) &amp; = \frac{f_{X,Y}{X,Y}(x,y)}{f_Y(y)}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-p_{X\vert Y}(x \vert y) &amp; = \frac{p_{X,Y}(x,y)}{p_Y(y)} \\
-f_{X\vert Y}(x \vert y) &amp; = \frac{f_{X,Y}{X,Y}(x,y)}{f_Y(y)}
-\end{aligned}
-</script>
-</div>
+\]</div>
 <h3 id="markov-chain">Markov-chain<a class="headerlink" href="#markov-chain" title="Permanent link">&para;</a></h3>
 <p><em>recurrent</em> (come back), <em>transient</em> (never come back),
 GCD of number of steps for returning is $ &gt;1 $, otherwise <em>aperiodic</em>.
-<em>Transition matrix</em> <span class="arithmatex"><span class="MathJax_Preview">Q^1</span><script type="math/tex">Q^1</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">q_{ij} = P(X_{n+1}=i\vert X_n =
-i)</span><script type="math/tex">q_{ij} = P(X_{n+1}=i\vert X_n =
-i)</script></span>. <span class="arithmatex"><span class="MathJax_Preview">Q^m</span><script type="math/tex">Q^m</script></span> gives the probability for <span class="arithmatex"><span class="MathJax_Preview">m</span><script type="math/tex">m</script></span> steps. If <span class="arithmatex"><span class="MathJax_Preview">X_0 \sim \vec p</span><script type="math/tex">X_0 \sim \vec p</script></span>, then
-<span class="arithmatex"><span class="MathJax_Preview">X_n \sim \vec{p} Q^n</span><script type="math/tex">X_n \sim \vec{p} Q^n</script></span>. <em>Stationary</em> is <span class="arithmatex"><span class="MathJax_Preview">\vec sQ =  \vec s</span><script type="math/tex">\vec sQ =  \vec s</script></span>.</p>
+<em>Transition matrix</em> <span class="arithmatex">\(Q^1\)</span>, where <span class="arithmatex">\(q_{ij} = P(X_{n+1}=i\vert X_n =
+i)\)</span>. <span class="arithmatex">\(Q^m\)</span> gives the probability for <span class="arithmatex">\(m\)</span> steps. If <span class="arithmatex">\(X_0 \sim \vec p\)</span>, then
+<span class="arithmatex">\(X_n \sim \vec{p} Q^n\)</span>. <em>Stationary</em> is <span class="arithmatex">\(\vec sQ =  \vec s\)</span>.</p>
 <h3 id="inequalities">Inequalities<a class="headerlink" href="#inequalities" title="Permanent link">&para;</a></h3>
 <ol>
-<li><span class="arithmatex"><span class="MathJax_Preview">\vert EXY \vert^2 \leq EX^2 EY^2</span><script type="math/tex">\vert EXY \vert^2 \leq EX^2 EY^2</script></span> (Cauchy-Schwarz)</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">P(X \geq a) \leq E\vert X \vert / a</span><script type="math/tex">P(X \geq a) \leq E\vert X \vert / a</script></span>, <span class="arithmatex"><span class="MathJax_Preview">a&gt; 0</span><script type="math/tex">a&gt; 0</script></span>. (Markov)</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">P(\vert X-\mu \vert \geq a) \leq \sigma^2/a^2</span><script type="math/tex">P(\vert X-\mu \vert \geq a) \leq \sigma^2/a^2</script></span>. (Chebyshev)</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">g(EX) \leq Eg(X)</span><script type="math/tex">g(EX) \leq Eg(X)</script></span> if <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> convex, reverse if <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> concave. (Jensen)</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">P(\vert X-\mu \vert \geq \epsilon) \leq 2exp(-2n\epsilon^2/(b-a)^2)</span><script type="math/tex">P(\vert X-\mu \vert \geq \epsilon) \leq 2exp(-2n\epsilon^2/(b-a)^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">X
-    \in [a,b]</span><script type="math/tex">X
-    \in [a,b]</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\forall \epsilon &gt;0</span><script type="math/tex">\forall \epsilon &gt;0</script></span>. Replace with <span class="arithmatex"><span class="MathJax_Preview">\epsilon = c/\sqrt(n)</span><script type="math/tex">\epsilon = c/\sqrt(n)</script></span> (Hoeffding).</li>
+<li><span class="arithmatex">\(\vert EXY \vert^2 \leq EX^2 EY^2\)</span> (Cauchy-Schwarz)</li>
+<li><span class="arithmatex">\(P(X \geq a) \leq E\vert X \vert / a\)</span>, <span class="arithmatex">\(a&gt; 0\)</span>. (Markov)</li>
+<li><span class="arithmatex">\(P(\vert X-\mu \vert \geq a) \leq \sigma^2/a^2\)</span>. (Chebyshev)</li>
+<li><span class="arithmatex">\(g(EX) \leq Eg(X)\)</span> if <span class="arithmatex">\(g\)</span> convex, reverse if <span class="arithmatex">\(g\)</span> concave. (Jensen)</li>
+<li><span class="arithmatex">\(P(\vert X-\mu \vert \geq \epsilon) \leq 2exp(-2n\epsilon^2/(b-a)^2)\)</span>, <span class="arithmatex">\(X
+    \in [a,b]\)</span>, <span class="arithmatex">\(\forall \epsilon &gt;0\)</span>. Replace with <span class="arithmatex">\(\epsilon = c/\sqrt(n)\)</span> (Hoeffding).</li>
 </ol>
 <h3 id="convergence">Convergence<a class="headerlink" href="#convergence" title="Permanent link">&para;</a></h3>
-<p><span class="arithmatex"><span class="MathJax_Preview">(Y_n)_{n=1}^\infty \to Y</span><script type="math/tex">(Y_n)_{n=1}^\infty \to Y</script></span> in probability if
-<span class="arithmatex"><span class="MathJax_Preview">P(\vert Y_n - Y \vert &lt; \epsilon) \to 1</span><script type="math/tex">P(\vert Y_n - Y \vert &lt; \epsilon) \to 1</script></span>, <span class="arithmatex"><span class="MathJax_Preview">n \to \infty</span><script type="math/tex">n \to \infty</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">\forall \epsilon &gt; 0</span><script type="math/tex">\forall \epsilon &gt; 0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y</span><script type="math/tex">Y</script></span> a rv. If <span class="arithmatex"><span class="MathJax_Preview">X_n \to a</span><script type="math/tex">X_n \to a</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y_n \to b</span><script type="math/tex">Y_n \to b</script></span>
-in prob. (constants), then <span class="arithmatex"><span class="MathJax_Preview">X_n+Y_n \to a+b</span><script type="math/tex">X_n+Y_n \to a+b</script></span>, if <span class="arithmatex"><span class="MathJax_Preview">g\in C^0(\mathbb{R})</span><script type="math/tex">g\in C^0(\mathbb{R})</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">g(X_n) \to g(a)</span><script type="math/tex">g(X_n) \to g(a)</script></span>. <span class="arithmatex"><span class="MathJax_Preview">EX_n</span><script type="math/tex">EX_n</script></span> does not always converge to <span class="arithmatex"><span class="MathJax_Preview">a</span><script type="math/tex">a</script></span>.</p>
-<p>WLLN. <span class="arithmatex"><span class="MathJax_Preview">(X_i)_{i=1}^\infty</span><script type="math/tex">(X_i)_{i=1}^\infty</script></span> i.i.d, <span class="arithmatex"><span class="MathJax_Preview">EX_i = \mu</span><script type="math/tex">EX_i = \mu</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">X \in L^2(\mathbb{R})</span><script type="math/tex">X \in L^2(\mathbb{R})</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\forall \epsilon &gt; 0</span><script type="math/tex">\forall \epsilon &gt; 0</script></span></p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p><span class="arithmatex">\((Y_n)_{n=1}^\infty \to Y\)</span> in probability if
+<span class="arithmatex">\(P(\vert Y_n - Y \vert &lt; \epsilon) \to 1\)</span>, <span class="arithmatex">\(n \to \infty\)</span>,
+<span class="arithmatex">\(\forall \epsilon &gt; 0\)</span>, <span class="arithmatex">\(Y\)</span> a rv. If <span class="arithmatex">\(X_n \to a\)</span>, <span class="arithmatex">\(Y_n \to b\)</span>
+in prob. (constants), then <span class="arithmatex">\(X_n+Y_n \to a+b\)</span>, if <span class="arithmatex">\(g\in C^0(\mathbb{R})\)</span>,
+<span class="arithmatex">\(g(X_n) \to g(a)\)</span>. <span class="arithmatex">\(EX_n\)</span> does not always converge to <span class="arithmatex">\(a\)</span>.</p>
+<p>WLLN. <span class="arithmatex">\((X_i)_{i=1}^\infty\)</span> i.i.d, <span class="arithmatex">\(EX_i = \mu\)</span>,
+<span class="arithmatex">\(X \in L^2(\mathbb{R})\)</span>, then <span class="arithmatex">\(\forall \epsilon &gt; 0\)</span></p>
+<div class="arithmatex">\[
 \begin{aligned}
 \lim_{n\to\infty} P(\vert \bar X_n - \mu \vert &lt; \epsilon) = 1
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\lim_{n\to\infty} P(\vert \bar X_n - \mu \vert &lt; \epsilon) = 1
-\end{aligned}
-</script>
-</div>
-<p>CLT. Same assumptions as wlln. Then <span class="arithmatex"><span class="MathJax_Preview">Var(X_i) = \sigma^2</span><script type="math/tex">Var(X_i) = \sigma^2</script></span>, and
-<span class="arithmatex"><span class="MathJax_Preview">Z_n = \sum_{i=1}^n (X_i-\mu)/(\sigma\sqrt n)</span><script type="math/tex">Z_n = \sum_{i=1}^n (X_i-\mu)/(\sigma\sqrt n)</script></span>, then</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>CLT. Same assumptions as wlln. Then <span class="arithmatex">\(Var(X_i) = \sigma^2\)</span>, and
+<span class="arithmatex">\(Z_n = \sum_{i=1}^n (X_i-\mu)/(\sigma\sqrt n)\)</span>, then</p>
+<div class="arithmatex">\[
 \begin{aligned}
 \lim_{n\to\infty} F_{Z_n}(z)\to F_z(z), \quad Z \sim \mathcal{N}(0, 1).
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\lim_{n\to\infty} F_{Z_n}(z)\to F_z(z), \quad Z \sim \mathcal{N}(0, 1).
-\end{aligned}
-</script>
-</div>
+\]</div>
 <p>De Moivre-Laplace Approximation to Binomial</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<div class="arithmatex">\[
 \begin{aligned}
 P(X=i) = P\Big(i-\frac{1}{2} \leq X \leq i + \frac{1}{2}\Big)
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-P(X=i) = P\Big(i-\frac{1}{2} \leq X \leq i + \frac{1}{2}\Big)
-\end{aligned}
-</script>
-</div>
-<p>using CLT to approximate the PMF of <span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span>.</p>
-<p>Almost surely <span class="arithmatex"><span class="MathJax_Preview">T_n \to T</span><script type="math/tex">T_n \to T</script></span> <em>a.s</em> if <span class="arithmatex"><span class="MathJax_Preview">P(\{\omega: T_n(\omega) \to T(w), n \to \infty\}) = 1</span><script type="math/tex">P(\{\omega: T_n(\omega) \to T(w), n \to \infty\}) = 1</script></span>.</p>
-<p>Convergence in distribution: <span class="arithmatex"><span class="MathJax_Preview">T_n \to T</span><script type="math/tex">T_n \to T</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, if <span class="arithmatex"><span class="MathJax_Preview">F_{T_n}(z) \to
-F_T(z)</span><script type="math/tex">F_{T_n}(z) \to
-F_T(z)</script></span> for all <span class="arithmatex"><span class="MathJax_Preview">z</span><script type="math/tex">z</script></span> that are continuous, equivalently <span class="arithmatex"><span class="MathJax_Preview">E[f(T_n)] \to E[f(T)]</span><script type="math/tex">E[f(T_n)] \to E[f(T)]</script></span>
-for all continuous bounded function <span class="arithmatex"><span class="MathJax_Preview">f</span><script type="math/tex">f</script></span>.</p>
-<p>Properties: <span class="arithmatex"><span class="MathJax_Preview">(T_n)_{n\geq 1}</span><script type="math/tex">(T_n)_{n\geq 1}</script></span> converge <span class="arithmatex"><span class="MathJax_Preview">a.s</span><script type="math/tex">a.s</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\Rightarrow</span><script type="math/tex">\Rightarrow</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>, and limit
-are equal a.s. Convergence in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span> implies convergence in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Convergence in
+\]</div>
+<p>using CLT to approximate the PMF of <span class="arithmatex">\(X\)</span>.</p>
+<p>Almost surely <span class="arithmatex">\(T_n \to T\)</span> <em>a.s</em> if <span class="arithmatex">\(P(\{\omega: T_n(\omega) \to T(w), n \to \infty\}) = 1\)</span>.</p>
+<p>Convergence in distribution: <span class="arithmatex">\(T_n \to T\)</span> in <span class="arithmatex">\((d)\)</span>, if <span class="arithmatex">\(F_{T_n}(z) \to
+F_T(z)\)</span> for all <span class="arithmatex">\(z\)</span> that are continuous, equivalently <span class="arithmatex">\(E[f(T_n)] \to E[f(T)]\)</span>
+for all continuous bounded function <span class="arithmatex">\(f\)</span>.</p>
+<p>Properties: <span class="arithmatex">\((T_n)_{n\geq 1}\)</span> converge <span class="arithmatex">\(a.s\)</span>, <span class="arithmatex">\(\Rightarrow\)</span> in <span class="arithmatex">\(P\)</span>, and limit
+are equal a.s. Convergence in <span class="arithmatex">\(P\)</span> implies convergence in <span class="arithmatex">\((d)\)</span>. Convergence in
 distribution implies convergence of probability if the limit has a density.</p>
 <p>Linear and multiplication and division holds in the limit for a.s. conv and
-prob. conv. (division, denominator is not 0). <em>Slutsky</em>: if <span class="arithmatex"><span class="MathJax_Preview">T_n \to T</span><script type="math/tex">T_n \to T</script></span> in
-<span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">U_n \to u</span><script type="math/tex">U_n \to u</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">u</span><script type="math/tex">u</script></span> constant, then <span class="arithmatex"><span class="MathJax_Preview">T_n + U_n \to T + u</span><script type="math/tex">T_n + U_n \to T + u</script></span> in
-<span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T_nU_n \to Tu</span><script type="math/tex">T_nU_n \to Tu</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">u\neq0</span><script type="math/tex">u\neq0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T_n/U_n \to T/u</span><script type="math/tex">T_n/U_n \to T/u</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>.</p>
-<p>Continuous mapping theorem: for all type of convergence, <span class="arithmatex"><span class="MathJax_Preview">T_n \to T \Rightarrow
-f(T_n) \to f(T)</span><script type="math/tex">T_n \to T \Rightarrow
-f(T_n) \to f(T)</script></span>, when <span class="arithmatex"><span class="MathJax_Preview">f \in C^0(\mathbb{R})</span><script type="math/tex">f \in C^0(\mathbb{R})</script></span>.</p>
+prob. conv. (division, denominator is not 0). <em>Slutsky</em>: if <span class="arithmatex">\(T_n \to T\)</span> in
+<span class="arithmatex">\((d)\)</span>, and <span class="arithmatex">\(U_n \to u\)</span> in <span class="arithmatex">\(P\)</span>, and <span class="arithmatex">\(u\)</span> constant, then <span class="arithmatex">\(T_n + U_n \to T + u\)</span> in
+<span class="arithmatex">\((d)\)</span>, <span class="arithmatex">\(T_nU_n \to Tu\)</span> in <span class="arithmatex">\((d)\)</span>, and <span class="arithmatex">\(u\neq0\)</span>, <span class="arithmatex">\(T_n/U_n \to T/u\)</span> in <span class="arithmatex">\((d)\)</span>.</p>
+<p>Continuous mapping theorem: for all type of convergence, <span class="arithmatex">\(T_n \to T \Rightarrow
+f(T_n) \to f(T)\)</span>, when <span class="arithmatex">\(f \in C^0(\mathbb{R})\)</span>.</p>
 <h3 id="laws">Laws<a class="headerlink" href="#laws" title="Permanent link">&para;</a></h3>
-<p>Bernouilli: <span class="arithmatex"><span class="MathJax_Preview">p(k)=\binom{n}{k} p^k (1-p)^{n-k}</span><script type="math/tex">p(k)=\binom{n}{k} p^k (1-p)^{n-k}</script></span>, <span class="arithmatex"><span class="MathJax_Preview">EX=p</span><script type="math/tex">EX=p</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Var(X)=np(1-p)</span><script type="math/tex">Var(X)=np(1-p)</script></span>.</p>
-<p>Geometric: <span class="arithmatex"><span class="MathJax_Preview">p(k) = (1-p)^{k-1}p</span><script type="math/tex">p(k) = (1-p)^{k-1}p</script></span>, <span class="arithmatex"><span class="MathJax_Preview">EX = p^{-1}</span><script type="math/tex">EX = p^{-1}</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Var(X)= (1-p)/p^2</span><script type="math/tex">Var(X)= (1-p)/p^2</script></span>.  Let <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>
-be a given a time and let <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span> be the first time of success after <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>. Then
-<span class="arithmatex"><span class="MathJax_Preview">T-n</span><script type="math/tex">T-n</script></span> follows a geometric distribution with parameter <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span> and
-<span class="arithmatex"><span class="MathJax_Preview">T - n \perp X_1, \dots,X_n</span><script type="math/tex">T - n \perp X_1, \dots,X_n</script></span>. Let <span class="arithmatex"><span class="MathJax_Preview">Y_k = \sum_i=1^k T_k</span><script type="math/tex">Y_k = \sum_i=1^k T_k</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">EY_k=k/p</span><script type="math/tex">EY_k=k/p</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">Var(Y_k)=kp/(1-p)^2</span><script type="math/tex">Var(Y_k)=kp/(1-p)^2</script></span>. PMF is Pascal PMF of order <span class="arithmatex"><span class="MathJax_Preview">k</span><script type="math/tex">k</script></span></p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>Bernouilli: <span class="arithmatex">\(p(k)=\binom{n}{k} p^k (1-p)^{n-k}\)</span>, <span class="arithmatex">\(EX=p\)</span>, <span class="arithmatex">\(Var(X)=np(1-p)\)</span>.</p>
+<p>Geometric: <span class="arithmatex">\(p(k) = (1-p)^{k-1}p\)</span>, <span class="arithmatex">\(EX = p^{-1}\)</span>, <span class="arithmatex">\(Var(X)= (1-p)/p^2\)</span>.  Let <span class="arithmatex">\(n\)</span>
+be a given a time and let <span class="arithmatex">\(T\)</span> be the first time of success after <span class="arithmatex">\(n\)</span>. Then
+<span class="arithmatex">\(T-n\)</span> follows a geometric distribution with parameter <span class="arithmatex">\(p\)</span> and
+<span class="arithmatex">\(T - n \perp X_1, \dots,X_n\)</span>. Let <span class="arithmatex">\(Y_k = \sum_i=1^k T_k\)</span>, then <span class="arithmatex">\(EY_k=k/p\)</span>,
+<span class="arithmatex">\(Var(Y_k)=kp/(1-p)^2\)</span>. PMF is Pascal PMF of order <span class="arithmatex">\(k\)</span></p>
+<div class="arithmatex">\[
 \begin{aligned}
 p_{Y_k}(t) = \binom{t-1}{k-1}p^k (1-p)^{t-k}, \quad t=k,k+1, \dots
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-p_{Y_k}(t) = \binom{t-1}{k-1}p^k (1-p)^{t-k}, \quad t=k,k+1, \dots
-\end{aligned}
-</script>
-</div>
-<p>Poisson: <span class="arithmatex"><span class="MathJax_Preview">p(k) = e^{-\lambda} \lambda^k/k!</span><script type="math/tex">p(k) = e^{-\lambda} \lambda^k/k!</script></span>, <span class="arithmatex"><span class="MathJax_Preview">k=0,1,\dots</span><script type="math/tex">k=0,1,\dots</script></span>. <span class="arithmatex"><span class="MathJax_Preview">EX=\lambda</span><script type="math/tex">EX=\lambda</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">Var(X)=\lambda</span><script type="math/tex">Var(X)=\lambda</script></span>. For a fixed lambda, binomial law converge to poisson with
-<span class="arithmatex"><span class="MathJax_Preview">p=\lambda/n</span><script type="math/tex">p=\lambda/n</script></span>. So poisson is a good approx if <span class="arithmatex"><span class="MathJax_Preview">\lambda = np</span><script type="math/tex">\lambda = np</script></span>, <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span> large and <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>
+\]</div>
+<p>Poisson: <span class="arithmatex">\(p(k) = e^{-\lambda} \lambda^k/k!\)</span>, <span class="arithmatex">\(k=0,1,\dots\)</span>. <span class="arithmatex">\(EX=\lambda\)</span>,
+<span class="arithmatex">\(Var(X)=\lambda\)</span>. For a fixed lambda, binomial law converge to poisson with
+<span class="arithmatex">\(p=\lambda/n\)</span>. So poisson is a good approx if <span class="arithmatex">\(\lambda = np\)</span>, <span class="arithmatex">\(n\)</span> large and <span class="arithmatex">\(p\)</span>
 really small.</p>
-<p>Poisson process <span class="arithmatex"><span class="MathJax_Preview">P(k, \tau)</span><script type="math/tex">P(k, \tau)</script></span> (<span class="arithmatex"><span class="MathJax_Preview">k</span><script type="math/tex">k</script></span> arrivals, intervals length <span class="arithmatex"><span class="MathJax_Preview">\tau</span><script type="math/tex">\tau</script></span>):
+<p>Poisson process <span class="arithmatex">\(P(k, \tau)\)</span> (<span class="arithmatex">\(k\)</span> arrivals, intervals length <span class="arithmatex">\(\tau\)</span>):
 time-homogeneity, independence, small interval probabilities (probabilities are
-<span class="arithmatex"><span class="MathJax_Preview">O(\tau)</span><script type="math/tex">O(\tau)</script></span>.</p>
-<p>Exponential: <span class="arithmatex"><span class="MathJax_Preview">f(t) = \lambda \exp(-\lambda t)</span><script type="math/tex">f(t) = \lambda \exp(-\lambda t)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">EX = 1/\lambda</span><script type="math/tex">EX = 1/\lambda</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">Var(X)=1/\lambda^2</span><script type="math/tex">Var(X)=1/\lambda^2</script></span>.</p>
+<span class="arithmatex">\(O(\tau)\)</span>.</p>
+<p>Exponential: <span class="arithmatex">\(f(t) = \lambda \exp(-\lambda t)\)</span>, <span class="arithmatex">\(EX = 1/\lambda\)</span>,
+<span class="arithmatex">\(Var(X)=1/\lambda^2\)</span>.</p>
 <p>Poisson is indpendent of paste, waiting time is exponential and indpendent of
-past. <span class="arithmatex"><span class="MathJax_Preview">k^{th}</span><script type="math/tex">k^{th}</script></span> arrival time is described as the sum of each arrival time and
-has <span class="arithmatex"><span class="MathJax_Preview">EY_k=k/\lambda</span><script type="math/tex">EY_k=k/\lambda</script></span> and <span class="arithmatex"><span class="MathJax_Preview">Var(Y_k) = k/\lambda^2</span><script type="math/tex">Var(Y_k) = k/\lambda^2</script></span>. PDF is
-<span class="arithmatex"><span class="MathJax_Preview">f(y) = \lambda^k y^{k-1} e^{-\lambda y}/(k-1)!</span><script type="math/tex">f(y) = \lambda^k y^{k-1} e^{-\lambda y}/(k-1)!</script></span>.</p>
+past. <span class="arithmatex">\(k^{th}\)</span> arrival time is described as the sum of each arrival time and
+has <span class="arithmatex">\(EY_k=k/\lambda\)</span> and <span class="arithmatex">\(Var(Y_k) = k/\lambda^2\)</span>. PDF is
+<span class="arithmatex">\(f(y) = \lambda^k y^{k-1} e^{-\lambda y}/(k-1)!\)</span>.</p>
 <h3 id="sum-of-rv">Sum of RV<a class="headerlink" href="#sum-of-rv" title="Permanent link">&para;</a></h3>
-<p>If <span class="arithmatex"><span class="MathJax_Preview">Y = X_1 + \dots + X_N</span><script type="math/tex">Y = X_1 + \dots + X_N</script></span>, then</p>
+<p>If <span class="arithmatex">\(Y = X_1 + \dots + X_N\)</span>, then</p>
 <ol>
-<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Ber(p)</span><script type="math/tex">X_i \sim Ber(p)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Bin(m, q)</span><script type="math/tex">N \sim Bin(m, q)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Bin(m, pq)</span><script type="math/tex">Y\sim Bin(m, pq)</script></span>.</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Ber(p)</span><script type="math/tex">X_i \sim Ber(p)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Poi(\lambda)</span><script type="math/tex">N \sim Poi(\lambda)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Poi(\lambda p)</span><script type="math/tex">Y\sim Poi(\lambda p)</script></span>.</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Geom(p)</span><script type="math/tex">X_i \sim Geom(p)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Geom(q)</span><script type="math/tex">N \sim Geom(q)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Geom(pq)</span><script type="math/tex">Y\sim Geom(pq)</script></span>.</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">X_i \sim Exp(\lambda)</span><script type="math/tex">X_i \sim Exp(\lambda)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">N \sim Geom(q)</span><script type="math/tex">N \sim Geom(q)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">Y\sim Exp(\lambda q)</span><script type="math/tex">Y\sim Exp(\lambda q)</script></span>.</li>
+<li><span class="arithmatex">\(X_i \sim Ber(p)\)</span>, <span class="arithmatex">\(N \sim Bin(m, q)\)</span>, <span class="arithmatex">\(Y\sim Bin(m, pq)\)</span>.</li>
+<li><span class="arithmatex">\(X_i \sim Ber(p)\)</span>, <span class="arithmatex">\(N \sim Poi(\lambda)\)</span>, <span class="arithmatex">\(Y\sim Poi(\lambda p)\)</span>.</li>
+<li><span class="arithmatex">\(X_i \sim Geom(p)\)</span>, <span class="arithmatex">\(N \sim Geom(q)\)</span>, <span class="arithmatex">\(Y\sim Geom(pq)\)</span>.</li>
+<li><span class="arithmatex">\(X_i \sim Exp(\lambda)\)</span>, <span class="arithmatex">\(N \sim Geom(q)\)</span>, <span class="arithmatex">\(Y\sim Exp(\lambda q)\)</span>.</li>
 </ol>
 <p>When two process are poissons, the distribution of the combination of both
-event is a poisson where rates are added (<span class="arithmatex"><span class="MathJax_Preview">\lambda = \sum_i r_i</span><script type="math/tex">\lambda = \sum_i r_i</script></span>).. Expectation
+event is a poisson where rates are added (<span class="arithmatex">\(\lambda = \sum_i r_i\)</span>).. Expectation
 time between two events is twice the mean. Each event in a component has a
-probability <span class="arithmatex"><span class="MathJax_Preview">r_i/\lambda</span><script type="math/tex">r_i/\lambda</script></span>.</p>
+probability <span class="arithmatex">\(r_i/\lambda\)</span>.</p>
 <h3 id="bayesian-inference">Bayesian Inference<a class="headerlink" href="#bayesian-inference" title="Permanent link">&para;</a></h3>
 <p>Maximum a posteriori prob. (MAP), Least mean
 squares (LMS), Linear least mean squares (OLS). Bayesian inference:</p>
 <ol>
-<li>start with a prior <span class="arithmatex"><span class="MathJax_Preview">f_\Theta</span><script type="math/tex">f_\Theta</script></span> of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>.</li>
-<li>have a model <span class="arithmatex"><span class="MathJax_Preview">f_{X\vert \Theta}</span><script type="math/tex">f_{X\vert \Theta}</script></span> of the observation <span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span>.</li>
-<li>Update <span class="arithmatex"><span class="MathJax_Preview">p_{\Theta\vert x}</span><script type="math/tex">p_{\Theta\vert x}</script></span> using Baye's rule.</li>
+<li>start with a prior <span class="arithmatex">\(f_\Theta\)</span> of <span class="arithmatex">\(\Theta\)</span>.</li>
+<li>have a model <span class="arithmatex">\(f_{X\vert \Theta}\)</span> of the observation <span class="arithmatex">\(X\)</span>.</li>
+<li>Update <span class="arithmatex">\(p_{\Theta\vert x}\)</span> using Baye's rule.</li>
 </ol>
 <p>Update rule (adapt for discrete laws).</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<div class="arithmatex">\[
 \begin{aligned}
 f_{\Theta \vert X}(\theta \vert x) =
 \frac{f_\Theta(\theta) f_{X \vert \Theta}(x \vert \theta)}
 {\int f_\Theta(\eta) f_{X \vert \Theta}(x \vert \eta) d\eta}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-f_{\Theta \vert X}(\theta \vert x) =
-\frac{f_\Theta(\theta) f_{X \vert \Theta}(x \vert \theta)}
-{\int f_\Theta(\eta) f_{X \vert \Theta}(x \vert \eta) d\eta}
-\end{aligned}
-</script>
-</div>
-<p><strong>MAP</strong> (<em>maximum a posteriori</em>): <span class="arithmatex"><span class="MathJax_Preview">\hat\theta = \textrm{argmax}_\theta f_\Theta(\theta)f_{X\vert \Theta}(x\vert
-\theta)</span><script type="math/tex">\hat\theta = \textrm{argmax}_\theta f_\Theta(\theta)f_{X\vert \Theta}(x\vert
-\theta)</script></span> (<span class="arithmatex"><span class="MathJax_Preview">\hat\theta</span><script type="math/tex">\hat\theta</script></span> maximizes the posterior). If <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> is discrete, the
+\]</div>
+<p><strong>MAP</strong> (<em>maximum a posteriori</em>): <span class="arithmatex">\(\hat\theta = \textrm{argmax}_\theta f_\Theta(\theta)f_{X\vert \Theta}(x\vert
+\theta)\)</span> (<span class="arithmatex">\(\hat\theta\)</span> maximizes the posterior). If <span class="arithmatex">\(\Theta\)</span> is discrete, the
 MAP minimizes (over all decision rules) the prob. of selecting an incorrect
 hypothesis. Estimator is a function of the data.  Conditional Expectation (LMS)
-sets the <span class="arithmatex"><span class="MathJax_Preview">\hat \theta = E[\Theta \vert X = x]</span><script type="math/tex">\hat \theta = E[\Theta \vert X = x]</script></span>. Hypothesis testing: MAP rules
+sets the <span class="arithmatex">\(\hat \theta = E[\Theta \vert X = x]\)</span>. Hypothesis testing: MAP rules
 selects hypothesis which has the largest a posteriori distribution. The MAP
 rule minimizes the probability of selecting an incorrect hypothesis for any
 observation value x, as well as the probability of error over all decision
 rules.</p>
-<p>Estimators: <span class="arithmatex"><span class="MathJax_Preview">\hat\theta = E\Theta</span><script type="math/tex">\hat\theta = E\Theta</script></span> minimizes the equation <span class="arithmatex"><span class="MathJax_Preview">E(\Theta-\theta)^2</span><script type="math/tex">E(\Theta-\theta)^2</script></span>
-(idem for <span class="arithmatex"><span class="MathJax_Preview">E[\,\cdot\, \vert X = x]</span><script type="math/tex">E[\,\cdot\, \vert X = x]</script></span>). The <strong>bayes estimator</strong> <span class="arithmatex"><span class="MathJax_Preview">\hat g(X) = E[\Theta \vert X]</span><script type="math/tex">\hat g(X) = E[\Theta \vert X]</script></span> minimizes
-<span class="arithmatex"><span class="MathJax_Preview">E(\Theta - g(X))^2</span><script type="math/tex">E(\Theta - g(X))^2</script></span> over all estimators. <span class="arithmatex"><span class="MathJax_Preview">\hat g(X)</span><script type="math/tex">\hat g(X)</script></span> is unbiased [0
+<p>Estimators: <span class="arithmatex">\(\hat\theta = E\Theta\)</span> minimizes the equation <span class="arithmatex">\(E(\Theta-\theta)^2\)</span>
+(idem for <span class="arithmatex">\(E[\,\cdot\, \vert X = x]\)</span>). The <strong>bayes estimator</strong> <span class="arithmatex">\(\hat g(X) = E[\Theta \vert X]\)</span> minimizes
+<span class="arithmatex">\(E(\Theta - g(X))^2\)</span> over all estimators. <span class="arithmatex">\(\hat g(X)\)</span> is unbiased [0
 (un)conditional mean]. The error $\tilde \Theta = \hat \Theta - \theta $
-is uncorrelated with the estimates. The variance of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> can be decomposed as
-<span class="arithmatex"><span class="MathJax_Preview">Var(\hat \Theta) + Var(\tilde \Theta)</span><script type="math/tex">Var(\hat \Theta) + Var(\tilde \Theta)</script></span>. The linear LMS is given by</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+is uncorrelated with the estimates. The variance of <span class="arithmatex">\(\Theta\)</span> can be decomposed as
+<span class="arithmatex">\(Var(\hat \Theta) + Var(\tilde \Theta)\)</span>. The linear LMS is given by</p>
+<div class="arithmatex">\[
 \begin{aligned}
 \hat \Theta = E \Theta + \frac{cov(\Theta, X)}{var(X)} (X - EX)
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\hat \Theta = E \Theta + \frac{cov(\Theta, X)}{var(X)} (X - EX)
-\end{aligned}
-</script>
-</div>
+\]</div>
 <p>with mse equal to $(1- \rho^2)\sigma_\Theta^2 $,
-<span class="arithmatex"><span class="MathJax_Preview">\rho = cov(\Theta, X)/(\sigma_\Theta\sigma_X)</span><script type="math/tex">\rho = cov(\Theta, X)/(\sigma_\Theta\sigma_X)</script></span>.</p>
+<span class="arithmatex">\(\rho = cov(\Theta, X)/(\sigma_\Theta\sigma_X)\)</span>.</p>
 <h3 id="classical-statistical-inference">Classical Statistical Inference<a class="headerlink" href="#classical-statistical-inference" title="Permanent link">&para;</a></h3>
 <p>Estimator error $\tilde \Theta = \hat \Theta - \theta $, bias
-$E \tilde \Theta $. Expected value, variance and bias depends on <span class="arithmatex"><span class="MathJax_Preview">\hat \Theta</span><script type="math/tex">\hat \Theta</script></span>
-while estimation error also <span class="arithmatex"><span class="MathJax_Preview">X_1 \dots, X_n</span><script type="math/tex">X_1 \dots, X_n</script></span>. Unbiased if bias is 0 for all
-<span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>, asymptotically unbiased if <span class="arithmatex"><span class="MathJax_Preview">E\hat \Theta_n \to \theta</span><script type="math/tex">E\hat \Theta_n \to \theta</script></span>, for all
-<span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>. An estimator is consistent if the sequence <span class="arithmatex"><span class="MathJax_Preview">\hat \Theta_n</span><script type="math/tex">\hat \Theta_n</script></span> converge
-to the true parameter <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> for all possible <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>.</p>
-<p>MLE <span class="arithmatex"><span class="MathJax_Preview">\hat \theta = \textrm{argmax}_\theta h(f_X(x \vert \theta))</span><script type="math/tex">\hat \theta = \textrm{argmax}_\theta h(f_X(x \vert \theta))</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">h</span><script type="math/tex">h</script></span> is bijective function
-(e.g. <span class="arithmatex"><span class="MathJax_Preview">\log</span><script type="math/tex">\log</script></span>). Under some condition MLE is consistent and asymptotically
-normal. <span class="arithmatex"><span class="MathJax_Preview">\bar X_n</span><script type="math/tex">\bar X_n</script></span> is unbiased for <span class="arithmatex"><span class="MathJax_Preview">\mu</span><script type="math/tex">\mu</script></span> and variance <span class="arithmatex"><span class="MathJax_Preview">\sigma^2/n</span><script type="math/tex">\sigma^2/n</script></span>. Variance
-estimator <span class="arithmatex"><span class="MathJax_Preview">\hat S^2_n = \frac{1}{n-1} \sum_{i=1}^n (X_i - \bar X_n)^2</span><script type="math/tex">\hat S^2_n = \frac{1}{n-1} \sum_{i=1}^n (X_i - \bar X_n)^2</script></span> is
+$E \tilde \Theta $. Expected value, variance and bias depends on <span class="arithmatex">\(\hat \Theta\)</span>
+while estimation error also <span class="arithmatex">\(X_1 \dots, X_n\)</span>. Unbiased if bias is 0 for all
+<span class="arithmatex">\(\theta\)</span>, asymptotically unbiased if <span class="arithmatex">\(E\hat \Theta_n \to \theta\)</span>, for all
+<span class="arithmatex">\(\theta\)</span>. An estimator is consistent if the sequence <span class="arithmatex">\(\hat \Theta_n\)</span> converge
+to the true parameter <span class="arithmatex">\(\theta\)</span> for all possible <span class="arithmatex">\(\theta\)</span>.</p>
+<p>MLE <span class="arithmatex">\(\hat \theta = \textrm{argmax}_\theta h(f_X(x \vert \theta))\)</span>, where <span class="arithmatex">\(h\)</span> is bijective function
+(e.g. <span class="arithmatex">\(\log\)</span>). Under some condition MLE is consistent and asymptotically
+normal. <span class="arithmatex">\(\bar X_n\)</span> is unbiased for <span class="arithmatex">\(\mu\)</span> and variance <span class="arithmatex">\(\sigma^2/n\)</span>. Variance
+estimator <span class="arithmatex">\(\hat S^2_n = \frac{1}{n-1} \sum_{i=1}^n (X_i - \bar X_n)^2\)</span> is
 unbiased.</p>
-<p>Confidence Interval <span class="arithmatex"><span class="MathJax_Preview">\mathcal{I}</span><script type="math/tex">\mathcal{I}</script></span> of <span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> such that</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>Confidence Interval <span class="arithmatex">\(\mathcal{I}\)</span> of <span class="arithmatex">\(1-\alpha\)</span> such that</p>
+<div class="arithmatex">\[
 \begin{aligned}
 P(\Theta \in [\hat \Theta^-_n, \hat \Theta^+_n])) \geq 1-\alpha, \quad \forall \textrm{ valid } \theta.
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-P(\Theta \in [\hat \Theta^-_n, \hat \Theta^+_n])) \geq 1-\alpha, \quad \forall \textrm{ valid } \theta.
-\end{aligned}
-</script>
-</div>
-<p><span class="arithmatex"><span class="MathJax_Preview">\mathcal{I}</span><script type="math/tex">\mathcal{I}</script></span> is random and the boundaries does not depend on <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>.</p>
-<p>OLS: <span class="arithmatex"><span class="MathJax_Preview">\beta_1 = \sigma_{xy}/\sigma_x</span><script type="math/tex">\beta_1 = \sigma_{xy}/\sigma_x</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\beta_0 = \bar y - \beta_1 \bar x</span><script type="math/tex">\beta_0 = \bar y - \beta_1 \bar x</script></span>,
-with <span class="arithmatex"><span class="MathJax_Preview">\sigma_x</span><script type="math/tex">\sigma_x</script></span> begin the biased estimator of the standard deviation. Bayesian LS assume</p>
+\]</div>
+<p><span class="arithmatex">\(\mathcal{I}\)</span> is random and the boundaries does not depend on <span class="arithmatex">\(\Theta\)</span>.</p>
+<p>OLS: <span class="arithmatex">\(\beta_1 = \sigma_{xy}/\sigma_x\)</span>, <span class="arithmatex">\(\beta_0 = \bar y - \beta_1 \bar x\)</span>,
+with <span class="arithmatex">\(\sigma_x\)</span> begin the biased estimator of the standard deviation. Bayesian LS assume</p>
 <ul>
-<li><span class="arithmatex"><span class="MathJax_Preview">Y_i = \Theta_0 + \Theta_1 x_i + W_i</span><script type="math/tex">Y_i = \Theta_0 + \Theta_1 x_i + W_i</script></span></li>
-<li><span class="arithmatex"><span class="MathJax_Preview">x_i</span><script type="math/tex">x_i</script></span> are known constants, <span class="arithmatex"><span class="MathJax_Preview">\Theta_0, \Theta_1, W_j</span><script type="math/tex">\Theta_0, \Theta_1, W_j</script></span> are normal independent.</li>
-<li><span class="arithmatex"><span class="MathJax_Preview">E\Theta_0 = E\Theta_1 = 0</span><script type="math/tex">E\Theta_0 = E\Theta_1 = 0</script></span> and variance <span class="arithmatex"><span class="MathJax_Preview">\Theta_i = \sigma_i^2</span><script type="math/tex">\Theta_i = \sigma_i^2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">i=1,2</span><script type="math/tex">i=1,2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">W_j \sim \mathcal{N}(0, \sigma^2)</span><script type="math/tex">W_j \sim \mathcal{N}(0, \sigma^2)</script></span>.</li>
+<li><span class="arithmatex">\(Y_i = \Theta_0 + \Theta_1 x_i + W_i\)</span></li>
+<li><span class="arithmatex">\(x_i\)</span> are known constants, <span class="arithmatex">\(\Theta_0, \Theta_1, W_j\)</span> are normal independent.</li>
+<li><span class="arithmatex">\(E\Theta_0 = E\Theta_1 = 0\)</span> and variance <span class="arithmatex">\(\Theta_i = \sigma_i^2\)</span>, <span class="arithmatex">\(i=1,2\)</span>, <span class="arithmatex">\(W_j \sim \mathcal{N}(0, \sigma^2)\)</span>.</li>
 </ul>
 <p>Estimates are</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<div class="arithmatex">\[
 \begin{aligned}
 \hat \theta_1 &amp; = \frac{\sigma_1^2}{\sigma^2+\sigma_1^2\sum_i (x_i - \bar x)²}
 \sum_{i=1}^n (x_i -\bar x) (y_i - \bar y) \\
 \hat \theta_0 &amp; = \frac{n\sigma_0^2}{\sigma^2+n\sigma_0^2} (\bar y - \hat \theta_1 \bar x)
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\hat \theta_1 &amp; = \frac{\sigma_1^2}{\sigma^2+\sigma_1^2\sum_i (x_i - \bar x)²}
-\sum_{i=1}^n (x_i -\bar x) (y_i - \bar y) \\
-\hat \theta_0 &amp; = \frac{n\sigma_0^2}{\sigma^2+n\sigma_0^2} (\bar y - \hat \theta_1 \bar x)
-\end{aligned}
-</script>
-</div>
-<p>Likelihood ratio test: start with a target value <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> (5%) for false
-rejection prob. Choose <span class="arithmatex"><span class="MathJax_Preview">\xi</span><script type="math/tex">\xi</script></span> such that <span class="arithmatex"><span class="MathJax_Preview">P(L(X)&gt;\xi \vert H_0) = \alpha</span><script type="math/tex">P(L(X)&gt;\xi \vert H_0) = \alpha</script></span>. Once
-the value <span class="arithmatex"><span class="MathJax_Preview">x</span><script type="math/tex">x</script></span> of X is observed, reject <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> is <span class="arithmatex"><span class="MathJax_Preview">L(x) &gt; \xi</span><script type="math/tex">L(x) &gt; \xi</script></span>. Neyman-Person
-Lemma, given <span class="arithmatex"><span class="MathJax_Preview">\xi</span><script type="math/tex">\xi</script></span>, we have <span class="arithmatex"><span class="MathJax_Preview">P(L(X)&gt;\xi \vert H_0) = \alpha</span><script type="math/tex">P(L(X)&gt;\xi \vert H_0) = \alpha</script></span> and
-<span class="arithmatex"><span class="MathJax_Preview">P(L(X)&gt;\xi \vert H_1) = \beta</span><script type="math/tex">P(L(X)&gt;\xi \vert H_1) = \beta</script></span>. Suppose that some other test, with rejection
-region <span class="arithmatex"><span class="MathJax_Preview">R</span><script type="math/tex">R</script></span>, achieves a smaller or equal false rejection prob:
-<span class="arithmatex"><span class="MathJax_Preview">P(X\in R \vert H_0) \leq a</span><script type="math/tex">P(X\in R \vert H_0) \leq a</script></span>. Then <span class="arithmatex"><span class="MathJax_Preview">P(X \notin R \vert H_1) \geq \beta</span><script type="math/tex">P(X \notin R \vert H_1) \geq \beta</script></span>, with
-strict inequality, when <span class="arithmatex"><span class="MathJax_Preview">P(X \in R \vert H_0) &lt; \alpha</span><script type="math/tex">P(X \in R \vert H_0) &lt; \alpha</script></span>.</p>
+\]</div>
+<p>Likelihood ratio test: start with a target value <span class="arithmatex">\(\alpha\)</span> (5%) for false
+rejection prob. Choose <span class="arithmatex">\(\xi\)</span> such that <span class="arithmatex">\(P(L(X)&gt;\xi \vert H_0) = \alpha\)</span>. Once
+the value <span class="arithmatex">\(x\)</span> of X is observed, reject <span class="arithmatex">\(H_0\)</span> is <span class="arithmatex">\(L(x) &gt; \xi\)</span>. Neyman-Person
+Lemma, given <span class="arithmatex">\(\xi\)</span>, we have <span class="arithmatex">\(P(L(X)&gt;\xi \vert H_0) = \alpha\)</span> and
+<span class="arithmatex">\(P(L(X)&gt;\xi \vert H_1) = \beta\)</span>. Suppose that some other test, with rejection
+region <span class="arithmatex">\(R\)</span>, achieves a smaller or equal false rejection prob:
+<span class="arithmatex">\(P(X\in R \vert H_0) \leq a\)</span>. Then <span class="arithmatex">\(P(X \notin R \vert H_1) \geq \beta\)</span>, with
+strict inequality, when <span class="arithmatex">\(P(X \in R \vert H_0) &lt; \alpha\)</span>.</p>
 <p>Significance testing method: choose a test statistic, find the shape of
-rejection region given <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>, choose the significance level, and the critical
-value <span class="arithmatex"><span class="MathJax_Preview">\xi</span><script type="math/tex">\xi</script></span> so that prob. of false rejection is around <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span>. This sets the
-rejection region. Reject hypothesis <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> if the observed test statistics falls
+rejection region given <span class="arithmatex">\(H_0\)</span>, choose the significance level, and the critical
+value <span class="arithmatex">\(\xi\)</span> so that prob. of false rejection is around <span class="arithmatex">\(\alpha\)</span>. This sets the
+rejection region. Reject hypothesis <span class="arithmatex">\(H_0\)</span> if the observed test statistics falls
 in the rejection region.</p>
 <h3 id="gaussian">Gaussian<a class="headerlink" href="#gaussian" title="Permanent link">&para;</a></h3>
-<p>Gaussian is symmetric, stable for linear transformation (<span class="arithmatex"><span class="MathJax_Preview">\sigma Z + \mu \sim
-\mathcal{N}(\mu, \sigma^2), Z \sim \mathcal{N}(0, 1)</span><script type="math/tex">\sigma Z + \mu \sim
-\mathcal{N}(\mu, \sigma^2), Z \sim \mathcal{N}(0, 1)</script></span>. Quantiles <span class="arithmatex"><span class="MathJax_Preview">F(q_alpha)
-= 1-\alpha</span><script type="math/tex">F(q_alpha)
-= 1-\alpha</script></span>. For <span class="arithmatex"><span class="MathJax_Preview">Z \sim \mathcal{N}(0, 1)</span><script type="math/tex">Z \sim \mathcal{N}(0, 1)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">q_{2.5\%} = 1.96</span><script type="math/tex">q_{2.5\%} = 1.96</script></span>.</p>
+<p>Gaussian is symmetric, stable for linear transformation (<span class="arithmatex">\(\sigma Z + \mu \sim
+\mathcal{N}(\mu, \sigma^2), Z \sim \mathcal{N}(0, 1)\)</span>. Quantiles <span class="arithmatex">\(F(q_alpha)
+= 1-\alpha\)</span>. For <span class="arithmatex">\(Z \sim \mathcal{N}(0, 1)\)</span>, <span class="arithmatex">\(q_{2.5\%} = 1.96\)</span>.</p>
 <h3 id="statistical-model">Statistical Model<a class="headerlink" href="#statistical-model" title="Permanent link">&para;</a></h3>
-<p><em>Statistical experiment</em> is a sample of <span class="arithmatex"><span class="MathJax_Preview">X_1, \dots, X_n ~ P</span><script type="math/tex">X_1, \dots, X_n ~ P</script></span> iid, with
-<span class="arithmatex"><span class="MathJax_Preview">supp(X) = E \subset \mathbb{R}</span><script type="math/tex">supp(X) = E \subset \mathbb{R}</script></span>. A <em>stat. model</em> is the pair <span class="arithmatex"><span class="MathJax_Preview">(E,
-(P_\theta)_{\theta\in\Theta}))</span><script type="math/tex">(E,
-(P_\theta)_{\theta\in\Theta}))</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">E</span><script type="math/tex">E</script></span> is the <em>sample space</em>,
-<span class="arithmatex"><span class="MathJax_Preview">(P_\theta)_{\theta\in\Theta})</span><script type="math/tex">(P_\theta)_{\theta\in\Theta})</script></span> a family of probability measure on <span class="arithmatex"><span class="MathJax_Preview">E</span><script type="math/tex">E</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> is the parameter set. Well specified means <span class="arithmatex"><span class="MathJax_Preview">\exists \theta \vert P =
-P_\theta</span><script type="math/tex">\exists \theta \vert P =
-P_\theta</script></span>. <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is the true <em>parameter</em>. When <span class="arithmatex"><span class="MathJax_Preview">\Theta \subset
-\mathbb{R}^d</span><script type="math/tex">\Theta \subset
-\mathbb{R}^d</script></span>, parametric model, when <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> has infinite dimension, then
-nonparametric. Semi parametric, when <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span> can be decomposed in two subset,
-one of whiche is finite dimension. Parameter <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is identifiable if the
-<span class="arithmatex"><span class="MathJax_Preview">\theta: \Theta \to P_\theta</span><script type="math/tex">\theta: \Theta \to P_\theta</script></span> is injective <span class="arithmatex"><span class="MathJax_Preview">(P_\theta = P_\eta \Rightarrow
-\theta = \eta).</span><script type="math/tex">(P_\theta = P_\eta \Rightarrow
-\theta = \eta).</script></span></p>
-<p>A statistic is a function of the data, an esimator of <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is a statistic
-not depending on <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>, a weakly consistent <span class="arithmatex"><span class="MathJax_Preview">\hat\theta_n</span><script type="math/tex">\hat\theta_n</script></span> if <span class="arithmatex"><span class="MathJax_Preview">\hat \theta_n
-\to \theta</span><script type="math/tex">\hat \theta_n
-\to \theta</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span> w.r.t <span class="arithmatex"><span class="MathJax_Preview">P_\theta</span><script type="math/tex">P_\theta</script></span>. Strongly consistent if <span class="arithmatex"><span class="MathJax_Preview">\to</span><script type="math/tex">\to</script></span> is
-<span class="arithmatex"><span class="MathJax_Preview">.a.s.</span><script type="math/tex">.a.s.</script></span>. <span class="arithmatex"><span class="MathJax_Preview">\hat\theta_n</span><script type="math/tex">\hat\theta_n</script></span> is asymptotically normal if <span class="arithmatex"><span class="MathJax_Preview">\sqrt n (\hat\theta_n -
-\theta) \to \mathbacl{N}(0, \sigma^2)</span><script type="math/tex">\sqrt n (\hat\theta_n -
-\theta) \to \mathbacl{N}(0, \sigma^2)</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">\sigma^2</span><script type="math/tex">\sigma^2</script></span> is the asymptotic
-variance or <span class="arithmatex"><span class="MathJax_Preview">\hat\theta_n</span><script type="math/tex">\hat\theta_n</script></span>. Quadratic risk <span class="arithmatex"><span class="MathJax_Preview">R(\hat\theta_n)= E[(\hat\theta_n-
-\theta)^2]</span><script type="math/tex">R(\hat\theta_n)= E[(\hat\theta_n-
-\theta)^2]</script></span> which is equal to <span class="arithmatex"><span class="MathJax_Preview">Var(\hat\theta_n) + (E[\hat\theta_n] -
-\theta)^2</span><script type="math/tex">Var(\hat\theta_n) + (E[\hat\theta_n] -
-\theta)^2</script></span>. A CI <span class="arithmatex"><span class="MathJax_Preview">\mathcal{I}</span><script type="math/tex">\mathcal{I}</script></span> of asymptotic level <span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> for <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> if
-<span class="arithmatex"><span class="MathJax_Preview">\lim_{n\to \infty} P_\theta(\theta \in \mathcal{I}) \geq 1-\alpha</span><script type="math/tex">\lim_{n\to \infty} P_\theta(\theta \in \mathcal{I}) \geq 1-\alpha</script></span>. In
+<p><em>Statistical experiment</em> is a sample of <span class="arithmatex">\(X_1, \dots, X_n ~ P\)</span> iid, with
+<span class="arithmatex">\(supp(X) = E \subset \mathbb{R}\)</span>. A <em>stat. model</em> is the pair <span class="arithmatex">\((E,
+(P_\theta)_{\theta\in\Theta}))\)</span>, where <span class="arithmatex">\(E\)</span> is the <em>sample space</em>,
+<span class="arithmatex">\((P_\theta)_{\theta\in\Theta})\)</span> a family of probability measure on <span class="arithmatex">\(E\)</span>,
+<span class="arithmatex">\(\Theta\)</span> is the parameter set. Well specified means <span class="arithmatex">\(\exists \theta \vert P =
+P_\theta\)</span>. <span class="arithmatex">\(\theta\)</span> is the true <em>parameter</em>. When <span class="arithmatex">\(\Theta \subset
+\mathbb{R}^d\)</span>, parametric model, when <span class="arithmatex">\(\theta\)</span> has infinite dimension, then
+nonparametric. Semi parametric, when <span class="arithmatex">\(\Theta\)</span> can be decomposed in two subset,
+one of whiche is finite dimension. Parameter <span class="arithmatex">\(\theta\)</span> is identifiable if the
+<span class="arithmatex">\(\theta: \Theta \to P_\theta\)</span> is injective <span class="arithmatex">\((P_\theta = P_\eta \Rightarrow
+\theta = \eta).\)</span></p>
+<p>A statistic is a function of the data, an esimator of <span class="arithmatex">\(\theta\)</span> is a statistic
+not depending on <span class="arithmatex">\(\theta\)</span>, a weakly consistent <span class="arithmatex">\(\hat\theta_n\)</span> if <span class="arithmatex">\(\hat \theta_n
+\to \theta\)</span> in <span class="arithmatex">\(P\)</span> w.r.t <span class="arithmatex">\(P_\theta\)</span>. Strongly consistent if <span class="arithmatex">\(\to\)</span> is
+<span class="arithmatex">\(.a.s.\)</span>. <span class="arithmatex">\(\hat\theta_n\)</span> is asymptotically normal if <span class="arithmatex">\(\sqrt n (\hat\theta_n -
+\theta) \to \mathbacl{N}(0, \sigma^2)\)</span>, where <span class="arithmatex">\(\sigma^2\)</span> is the asymptotic
+variance or <span class="arithmatex">\(\hat\theta_n\)</span>. Quadratic risk <span class="arithmatex">\(R(\hat\theta_n)= E[(\hat\theta_n-
+\theta)^2]\)</span> which is equal to <span class="arithmatex">\(Var(\hat\theta_n) + (E[\hat\theta_n] -
+\theta)^2\)</span>. A CI <span class="arithmatex">\(\mathcal{I}\)</span> of asymptotic level <span class="arithmatex">\(1-\alpha\)</span> for <span class="arithmatex">\(\theta\)</span> if
+<span class="arithmatex">\(\lim_{n\to \infty} P_\theta(\theta \in \mathcal{I}) \geq 1-\alpha\)</span>. In
 practice, we can bound the variance of the estimator, or solve the
 inequalities, or plug-in (replace the parameter in the variance with the
 estimate.</p>
-<h3 id="delta-deltadelta-method">Delta <span class="arithmatex"><span class="MathJax_Preview">\Delta</span><script type="math/tex">\Delta</script></span> method<a class="headerlink" href="#delta-deltadelta-method" title="Permanent link">&para;</a></h3>
+<h3 id="delta-delta-method">Delta <span class="arithmatex">\(\Delta\)</span> method<a class="headerlink" href="#delta-delta-method" title="Permanent link">&para;</a></h3>
 <p>.
-Let <span class="arithmatex"><span class="MathJax_Preview">\sqrt n (Z_n-\theta)/\sigma^2 \to \mathcal{N}(0, 1)</span><script type="math/tex">\sqrt n (Z_n-\theta)/\sigma^2 \to \mathcal{N}(0, 1)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">g \in
-C^1(B_\delta(\theta))</span><script type="math/tex">g \in
-C^1(B_\delta(\theta))</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\sqrt n \{g(Z_n)-g(\theta)\} \to \mathcal{N}(0,
-\{g'(\theta)\}^2 \sigma^2)</span><script type="math/tex">\sqrt n \{g(Z_n)-g(\theta)\} \to \mathcal{N}(0,
-\{g'(\theta)\}^2 \sigma^2)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>.</p>
+Let <span class="arithmatex">\(\sqrt n (Z_n-\theta)/\sigma^2 \to \mathcal{N}(0, 1)\)</span>, <span class="arithmatex">\(g \in
+C^1(B_\delta(\theta))\)</span>, then <span class="arithmatex">\(\sqrt n \{g(Z_n)-g(\theta)\} \to \mathcal{N}(0,
+\{g'(\theta)\}^2 \sigma^2)\)</span> in <span class="arithmatex">\((d)\)</span>.</p>
 <h3 id="hypothesis-testing">Hypothesis testing<a class="headerlink" href="#hypothesis-testing" title="Permanent link">&para;</a></h3>
-<p><span class="arithmatex"><span class="MathJax_Preview">\Theta_i</span><script type="math/tex">\Theta_i</script></span> disjoint subsets of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>. <span class="arithmatex"><span class="MathJax_Preview">H_i: \theta \in \Theta_i</span><script type="math/tex">H_i: \theta \in \Theta_i</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">i=1,2</span><script type="math/tex">i=1,2</script></span>. <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> is the <em>null hypothesis</em>, <span class="arithmatex"><span class="MathJax_Preview">H_1</span><script type="math/tex">H_1</script></span> is the alternative. Test
-<span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> against <span class="arithmatex"><span class="MathJax_Preview">H_1</span><script type="math/tex">H_1</script></span> if we believe <span class="arithmatex"><span class="MathJax_Preview">\theta in \Theta_0</span><script type="math/tex">\theta in \Theta_0</script></span> or <span class="arithmatex"><span class="MathJax_Preview">\Theta_1</span><script type="math/tex">\Theta_1</script></span>. Decide to
-reject <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>. Data only to disprove <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>, lack of evidence does not mean <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>
-is true (innocent until proven guilty). A test statistics <span class="arithmatex"><span class="MathJax_Preview">\psi \in {0, 1}</span><script type="math/tex">\psi \in {0, 1}</script></span>
-such that <span class="arithmatex"><span class="MathJax_Preview">\psi=0</span><script type="math/tex">\psi=0</script></span> means <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> not reject, if <span class="arithmatex"><span class="MathJax_Preview">\psi=1</span><script type="math/tex">\psi=1</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> rejected. Rejection region of a test <span class="arithmatex"><span class="MathJax_Preview">\psi</span><script type="math/tex">\psi</script></span> is</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p><span class="arithmatex">\(\Theta_i\)</span> disjoint subsets of <span class="arithmatex">\(\Theta\)</span>. <span class="arithmatex">\(H_i: \theta \in \Theta_i\)</span>,
+<span class="arithmatex">\(i=1,2\)</span>. <span class="arithmatex">\(H_0\)</span> is the <em>null hypothesis</em>, <span class="arithmatex">\(H_1\)</span> is the alternative. Test
+<span class="arithmatex">\(H_0\)</span> against <span class="arithmatex">\(H_1\)</span> if we believe <span class="arithmatex">\(\theta in \Theta_0\)</span> or <span class="arithmatex">\(\Theta_1\)</span>. Decide to
+reject <span class="arithmatex">\(H_0\)</span>. Data only to disprove <span class="arithmatex">\(H_0\)</span>, lack of evidence does not mean <span class="arithmatex">\(H_0\)</span>
+is true (innocent until proven guilty). A test statistics <span class="arithmatex">\(\psi \in {0, 1}\)</span>
+such that <span class="arithmatex">\(\psi=0\)</span> means <span class="arithmatex">\(H_0\)</span> not reject, if <span class="arithmatex">\(\psi=1\)</span>, <span class="arithmatex">\(H_0\)</span> rejected. Rejection region of a test <span class="arithmatex">\(\psi\)</span> is</p>
+<div class="arithmatex">\[
 \begin{aligned}
 R_\psi = \{ x \in E^n: \psi = 1\}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-R_\psi = \{ x \in E^n: \psi = 1\}
-\end{aligned}
-</script>
-</div>
-<p>Type 1 error <span class="arithmatex"><span class="MathJax_Preview">\alpha_\psi: P(\psi = 1 \vert H_0)</span><script type="math/tex">\alpha_\psi: P(\psi = 1 \vert H_0)</script></span>, type 2 error <span class="arithmatex"><span class="MathJax_Preview">\beta_\psi =
-P(\psi = 0 \vert H_1)</span><script type="math/tex">\beta_\psi =
-P(\psi = 0 \vert H_1)</script></span>. Power of <span class="arithmatex"><span class="MathJax_Preview">\psi</span><script type="math/tex">\psi</script></span>: <span class="arithmatex"><span class="MathJax_Preview">\pi_\psi = \inf_{\theta \in \Theta_1}
-\{1 - \beta_\psi(\theta)\}</span><script type="math/tex">\pi_\psi = \inf_{\theta \in \Theta_1}
-\{1 - \beta_\psi(\theta)\}</script></span>. Asymptotic Level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> if <span class="arithmatex"><span class="MathJax_Preview">\lim_{n\to \infty}
-\alpha_{\psi_n}(\theta) \leq \alpha</span><script type="math/tex">\lim_{n\to \infty}
-\alpha_{\psi_n}(\theta) \leq \alpha</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\forall \theta \in \Theta_0</span><script type="math/tex">\forall \theta \in \Theta_0</script></span>. In general
-<span class="arithmatex"><span class="MathJax_Preview">\psi=1(T_n &gt; c)</span><script type="math/tex">\psi=1(T_n &gt; c)</script></span> for test statistic <span class="arithmatex"><span class="MathJax_Preview">T_n</span><script type="math/tex">T_n</script></span>, threshold <span class="arithmatex"><span class="MathJax_Preview">c\in\mathbb{R}</span><script type="math/tex">c\in\mathbb{R}</script></span>,
-rejection region <span class="arithmatex"><span class="MathJax_Preview">R_\psi = \{ T_n &gt; c \}</span><script type="math/tex">R_\psi = \{ T_n &gt; c \}</script></span>. <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>-value of a test <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha</span><script type="math/tex">\psi_\alpha</script></span> is
-the smallest level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> at which <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha</span><script type="math/tex">\psi_\alpha</script></span> reject <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>. Random and
-depends on the sample. Rule: <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>-value <span class="arithmatex"><span class="MathJax_Preview">\leq \alpha</span><script type="math/tex">\leq \alpha</script></span> iff <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span> is rejected
-<span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha</span><script type="math/tex">\psi_\alpha</script></span> at the (asymptotic) level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span>.</p>
+\]</div>
+<p>Type 1 error <span class="arithmatex">\(\alpha_\psi: P(\psi = 1 \vert H_0)\)</span>, type 2 error <span class="arithmatex">\(\beta_\psi =
+P(\psi = 0 \vert H_1)\)</span>. Power of <span class="arithmatex">\(\psi\)</span>: <span class="arithmatex">\(\pi_\psi = \inf_{\theta \in \Theta_1}
+\{1 - \beta_\psi(\theta)\}\)</span>. Asymptotic Level <span class="arithmatex">\(\alpha\)</span> if <span class="arithmatex">\(\lim_{n\to \infty}
+\alpha_{\psi_n}(\theta) \leq \alpha\)</span>, <span class="arithmatex">\(\forall \theta \in \Theta_0\)</span>. In general
+<span class="arithmatex">\(\psi=1(T_n &gt; c)\)</span> for test statistic <span class="arithmatex">\(T_n\)</span>, threshold <span class="arithmatex">\(c\in\mathbb{R}\)</span>,
+rejection region <span class="arithmatex">\(R_\psi = \{ T_n &gt; c \}\)</span>. <span class="arithmatex">\(p\)</span>-value of a test <span class="arithmatex">\(\psi_\alpha\)</span> is
+the smallest level <span class="arithmatex">\(\alpha\)</span> at which <span class="arithmatex">\(\psi_\alpha\)</span> reject <span class="arithmatex">\(H_0\)</span>. Random and
+depends on the sample. Rule: <span class="arithmatex">\(p\)</span>-value <span class="arithmatex">\(\leq \alpha\)</span> iff <span class="arithmatex">\(H_0\)</span> is rejected
+<span class="arithmatex">\(\psi_\alpha\)</span> at the (asymptotic) level <span class="arithmatex">\(\alpha\)</span>.</p>
 <h3 id="methods-of-estimation">Methods of estimation<a class="headerlink" href="#methods-of-estimation" title="Permanent link">&para;</a></h3>
-<p>Three methods: MLE, methods of moments, M-estimators. <em>Total variance distance</em> is <span class="arithmatex"><span class="MathJax_Preview">TV(P_\theta, P_\eta) = \max_{A\subset E} \vert P_\theta(A) -
-P_\eta(A) \vert</span><script type="math/tex">TV(P_\theta, P_\eta) = \max_{A\subset E} \vert P_\theta(A) -
-P_\eta(A) \vert</script></span> Discrete case is equal <span class="arithmatex"><span class="MathJax_Preview">1/2 \sum_{x\in E} \vert
-p_\theta(x)-p_\eta(x) \vert</span><script type="math/tex">1/2 \sum_{x\in E} \vert
-p_\theta(x)-p_\eta(x) \vert</script></span>. Continuous case is <span class="arithmatex"><span class="MathJax_Preview">1/2 \int_E \vert
-f_\theta(x)-f_\eta(x) \vert dx</span><script type="math/tex">1/2 \int_E \vert
-f_\theta(x)-f_\eta(x) \vert dx</script></span>. TV is a distance between probability
-distribution. KL divergence is <span class="arithmatex"><span class="MathJax_Preview">K(P_\theta, P_\eta) = \int_E f_\theta(x) \log
-\{f_\theta(x)/f_\eta(x)\} dx</span><script type="math/tex">K(P_\theta, P_\eta) = \int_E f_\theta(x) \log
-\{f_\theta(x)/f_\eta(x)\} dx</script></span> (continuous). <span class="arithmatex"><span class="MathJax_Preview">K(P_\theta, P_\eta) \geq 0</span><script type="math/tex">K(P_\theta, P_\eta) \geq 0</script></span>,
+<p>Three methods: MLE, methods of moments, M-estimators. <em>Total variance distance</em> is <span class="arithmatex">\(TV(P_\theta, P_\eta) = \max_{A\subset E} \vert P_\theta(A) -
+P_\eta(A) \vert\)</span> Discrete case is equal <span class="arithmatex">\(1/2 \sum_{x\in E} \vert
+p_\theta(x)-p_\eta(x) \vert\)</span>. Continuous case is <span class="arithmatex">\(1/2 \int_E \vert
+f_\theta(x)-f_\eta(x) \vert dx\)</span>. TV is a distance between probability
+distribution. KL divergence is <span class="arithmatex">\(K(P_\theta, P_\eta) = \int_E f_\theta(x) \log
+\{f_\theta(x)/f_\eta(x)\} dx\)</span> (continuous). <span class="arithmatex">\(K(P_\theta, P_\eta) \geq 0\)</span>,
 definite if zero, then args are equal. KL is a divergence, and the asymmetry is
-the key to estimate it. Minimizes <span class="arithmatex"><span class="MathJax_Preview">KL</span><script type="math/tex">KL</script></span> is equivalent to max. <span class="arithmatex"><span class="MathJax_Preview">\sum_n \log
-p_\theta(X_i)</span><script type="math/tex">\sum_n \log
-p_\theta(X_i)</script></span>. Likelihood is <span class="arithmatex"><span class="MathJax_Preview">L_n(x_1, \dots, x_n, \theta) = \prod_{i=1}^n
-f_\theta(x_i)</span><script type="math/tex">L_n(x_1, \dots, x_n, \theta) = \prod_{i=1}^n
-f_\theta(x_i)</script></span>. MLE is defined as</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+the key to estimate it. Minimizes <span class="arithmatex">\(KL\)</span> is equivalent to max. <span class="arithmatex">\(\sum_n \log
+p_\theta(X_i)\)</span>. Likelihood is <span class="arithmatex">\(L_n(x_1, \dots, x_n, \theta) = \prod_{i=1}^n
+f_\theta(x_i)\)</span>. MLE is defined as</p>
+<div class="arithmatex">\[
 \begin{aligned}
 \hat \theta_n^{MLE} = \textrm{argmax}_{\theta \in \Theta} \log\{L(X_1, \dots,
 X_n, \theta)\}.
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\hat \theta_n^{MLE} = \textrm{argmax}_{\theta \in \Theta} \log\{L(X_1, \dots,
-X_n, \theta)\}.
-\end{aligned}
-</script>
-</div>
-<p>Multivariate concave functions is <span class="arithmatex"><span class="MathJax_Preview">x^T\textbf{H}h(\theta)x \leq 0</span><script type="math/tex">x^T\textbf{H}h(\theta)x \leq 0</script></span> for all <span class="arithmatex"><span class="MathJax_Preview">x
-\in \mathbb{R}^d</span><script type="math/tex">x
-\in \mathbb{R}^d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\theta \in \Theta</span><script type="math/tex">\theta \in \Theta</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">\textbf{H}h(\theta)</span><script type="math/tex">\textbf{H}h(\theta)</script></span> is the
-hessian matrix. Strictly concave with strict equality for some <span class="arithmatex"><span class="MathJax_Preview">\vec x \neq
-\vec 0</span><script type="math/tex">\vec x \neq
-\vec 0</script></span>. Optimality <span class="arithmatex"><span class="MathJax_Preview">\nabla h(\theta) = \vec 0</span><script type="math/tex">\nabla h(\theta) = \vec 0</script></span>.</p>
-<p>Bernouilli, Poisson, Gaussian mean <span class="arithmatex"><span class="MathJax_Preview">\bar X_n</span><script type="math/tex">\bar X_n</script></span>, Gaussian variance biased sample
-variance. Under regularity conditions <span class="arithmatex"><span class="MathJax_Preview">\hat \theta_n^{MLE} \to \theta^*</span><script type="math/tex">\hat \theta_n^{MLE} \to \theta^*</script></span> in
-<span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>. <span class="arithmatex"><span class="MathJax_Preview">Cov(AX+B) = A\Sigma A^T</span><script type="math/tex">Cov(AX+B) = A\Sigma A^T</script></span>. CLT Multivariate <span class="arithmatex"><span class="MathJax_Preview">\sqrt{n}\Sigma^{-1/2} (\bar
-X_n -\mu) \to \mathcal{N}_d(0, I_d)</span><script type="math/tex">\sqrt{n}\Sigma^{-1/2} (\bar
-X_n -\mu) \to \mathcal{N}_d(0, I_d)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Delta <span class="arithmatex"><span class="MathJax_Preview">\Delta</span><script type="math/tex">\Delta</script></span> method multivariate
-<span class="arithmatex"><span class="MathJax_Preview">\sqrt{n}\{g(T_n) - g(\theta)\} \to \mathcal{N}_k\{0, \nabla g(\theta)^T \Sigma
-\nabla g(\theta)\}</span><script type="math/tex">\sqrt{n}\{g(T_n) - g(\theta)\} \to \mathcal{N}_k\{0, \nabla g(\theta)^T \Sigma
-\nabla g(\theta)\}</script></span>, <span class="arithmatex"><span class="MathJax_Preview">g: \mathbb{R}^d\to \mathbb{R}^k</span><script type="math/tex">g: \mathbb{R}^d\to \mathbb{R}^k</script></span>.</p>
-<p>Fischer information: <span class="arithmatex"><span class="MathJax_Preview">l(\theta) = \log L_1(X, \theta)</span><script type="math/tex">l(\theta) = \log L_1(X, \theta)</script></span>, then</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>Multivariate concave functions is <span class="arithmatex">\(x^T\textbf{H}h(\theta)x \leq 0\)</span> for all <span class="arithmatex">\(x
+\in \mathbb{R}^d\)</span>, <span class="arithmatex">\(\theta \in \Theta\)</span>, where <span class="arithmatex">\(\textbf{H}h(\theta)\)</span> is the
+hessian matrix. Strictly concave with strict equality for some <span class="arithmatex">\(\vec x \neq
+\vec 0\)</span>. Optimality <span class="arithmatex">\(\nabla h(\theta) = \vec 0\)</span>.</p>
+<p>Bernouilli, Poisson, Gaussian mean <span class="arithmatex">\(\bar X_n\)</span>, Gaussian variance biased sample
+variance. Under regularity conditions <span class="arithmatex">\(\hat \theta_n^{MLE} \to \theta^*\)</span> in
+<span class="arithmatex">\(P\)</span>. <span class="arithmatex">\(Cov(AX+B) = A\Sigma A^T\)</span>. CLT Multivariate <span class="arithmatex">\(\sqrt{n}\Sigma^{-1/2} (\bar
+X_n -\mu) \to \mathcal{N}_d(0, I_d)\)</span> in <span class="arithmatex">\((d)\)</span>. Delta <span class="arithmatex">\(\Delta\)</span> method multivariate
+<span class="arithmatex">\(\sqrt{n}\{g(T_n) - g(\theta)\} \to \mathcal{N}_k\{0, \nabla g(\theta)^T \Sigma
+\nabla g(\theta)\}\)</span>, <span class="arithmatex">\(g: \mathbb{R}^d\to \mathbb{R}^k\)</span>.</p>
+<p>Fischer information: <span class="arithmatex">\(l(\theta) = \log L_1(X, \theta)\)</span>, then</p>
+<div class="arithmatex">\[
 \begin{aligned}
 I(\theta) = - E[\textbf{H}l(\theta)] = var[l'(\theta)] = -
 E[l''(\theta)],
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-I(\theta) = - E[\textbf{H}l(\theta)] = var[l'(\theta)] = -
-E[l''(\theta)],
-\end{aligned}
-</script>
-</div>
-<p>where last two equalities only for <span class="arithmatex"><span class="MathJax_Preview">\theta \in \mathbb{R}</span><script type="math/tex">\theta \in \mathbb{R}</script></span>. <strong>Don't forget the minus sign.</strong></p>
+\]</div>
+<p>where last two equalities only for <span class="arithmatex">\(\theta \in \mathbb{R}\)</span>. <strong>Don't forget the minus sign.</strong></p>
 <h3 id="asymptotic-normality-of-the-mle">Asymptotic normality of the MLE<a class="headerlink" href="#asymptotic-normality-of-the-mle" title="Permanent link">&para;</a></h3>
-<p>If <span class="arithmatex"><span class="MathJax_Preview">\theta^* \in \Theta</span><script type="math/tex">\theta^* \in \Theta</script></span> (true parameter) assume the following: identifiable,
-support of <span class="arithmatex"><span class="MathJax_Preview">P_\theta</span><script type="math/tex">P_\theta</script></span> does not depends on <span class="arithmatex"><span class="MathJax_Preview">\theta^*</span><script type="math/tex">\theta^*</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\theta^*</span><script type="math/tex">\theta^*</script></span> is not on the
-boundaries of <span class="arithmatex"><span class="MathJax_Preview">\Theta</span><script type="math/tex">\Theta</script></span>, <span class="arithmatex"><span class="MathJax_Preview">I(\theta)</span><script type="math/tex">I(\theta)</script></span> is invertible on <span class="arithmatex"><span class="MathJax_Preview">B_\delta(\theta)</span><script type="math/tex">B_\delta(\theta)</script></span>, and
-some other technical conditions, then as <span class="arithmatex"><span class="MathJax_Preview">n\to \infty</span><script type="math/tex">n\to \infty</script></span></p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>If <span class="arithmatex">\(\theta^* \in \Theta\)</span> (true parameter) assume the following: identifiable,
+support of <span class="arithmatex">\(P_\theta\)</span> does not depends on <span class="arithmatex">\(\theta^*\)</span>, <span class="arithmatex">\(\theta^*\)</span> is not on the
+boundaries of <span class="arithmatex">\(\Theta\)</span>, <span class="arithmatex">\(I(\theta)\)</span> is invertible on <span class="arithmatex">\(B_\delta(\theta)\)</span>, and
+some other technical conditions, then as <span class="arithmatex">\(n\to \infty\)</span></p>
+<div class="arithmatex">\[
 \begin{aligned}
 \hat \theta_n^{MLE} &amp; \to \theta^*, \textrm{in} \ P\\
 \sqrt n (\hat \theta_n^{MLE} - \theta^*) &amp; \to \mathcal{N}_d\{\vec{0},
 I^{-1}(\theta)\}, \textrm{in} \ (d)
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\hat \theta_n^{MLE} &amp; \to \theta^*, \textrm{in} \ P\\
-\sqrt n (\hat \theta_n^{MLE} - \theta^*) &amp; \to \mathcal{N}_d\{\vec{0},
-I^{-1}(\theta)\}, \textrm{in} \ (d)
-\end{aligned}
-</script>
-</div>
-<p>w.r.t <span class="arithmatex"><span class="MathJax_Preview">P_{\theta^*}</span><script type="math/tex">P_{\theta^*}</script></span>.</p>
+\]</div>
+<p>w.r.t <span class="arithmatex">\(P_{\theta^*}\)</span>.</p>
 <h3 id="methods-of-moments">Methods of Moments<a class="headerlink" href="#methods-of-moments" title="Permanent link">&para;</a></h3>
-<p><span class="arithmatex"><span class="MathJax_Preview">m_k(\theta) = E_\theta[X_1^k]</span><script type="math/tex">m_k(\theta) = E_\theta[X_1^k]</script></span>. Empirical moments are the plug in averages
-<span class="arithmatex"><span class="MathJax_Preview">\hat m_k = n^{-1} \sum_{i=1}^n g_k(X_i)</span><script type="math/tex">\hat m_k = n^{-1} \sum_{i=1}^n g_k(X_i)</script></span>, for some differentiable (different)
-<span class="arithmatex"><span class="MathJax_Preview">g_k</span><script type="math/tex">g_k</script></span>. From LLN, <span class="arithmatex"><span class="MathJax_Preview">\hat m_K \to m_k(\theta)</span><script type="math/tex">\hat m_K \to m_k(\theta)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span> or a.s. Then the method of
-moments identifies <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> by solving <span class="arithmatex"><span class="MathJax_Preview">\hat\theta^{MM} =M^1(\hat m_1, \dots,
-\hat m_k)</span><script type="math/tex">\hat\theta^{MM} =M^1(\hat m_1, \dots,
-\hat m_k)</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">M^{-1} \in C^1[B_\delta\{M(\theta)\}]</span><script type="math/tex">M^{-1} \in C^1[B_\delta\{M(\theta)\}]</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">\Sigma(\Theta)=Cov_\theta(X_1, \dots, X_1^d)</span><script type="math/tex">\Sigma(\Theta)=Cov_\theta(X_1, \dots, X_1^d)</script></span>. Then</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p><span class="arithmatex">\(m_k(\theta) = E_\theta[X_1^k]\)</span>. Empirical moments are the plug in averages
+<span class="arithmatex">\(\hat m_k = n^{-1} \sum_{i=1}^n g_k(X_i)\)</span>, for some differentiable (different)
+<span class="arithmatex">\(g_k\)</span>. From LLN, <span class="arithmatex">\(\hat m_K \to m_k(\theta)\)</span> in <span class="arithmatex">\(P\)</span> or a.s. Then the method of
+moments identifies <span class="arithmatex">\(\theta\)</span> by solving <span class="arithmatex">\(\hat\theta^{MM} =M^1(\hat m_1, \dots,
+\hat m_k)\)</span>. If <span class="arithmatex">\(M^{-1} \in C^1[B_\delta\{M(\theta)\}]\)</span>,
+<span class="arithmatex">\(\Sigma(\Theta)=Cov_\theta(X_1, \dots, X_1^d)\)</span>. Then</p>
+<div class="arithmatex">\[
 \begin{aligned}
 \sqrt n (\hat \theta^{MM}_n - \theta) \to \mathcal{N}\{0, \Gamma(\theta)\},
 \ w.r.t \ P_\theta
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\sqrt n (\hat \theta^{MM}_n - \theta) \to \mathcal{N}\{0, \Gamma(\theta)\},
-\ w.r.t \ P_\theta
-\end{aligned}
-</script>
-</div>
-<p>in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, where</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>in <span class="arithmatex">\((d)\)</span>, where</p>
+<div class="arithmatex">\[
 \begin{aligned}
 \Gamma(\theta) = [\partial_\theta M^{-1}\{M(\theta)\}]^T \Sigma(\theta) [\partial_\theta M^{-1}\{M(\theta)\}]
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\Gamma(\theta) = [\partial_\theta M^{-1}\{M(\theta)\}]^T \Sigma(\theta) [\partial_\theta M^{-1}\{M(\theta)\}]
-\end{aligned}
-</script>
-</div>
-<p>In general <span class="arithmatex"><span class="MathJax_Preview">MLE</span><script type="math/tex">MLE</script></span> more accurate than <span class="arithmatex"><span class="MathJax_Preview">MM</span><script type="math/tex">MM</script></span>, MLE is good if model is misspecified,
-sometimes <span class="arithmatex"><span class="MathJax_Preview">MLE</span><script type="math/tex">MLE</script></span> is intractable, but <span class="arithmatex"><span class="MathJax_Preview">MM</span><script type="math/tex">MM</script></span> is easier.</p>
+\]</div>
+<p>In general <span class="arithmatex">\(MLE\)</span> more accurate than <span class="arithmatex">\(MM\)</span>, MLE is good if model is misspecified,
+sometimes <span class="arithmatex">\(MLE\)</span> is intractable, but <span class="arithmatex">\(MM\)</span> is easier.</p>
 <h3 id="m-estimation">M-estimation<a class="headerlink" href="#m-estimation" title="Permanent link">&para;</a></h3>
-<p>Find a function <span class="arithmatex"><span class="MathJax_Preview">\rho: E \times \mathcal{M} \to \mathbb{R}</span><script type="math/tex">\rho: E \times \mathcal{M} \to \mathbb{R}</script></span> where <span class="arithmatex"><span class="MathJax_Preview">\mathcal{M}</span><script type="math/tex">\mathcal{M}</script></span>
-is the set of all possible values of <span class="arithmatex"><span class="MathJax_Preview">\mu*</span><script type="math/tex">\mu*</script></span>, such that <span class="arithmatex"><span class="MathJax_Preview">\mathcal{Q}(\mu)=
-E\{\rho(X_1, \mu)\}</span><script type="math/tex">\mathcal{Q}(\mu)=
-E\{\rho(X_1, \mu)\}</script></span> achieves its minimum at <span class="arithmatex"><span class="MathJax_Preview">\mu=\mu^*</span><script type="math/tex">\mu=\mu^*</script></span>. For <span class="arithmatex"><span class="MathJax_Preview">\rho</span><script type="math/tex">\rho</script></span> is
-<span class="arithmatex"><span class="MathJax_Preview">L^2</span><script type="math/tex">L^2</script></span>-distance <span class="arithmatex"><span class="MathJax_Preview">\mu^*= EX</span><script type="math/tex">\mu^*= EX</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">\rho</span><script type="math/tex">\rho</script></span> is <span class="arithmatex"><span class="MathJax_Preview">L^1</span><script type="math/tex">L^1</script></span>-distance then <span class="arithmatex"><span class="MathJax_Preview">\mu^*</span><script type="math/tex">\mu^*</script></span> is the
-median. If <span class="arithmatex"><span class="MathJax_Preview">\rho(x, \mu) = - \log L_1(x, \mu)</span><script type="math/tex">\rho(x, \mu) = - \log L_1(x, \mu)</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\mu^* =
-\hat\theta_n^{MLE}</span><script type="math/tex">\mu^* =
-\hat\theta_n^{MLE}</script></span>.  Define <span class="arithmatex"><span class="MathJax_Preview">\mathcal{Q}_n(\mu)= \sum_{i=1}^n \rho(x_i,
-\mu)</span><script type="math/tex">\mathcal{Q}_n(\mu)= \sum_{i=1}^n \rho(x_i,
-\mu)</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">J(\mu) = \frac{\partial^2Q}{\partial \mu \partial \mu^T}(\mu)</span><script type="math/tex">J(\mu) = \frac{\partial^2Q}{\partial \mu \partial \mu^T}(\mu)</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">i,j=1, \dots, n</span><script type="math/tex">i,j=1, \dots, n</script></span> and <span class="arithmatex"><span class="MathJax_Preview">K(\mu) = Cov(\partial_\mu(X_1, \mu)</span><script type="math/tex">K(\mu) = Cov(\partial_\mu(X_1, \mu)</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">\mu^* \in
-\mathcal{M}</span><script type="math/tex">\mu^* \in
-\mathcal{M}</script></span>, then <span class="arithmatex"><span class="MathJax_Preview">\hat\mu_n \to \mu^*</span><script type="math/tex">\hat\mu_n \to \mu^*</script></span> in <span class="arithmatex"><span class="MathJax_Preview">P</span><script type="math/tex">P</script></span>, and asymptotic distribution of
-<span class="arithmatex"><span class="MathJax_Preview">\sqrt n (\mu^n-\mu^*)</span><script type="math/tex">\sqrt n (\mu^n-\mu^*)</script></span> is centered gaussian with variance</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>Find a function <span class="arithmatex">\(\rho: E \times \mathcal{M} \to \mathbb{R}\)</span> where <span class="arithmatex">\(\mathcal{M}\)</span>
+is the set of all possible values of <span class="arithmatex">\(\mu*\)</span>, such that <span class="arithmatex">\(\mathcal{Q}(\mu)=
+E\{\rho(X_1, \mu)\}\)</span> achieves its minimum at <span class="arithmatex">\(\mu=\mu^*\)</span>. For <span class="arithmatex">\(\rho\)</span> is
+<span class="arithmatex">\(L^2\)</span>-distance <span class="arithmatex">\(\mu^*= EX\)</span>. If <span class="arithmatex">\(\rho\)</span> is <span class="arithmatex">\(L^1\)</span>-distance then <span class="arithmatex">\(\mu^*\)</span> is the
+median. If <span class="arithmatex">\(\rho(x, \mu) = - \log L_1(x, \mu)\)</span>, then <span class="arithmatex">\(\mu^* =
+\hat\theta_n^{MLE}\)</span>.  Define <span class="arithmatex">\(\mathcal{Q}_n(\mu)= \sum_{i=1}^n \rho(x_i,
+\mu)\)</span>. If <span class="arithmatex">\(J(\mu) = \frac{\partial^2Q}{\partial \mu \partial \mu^T}(\mu)\)</span>,
+<span class="arithmatex">\(i,j=1, \dots, n\)</span> and <span class="arithmatex">\(K(\mu) = Cov(\partial_\mu(X_1, \mu)\)</span>. If <span class="arithmatex">\(\mu^* \in
+\mathcal{M}\)</span>, then <span class="arithmatex">\(\hat\mu_n \to \mu^*\)</span> in <span class="arithmatex">\(P\)</span>, and asymptotic distribution of
+<span class="arithmatex">\(\sqrt n (\mu^n-\mu^*)\)</span> is centered gaussian with variance</p>
+<div class="arithmatex">\[
 \begin{aligned}
 J(\mu^*)^{-1}K(\mu^*)J(\mu^*)^{-1}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-J(\mu^*)^{-1}K(\mu^*)J(\mu^*)^{-1}
-\end{aligned}
-</script>
-</div>
+\]</div>
 <h3 id="hypothesis">Hypothesis<a class="headerlink" href="#hypothesis" title="Permanent link">&para;</a></h3>
-<p>T-test for <span class="arithmatex"><span class="MathJax_Preview">\sigma^2</span><script type="math/tex">\sigma^2</script></span> unknown for gaussian, Wald's test for asymptotic
-normality of <span class="arithmatex"><span class="MathJax_Preview">MLE</span><script type="math/tex">MLE</script></span>, multivariate parameters (implicit hypothesis). Goodness of
-fit test. For <span class="arithmatex"><span class="MathJax_Preview">H_0: \mu_x = \mu_y</span><script type="math/tex">H_0: \mu_x = \mu_y</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_1 = \mu_x \neq \mu_y</span><script type="math/tex">H_1 = \mu_x \neq \mu_y</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">m=cn</span><script type="math/tex">m=cn</script></span> as
-<span class="arithmatex"><span class="MathJax_Preview">n\to \infty</span><script type="math/tex">n\to \infty</script></span>,</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>T-test for <span class="arithmatex">\(\sigma^2\)</span> unknown for gaussian, Wald's test for asymptotic
+normality of <span class="arithmatex">\(MLE\)</span>, multivariate parameters (implicit hypothesis). Goodness of
+fit test. For <span class="arithmatex">\(H_0: \mu_x = \mu_y\)</span>, <span class="arithmatex">\(H_1 = \mu_x \neq \mu_y\)</span>. If <span class="arithmatex">\(m=cn\)</span> as
+<span class="arithmatex">\(n\to \infty\)</span>,</p>
+<div class="arithmatex">\[
 \begin{aligned}
 T_{n, m} = \frac{\bar X_n - \bar Y_m - (\mu_x - \mu_y)}{\sqrt{\hat \sigma_x^2/n + \hat \sigma_y^2/m}} \to \mathcal{N}(0, 1)
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-T_{n, m} = \frac{\bar X_n - \bar Y_m - (\mu_x - \mu_y)}{\sqrt{\hat \sigma_x^2/n + \hat \sigma_y^2/m}} \to \mathcal{N}(0, 1)
-\end{aligned}
-</script>
-</div>
-<p>where <span class="arithmatex"><span class="MathJax_Preview">\sigma_x^2</span><script type="math/tex">\sigma_x^2</script></span> and <span class="arithmatex"><span class="MathJax_Preview">\sigma_y^2</span><script type="math/tex">\sigma_y^2</script></span> are the unbiased estimator of variance of
-<span class="arithmatex"><span class="MathJax_Preview">X</span><script type="math/tex">X</script></span> and <span class="arithmatex"><span class="MathJax_Preview">Y</span><script type="math/tex">Y</script></span>. Rejection region is of type <span class="arithmatex"><span class="MathJax_Preview">{T_{n, m} &gt; q_\alpha}</span><script type="math/tex">{T_{n, m} &gt; q_\alpha}</script></span>. One sided,
-two sample test. If <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">m</span><script type="math/tex">m</script></span> are small, we can't apply Slutsky.</p>
-<p>The <span class="arithmatex"><span class="MathJax_Preview">\chi^2</span><script type="math/tex">\chi^2</script></span> distribution with <span class="arithmatex"><span class="MathJax_Preview">d &gt; 0</span><script type="math/tex">d &gt; 0</script></span> degree of freedom is the law of
-<span class="arithmatex"><span class="MathJax_Preview">\sum_{i=1}^d Z_i</span><script type="math/tex">\sum_{i=1}^d Z_i</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">Z_i</span><script type="math/tex">Z_i</script></span> are iid standard Gaussian. <span class="arithmatex"><span class="MathJax_Preview">\chi^2_2 =
-Exp(1/2)</span><script type="math/tex">\chi^2_2 =
-Exp(1/2)</script></span>. PDF is <span class="arithmatex"><span class="MathJax_Preview">\Gamma(d/2, 1/2)</span><script type="math/tex">\Gamma(d/2, 1/2)</script></span>. Properties for <span class="arithmatex"><span class="MathJax_Preview">V \sim \chi^2_d</span><script type="math/tex">V \sim \chi^2_d</script></span>. <span class="arithmatex"><span class="MathJax_Preview">EV =
-d</span><script type="math/tex">EV =
-d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">var(V) = 2d</span><script type="math/tex">var(V) = 2d</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">S_n</span><script type="math/tex">S_n</script></span> is the biased sample variance, then <span class="arithmatex"><span class="MathJax_Preview">\bar X_n \perp
-S_n</span><script type="math/tex">\bar X_n \perp
-S_n</script></span> for all <span class="arithmatex"><span class="MathJax_Preview">n</span><script type="math/tex">n</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">nS_n/\sigma^2 \sim \chi^2_{n-1}</span><script type="math/tex">nS_n/\sigma^2 \sim \chi^2_{n-1}</script></span>.</p>
-<p>For <span class="arithmatex"><span class="MathJax_Preview">d \in \mathbb{N}^*</span><script type="math/tex">d \in \mathbb{N}^*</script></span>, the Student's <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span> distribution with <span class="arithmatex"><span class="MathJax_Preview">d</span><script type="math/tex">d</script></span> d.o.f <span class="arithmatex"><span class="MathJax_Preview">t_d</span><script type="math/tex">t_d</script></span>
-is the law of the random variable <span class="arithmatex"><span class="MathJax_Preview">Z/\sqrt{V/d}</span><script type="math/tex">Z/\sqrt{V/d}</script></span> where <span class="arithmatex"><span class="MathJax_Preview">Z \sim \mathcal{N}(0,
-1)</span><script type="math/tex">Z \sim \mathcal{N}(0,
-1)</script></span> and <span class="arithmatex"><span class="MathJax_Preview">V \sim \chi^2_d</span><script type="math/tex">V \sim \chi^2_d</script></span> and <span class="arithmatex"><span class="MathJax_Preview">Z \perp V</span><script type="math/tex">Z \perp V</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">T_n = \sqrt n \bar X_n/\sqrt{
-\tilde S_n}</span><script type="math/tex">T_n = \sqrt n \bar X_n/\sqrt{
-\tilde S_n}</script></span>, then $T_n \sim <span class="arithmatex"><span class="MathJax_Preview">t_{n-1}</span><script type="math/tex">t_{n-1}</script></span>. Student's <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span> test with non asymptotic
-level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> is of type <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha = 1(\vert T_n \vert &gt;
-q_{\alpha/2})</span><script type="math/tex">\psi_\alpha = 1(\vert T_n \vert &gt;
-q_{\alpha/2})</script></span>. One sided we have <span class="arithmatex"><span class="MathJax_Preview">\psi_\alpha = 1(T_n &gt; q_{\alpha})</span><script type="math/tex">\psi_\alpha = 1(T_n &gt; q_{\alpha})</script></span>. For two
-sample <span class="arithmatex"><span class="MathJax_Preview">T-test</span><script type="math/tex">T-test</script></span>, Test statistics is the same as with normality, but the degree
+\]</div>
+<p>where <span class="arithmatex">\(\sigma_x^2\)</span> and <span class="arithmatex">\(\sigma_y^2\)</span> are the unbiased estimator of variance of
+<span class="arithmatex">\(X\)</span> and <span class="arithmatex">\(Y\)</span>. Rejection region is of type <span class="arithmatex">\({T_{n, m} &gt; q_\alpha}\)</span>. One sided,
+two sample test. If <span class="arithmatex">\(n\)</span>, and <span class="arithmatex">\(m\)</span> are small, we can't apply Slutsky.</p>
+<p>The <span class="arithmatex">\(\chi^2\)</span> distribution with <span class="arithmatex">\(d &gt; 0\)</span> degree of freedom is the law of
+<span class="arithmatex">\(\sum_{i=1}^d Z_i\)</span>, where <span class="arithmatex">\(Z_i\)</span> are iid standard Gaussian. <span class="arithmatex">\(\chi^2_2 =
+Exp(1/2)\)</span>. PDF is <span class="arithmatex">\(\Gamma(d/2, 1/2)\)</span>. Properties for <span class="arithmatex">\(V \sim \chi^2_d\)</span>. <span class="arithmatex">\(EV =
+d\)</span>, <span class="arithmatex">\(var(V) = 2d\)</span>. If <span class="arithmatex">\(S_n\)</span> is the biased sample variance, then <span class="arithmatex">\(\bar X_n \perp
+S_n\)</span> for all <span class="arithmatex">\(n\)</span>, and <span class="arithmatex">\(nS_n/\sigma^2 \sim \chi^2_{n-1}\)</span>.</p>
+<p>For <span class="arithmatex">\(d \in \mathbb{N}^*\)</span>, the Student's <span class="arithmatex">\(T\)</span> distribution with <span class="arithmatex">\(d\)</span> d.o.f <span class="arithmatex">\(t_d\)</span>
+is the law of the random variable <span class="arithmatex">\(Z/\sqrt{V/d}\)</span> where <span class="arithmatex">\(Z \sim \mathcal{N}(0,
+1)\)</span> and <span class="arithmatex">\(V \sim \chi^2_d\)</span> and <span class="arithmatex">\(Z \perp V\)</span>. If <span class="arithmatex">\(T_n = \sqrt n \bar X_n/\sqrt{
+\tilde S_n}\)</span>, then $T_n \sim <span class="arithmatex">\(t_{n-1}\)</span>. Student's <span class="arithmatex">\(T\)</span> test with non asymptotic
+level <span class="arithmatex">\(\alpha\)</span> is of type <span class="arithmatex">\(\psi_\alpha = 1(\vert T_n \vert &gt;
+q_{\alpha/2})\)</span>. One sided we have <span class="arithmatex">\(\psi_\alpha = 1(T_n &gt; q_{\alpha})\)</span>. For two
+sample <span class="arithmatex">\(T-test\)</span>, Test statistics is the same as with normality, but the degree
 of freedom is defined by Welch-Satterhwaite formula.</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<div class="arithmatex">\[
 \begin{aligned}
 N = \Big(\frac{\sigma_x^4}{n^2(n-1)} + \frac{\sigma_y^4}{m^2(m-1)}\Big)^{-1}(\sigma_x^2/n + \sigma_y^2/m)^2
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-N = \Big(\frac{\sigma_x^4}{n^2(n-1)} + \frac{\sigma_y^4}{m^2(m-1)}\Big)^{-1}(\sigma_x^2/n + \sigma_y^2/m)^2
-\end{aligned}
-</script>
-</div>
-<p>Advantage of <span class="arithmatex"><span class="MathJax_Preview">T</span><script type="math/tex">T</script></span>-test exact test, drawback of popluation is gaussian.</p>
-<p>Test on MLE. If <span class="arithmatex"><span class="MathJax_Preview">\theta \in \mathbb{R}^d</span><script type="math/tex">\theta \in \mathbb{R}^d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_0: \theta = \theta_0</span><script type="math/tex">H_0: \theta = \theta_0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_1:
-\theta \neq \theta_0</span><script type="math/tex">H_1:
-\theta \neq \theta_0</script></span>, then under <span class="arithmatex"><span class="MathJax_Preview">H_0</span><script type="math/tex">H_0</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">\sqrt{n}I(\hat\theta_n^{MLE})^{1/2}(\hat\theta_n^{MLE} - \theta_0) \to
-\mathcal{N}_d(0, 1)</span><script type="math/tex">\sqrt{n}I(\hat\theta_n^{MLE})^{1/2}(\hat\theta_n^{MLE} - \theta_0) \to
-\mathcal{N}_d(0, 1)</script></span> in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Hence by squaring we get in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span></p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>Advantage of <span class="arithmatex">\(T\)</span>-test exact test, drawback of popluation is gaussian.</p>
+<p>Test on MLE. If <span class="arithmatex">\(\theta \in \mathbb{R}^d\)</span>, <span class="arithmatex">\(H_0: \theta = \theta_0\)</span>, <span class="arithmatex">\(H_1:
+\theta \neq \theta_0\)</span>, then under <span class="arithmatex">\(H_0\)</span>,
+<span class="arithmatex">\(\sqrt{n}I(\hat\theta_n^{MLE})^{1/2}(\hat\theta_n^{MLE} - \theta_0) \to
+\mathcal{N}_d(0, 1)\)</span> in <span class="arithmatex">\((d)\)</span>. Hence by squaring we get in <span class="arithmatex">\((d)\)</span></p>
+<div class="arithmatex">\[
 \begin{aligned}
 n (\hat\theta_n^{MLE} - \theta_0)^T I(\hat\theta_n^{MLE})(\hat\theta_n^{MLE} - \theta_0) \to \chi^2_d
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-n (\hat\theta_n^{MLE} - \theta_0)^T I(\hat\theta_n^{MLE})(\hat\theta_n^{MLE} - \theta_0) \to \chi^2_d
-\end{aligned}
-</script>
-</div>
-<p>The left side of the equation is denoted as <span class="arithmatex"><span class="MathJax_Preview">T_n</span><script type="math/tex">T_n</script></span>. The Wald's test with
-asymptotic level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span> is <span class="arithmatex"><span class="MathJax_Preview">\psi = 1(T_n &gt; q_\alpha)</span><script type="math/tex">\psi = 1(T_n &gt; q_\alpha)</script></span> with <span class="arithmatex"><span class="MathJax_Preview">q_\alpha</span><script type="math/tex">q_\alpha</script></span> is the
-<span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> quantile of <span class="arithmatex"><span class="MathJax_Preview">\chi_d^2</span><script type="math/tex">\chi_d^2</script></span>. Wald test also valid if <span class="arithmatex"><span class="MathJax_Preview">H_1</span><script type="math/tex">H_1</script></span> is one sided,
+\]</div>
+<p>The left side of the equation is denoted as <span class="arithmatex">\(T_n\)</span>. The Wald's test with
+asymptotic level <span class="arithmatex">\(\alpha\)</span> is <span class="arithmatex">\(\psi = 1(T_n &gt; q_\alpha)\)</span> with <span class="arithmatex">\(q_\alpha\)</span> is the
+<span class="arithmatex">\(1-\alpha\)</span> quantile of <span class="arithmatex">\(\chi_d^2\)</span>. Wald test also valid if <span class="arithmatex">\(H_1\)</span> is one sided,
 but less powerful.</p>
-<p>Test on log likelihood: for checking if models with <span class="arithmatex"><span class="MathJax_Preview">d</span><script type="math/tex">d</script></span> parameters can be
-assumed, we can use Wilk's Theorem. If we assume the big model has <span class="arithmatex"><span class="MathJax_Preview">r</span><script type="math/tex">r</script></span> more
-dimension than the smaller model, <span class="arithmatex"><span class="MathJax_Preview">\theta^{MLE}_n</span><script type="math/tex">\theta^{MLE}_n</script></span> is the MLE and <span class="arithmatex"><span class="MathJax_Preview">\theta_n^c</span><script type="math/tex">\theta_n^c</script></span> is
+<p>Test on log likelihood: for checking if models with <span class="arithmatex">\(d\)</span> parameters can be
+assumed, we can use Wilk's Theorem. If we assume the big model has <span class="arithmatex">\(r\)</span> more
+dimension than the smaller model, <span class="arithmatex">\(\theta^{MLE}_n\)</span> is the MLE and <span class="arithmatex">\(\theta_n^c\)</span> is
 the constrained MLE the smaller model, then</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<div class="arithmatex">\[
 \begin{aligned}
 T_n = 2\{l_n(\theta_n) - l_n(\theta_n^c)\} \to \chi^2_{d-r}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-T_n = 2\{l_n(\theta_n) - l_n(\theta_n^c)\} \to \chi^2_{d-r}
-\end{aligned}
-</script>
-</div>
-<p>in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>. Where <span class="arithmatex"><span class="MathJax_Preview">l(\cdot)</span><script type="math/tex">l(\cdot)</script></span> is the log-likelhood as a function of
-<span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span>. The test is then <span class="arithmatex"><span class="MathJax_Preview">\psi = 1(T_n &gt; q_\alpha)</span><script type="math/tex">\psi = 1(T_n &gt; q_\alpha)</script></span> with <span class="arithmatex"><span class="MathJax_Preview">q_\alpha</span><script type="math/tex">q_\alpha</script></span> the
-<span class="arithmatex"><span class="MathJax_Preview">(1-\alpha)</span><script type="math/tex">(1-\alpha)</script></span> quantiles of <span class="arithmatex"><span class="MathJax_Preview">\chi^2_{d-r}</span><script type="math/tex">\chi^2_{d-r}</script></span>.</p>
-<p>Implicit hypotheses: if <span class="arithmatex"><span class="MathJax_Preview">\theta \in \mathbb{R}^d</span><script type="math/tex">\theta \in \mathbb{R}^d</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">g: \mathbb{R}^d \to
-\mathbb{R}^k</span><script type="math/tex">g: \mathbb{R}^d \to
-\mathbb{R}^k</script></span>, <span class="arithmatex"><span class="MathJax_Preview">k&lt;d</span><script type="math/tex">k&lt;d</script></span>, <span class="arithmatex"><span class="MathJax_Preview">g\in C^1(\mathbb{R})</span><script type="math/tex">g\in C^1(\mathbb{R})</script></span>. If <span class="arithmatex"><span class="MathJax_Preview">H_0: g(\theta) = 0</span><script type="math/tex">H_0: g(\theta) = 0</script></span>, <span class="arithmatex"><span class="MathJax_Preview">H_1:
-g(\theta) \neq 0</span><script type="math/tex">H_1:
-g(\theta) \neq 0</script></span>. Then <span class="arithmatex"><span class="MathJax_Preview">\Delta</span><script type="math/tex">\Delta</script></span> method and assuming <span class="arithmatex"><span class="MathJax_Preview">g(\theta) = 0</span><script type="math/tex">g(\theta) = 0</script></span> we get</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>in <span class="arithmatex">\((d)\)</span>. Where <span class="arithmatex">\(l(\cdot)\)</span> is the log-likelhood as a function of
+<span class="arithmatex">\(\theta\)</span>. The test is then <span class="arithmatex">\(\psi = 1(T_n &gt; q_\alpha)\)</span> with <span class="arithmatex">\(q_\alpha\)</span> the
+<span class="arithmatex">\((1-\alpha)\)</span> quantiles of <span class="arithmatex">\(\chi^2_{d-r}\)</span>.</p>
+<p>Implicit hypotheses: if <span class="arithmatex">\(\theta \in \mathbb{R}^d\)</span>, and <span class="arithmatex">\(g: \mathbb{R}^d \to
+\mathbb{R}^k\)</span>, <span class="arithmatex">\(k&lt;d\)</span>, <span class="arithmatex">\(g\in C^1(\mathbb{R})\)</span>. If <span class="arithmatex">\(H_0: g(\theta) = 0\)</span>, <span class="arithmatex">\(H_1:
+g(\theta) \neq 0\)</span>. Then <span class="arithmatex">\(\Delta\)</span> method and assuming <span class="arithmatex">\(g(\theta) = 0\)</span> we get</p>
+<div class="arithmatex">\[
 \begin{aligned}
 T_n = n g(\hat\theta_n) \Gamma^{-1}(\hat\theta_n) g(\hat \theta_n) \to \chi^2_k,
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-T_n = n g(\hat\theta_n) \Gamma^{-1}(\hat\theta_n) g(\hat \theta_n) \to \chi^2_k,
-\end{aligned}
-</script>
-</div>
-<p>in <span class="arithmatex"><span class="MathJax_Preview">(d)</span><script type="math/tex">(d)</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">\Gamma(\theta) = \nabla g(\theta)^T \Sigma(\theta) \nabla
-g(\theta) \in \mathbb{R}^{k\times k}</span><script type="math/tex">\Gamma(\theta) = \nabla g(\theta)^T \Sigma(\theta) \nabla
-g(\theta) \in \mathbb{R}^{k\times k}</script></span>. Check if <span class="arithmatex"><span class="MathJax_Preview">T_n &gt; q_\alpha</span><script type="math/tex">T_n &gt; q_\alpha</script></span> for <span class="arithmatex"><span class="MathJax_Preview">q_\alpha</span><script type="math/tex">q_\alpha</script></span>
-being the <span class="arithmatex"><span class="MathJax_Preview">1-\alpha</span><script type="math/tex">1-\alpha</script></span> quantile of <span class="arithmatex"><span class="MathJax_Preview">\chi^2_k</span><script type="math/tex">\chi^2_k</script></span>.</p>
-<p>Goodness of fit: for discrete case, with <span class="arithmatex"><span class="MathJax_Preview">K</span><script type="math/tex">K</script></span> distinct values,</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>in <span class="arithmatex">\((d)\)</span>, where <span class="arithmatex">\(\Gamma(\theta) = \nabla g(\theta)^T \Sigma(\theta) \nabla
+g(\theta) \in \mathbb{R}^{k\times k}\)</span>. Check if <span class="arithmatex">\(T_n &gt; q_\alpha\)</span> for <span class="arithmatex">\(q_\alpha\)</span>
+being the <span class="arithmatex">\(1-\alpha\)</span> quantile of <span class="arithmatex">\(\chi^2_k\)</span>.</p>
+<p>Goodness of fit: for discrete case, with <span class="arithmatex">\(K\)</span> distinct values,</p>
+<div class="arithmatex">\[
 \begin{aligned}
 T_n = n \sum_{j=1}^K (\hat p_j - p^0_j)^2/p^0_j \to \chi^2_{\textbf{K-1}}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-T_n = n \sum_{j=1}^K (\hat p_j - p^0_j)^2/p^0_j \to \chi^2_{\textbf{K-1}}
-\end{aligned}
-</script>
-</div>
-<p>Use the <span class="arithmatex"><span class="MathJax_Preview">T_n</span><script type="math/tex">T_n</script></span> and <span class="arithmatex"><span class="MathJax_Preview">\chi^2_{K-1}</span><script type="math/tex">\chi^2_{K-1}</script></span> to make the test and <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>-values.</p>
-<p>Empirical CDF: <span class="arithmatex"><span class="MathJax_Preview">F_n(t) = 1/n \sum_{i=1}^n 1(X_i \leq t)</span><script type="math/tex">F_n(t) = 1/n \sum_{i=1}^n 1(X_i \leq t)</script></span>. Glivenko-Cantelli
-Theorem <span class="arithmatex"><span class="MathJax_Preview">\sum_{t\in \mathbb{R}} \vert F_n(t) - F(t) \vert \to 0</span><script type="math/tex">\sum_{t\in \mathbb{R}} \vert F_n(t) - F(t) \vert \to 0</script></span> a.s. By CLT,
-<span class="arithmatex"><span class="MathJax_Preview">F_n(t)</span><script type="math/tex">F_n(t)</script></span> converge <span class="arithmatex"><span class="MathJax_Preview">F(t)</span><script type="math/tex">F(t)</script></span> with variance <span class="arithmatex"><span class="MathJax_Preview">F(t) (1-F(t))</span><script type="math/tex">F(t) (1-F(t))</script></span>. Donsker theorem
+\]</div>
+<p>Use the <span class="arithmatex">\(T_n\)</span> and <span class="arithmatex">\(\chi^2_{K-1}\)</span> to make the test and <span class="arithmatex">\(p\)</span>-values.</p>
+<p>Empirical CDF: <span class="arithmatex">\(F_n(t) = 1/n \sum_{i=1}^n 1(X_i \leq t)\)</span>. Glivenko-Cantelli
+Theorem <span class="arithmatex">\(\sum_{t\in \mathbb{R}} \vert F_n(t) - F(t) \vert \to 0\)</span> a.s. By CLT,
+<span class="arithmatex">\(F_n(t)\)</span> converge <span class="arithmatex">\(F(t)\)</span> with variance <span class="arithmatex">\(F(t) (1-F(t))\)</span>. Donsker theorem
 provides the distribution of of Glivenko-Cantelli statistics (supremum brownian
-bridge). If <span class="arithmatex"><span class="MathJax_Preview">H_0: F = F^0</span><script type="math/tex">H_0: F = F^0</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">H_1: F \neq F^0</span><script type="math/tex">H_1: F \neq F^0</script></span>. then with Kolmogorv-Smirnov
-let <span class="arithmatex"><span class="MathJax_Preview">T_n = \sup_{t \in \mathbb{R}} \sqrt n \vert F_n(t) - F^0(t)\vert</span><script type="math/tex">T_n = \sup_{t \in \mathbb{R}} \sqrt n \vert F_n(t) - F^0(t)\vert</script></span>, then use a
-pivot and check the KS test. Otherwise check the <span class="arithmatex"><span class="MathJax_Preview">Q-Q</span><script type="math/tex">Q-Q</script></span> plots.</p>
+bridge). If <span class="arithmatex">\(H_0: F = F^0\)</span>, and <span class="arithmatex">\(H_1: F \neq F^0\)</span>. then with Kolmogorv-Smirnov
+let <span class="arithmatex">\(T_n = \sup_{t \in \mathbb{R}} \sqrt n \vert F_n(t) - F^0(t)\vert\)</span>, then use a
+pivot and check the KS test. Otherwise check the <span class="arithmatex">\(Q-Q\)</span> plots.</p>
 <h3 id="lm">LM<a class="headerlink" href="#lm" title="Permanent link">&para;</a></h3>
-<p>The regression function <span class="arithmatex"><span class="MathJax_Preview">f(x) = E[Y\vert X= x]</span><script type="math/tex">f(x) = E[Y\vert X= x]</script></span> is the regression function. The least square estimator is</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>The regression function <span class="arithmatex">\(f(x) = E[Y\vert X= x]\)</span> is the regression function. The least square estimator is</p>
+<div class="arithmatex">\[
 \begin{aligned}
 \hat \beta = \textrm{arg}\min_{\beta \in \mathbb{R}^p} \sum_{i=1}^n (Y_i - X_i^T\beta)^2
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-\hat \beta = \textrm{arg}\min_{\beta \in \mathbb{R}^p} \sum_{i=1}^n (Y_i - X_i^T\beta)^2
-\end{aligned}
-</script>
-</div>
-<p>For statistical inference, the design matrix is deterministic with rank <span class="arithmatex"><span class="MathJax_Preview">p</span><script type="math/tex">p</script></span>,
-noise are iid gaussian with same unknown variance. <span class="arithmatex"><span class="MathJax_Preview">\hat\sigma^2 = (n-p)^{-1}
-\vert\vert Y - X\hat\beta\vert\vert^2_2</span><script type="math/tex">\hat\sigma^2 = (n-p)^{-1}
-\vert\vert Y - X\hat\beta\vert\vert^2_2</script></span>. Theorems: <span class="arithmatex"><span class="MathJax_Preview">(n-p) \hat \sigma^2/\sigma^2
-\sim \chi^2_{n-p}</span><script type="math/tex">(n-p) \hat \sigma^2/\sigma^2
-\sim \chi^2_{n-p}</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">\hat \beta \perp \hat\sigma^2</span><script type="math/tex">\hat \beta \perp \hat\sigma^2</script></span>. Significance test, for
-<span class="arithmatex"><span class="MathJax_Preview">H_0: \beta_j = 0</span><script type="math/tex">H_0: \beta_j = 0</script></span> vs <span class="arithmatex"><span class="MathJax_Preview">H_1: \beta_j = 0</span><script type="math/tex">H_1: \beta_j = 0</script></span>, if <span class="arithmatex"><span class="MathJax_Preview">\gamma_j</span><script type="math/tex">\gamma_j</script></span> is the <span class="arithmatex"><span class="MathJax_Preview">j</span><script type="math/tex">j</script></span>-th diagnoial coefficient of <span class="arithmatex"><span class="MathJax_Preview">(X^TX)^{-1}</span><script type="math/tex">(X^TX)^{-1}</script></span>, then</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>For statistical inference, the design matrix is deterministic with rank <span class="arithmatex">\(p\)</span>,
+noise are iid gaussian with same unknown variance. <span class="arithmatex">\(\hat\sigma^2 = (n-p)^{-1}
+\vert\vert Y - X\hat\beta\vert\vert^2_2\)</span>. Theorems: <span class="arithmatex">\((n-p) \hat \sigma^2/\sigma^2
+\sim \chi^2_{n-p}\)</span>, and <span class="arithmatex">\(\hat \beta \perp \hat\sigma^2\)</span>. Significance test, for
+<span class="arithmatex">\(H_0: \beta_j = 0\)</span> vs <span class="arithmatex">\(H_1: \beta_j = 0\)</span>, if <span class="arithmatex">\(\gamma_j\)</span> is the <span class="arithmatex">\(j\)</span>-th diagnoial coefficient of <span class="arithmatex">\((X^TX)^{-1}\)</span>, then</p>
+<div class="arithmatex">\[
 \begin{aligned}
 T_n^{(j)} = \frac{\hat \beta_j - \beta_j}{\sqrt{\hat \sigma^2 \gamma_j}} \sim t_{n-p}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-T_n^{(j)} = \frac{\hat \beta_j - \beta_j}{\sqrt{\hat \sigma^2 \gamma_j}} \sim t_{n-p}
-\end{aligned}
-</script>
-</div>
-<p>Test with non asymptotic level <span class="arithmatex"><span class="MathJax_Preview">\alpha</span><script type="math/tex">\alpha</script></span>, check <span class="arithmatex"><span class="MathJax_Preview">\vert T_n^{(j)} \vert &gt;
-q_{\alpha/2}(t_{n-p})</span><script type="math/tex">\vert T_n^{(j)} \vert &gt;
-q_{\alpha/2}(t_{n-p})</script></span>, where <span class="arithmatex"><span class="MathJax_Preview">q_{\alpha/2}(t_{n-p})</span><script type="math/tex">q_{\alpha/2}(t_{n-p})</script></span> for <span class="arithmatex"><span class="MathJax_Preview">1-\alpha/2</span><script type="math/tex">1-\alpha/2</script></span> quantile
-of <span class="arithmatex"><span class="MathJax_Preview">t_{n-p}</span><script type="math/tex">t_{n-p}</script></span>.</p>
+\]</div>
+<p>Test with non asymptotic level <span class="arithmatex">\(\alpha\)</span>, check <span class="arithmatex">\(\vert T_n^{(j)} \vert &gt;
+q_{\alpha/2}(t_{n-p})\)</span>, where <span class="arithmatex">\(q_{\alpha/2}(t_{n-p})\)</span> for <span class="arithmatex">\(1-\alpha/2\)</span> quantile
+of <span class="arithmatex">\(t_{n-p}\)</span>.</p>
 <h3 id="glm">GLM<a class="headerlink" href="#glm" title="Permanent link">&para;</a></h3>
-<p>Generalized linear models have two components <span class="arithmatex"><span class="MathJax_Preview">Y</span><script type="math/tex">Y</script></span> continuous r.v with $Y \vert
-X = x $ following some distribution with mean <span class="arithmatex"><span class="MathJax_Preview">\mu(x) = g^{-1}(x^T\beta)</span><script type="math/tex">\mu(x) = g^{-1}(x^T\beta)</script></span>, the
-regression function, <span class="arithmatex"><span class="MathJax_Preview">g</span><script type="math/tex">g</script></span> is the link function. For poisson <span class="arithmatex"><span class="MathJax_Preview">g(x) =
-x^{-1}</span><script type="math/tex">g(x) =
-x^{-1}</script></span>. Exponential family: density has the form</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+<p>Generalized linear models have two components <span class="arithmatex">\(Y\)</span> continuous r.v with $Y \vert
+X = x $ following some distribution with mean <span class="arithmatex">\(\mu(x) = g^{-1}(x^T\beta)\)</span>, the
+regression function, <span class="arithmatex">\(g\)</span> is the link function. For poisson <span class="arithmatex">\(g(x) =
+x^{-1}\)</span>. Exponential family: density has the form</p>
+<div class="arithmatex">\[
 \begin{aligned}
 f_\theta(y) = h(y) \exp[&lt;\vec{\eta}(\theta), \vec{T}(y)&gt; - B(\theta)].
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-f_\theta(y) = h(y) \exp[&lt;\vec{\eta}(\theta), \vec{T}(y)&gt; - B(\theta)].
-\end{aligned}
-</script>
-</div>
-<p>For gaussian, if <span class="arithmatex"><span class="MathJax_Preview">\mu, \sigma^2</span><script type="math/tex">\mu, \sigma^2</script></span> is unkown, then <span class="arithmatex"><span class="MathJax_Preview">\theta = (\mu/\sigma^2,
--1/2\sigma^2)</span><script type="math/tex">\theta = (\mu/\sigma^2,
--1/2\sigma^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T(y) = (y, y^2)</span><script type="math/tex">T(y) = (y, y^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">B(\theta) = \mu^2/(2\sigma^2)+\log(\sigma
-\sqrt{2\pi}</span><script type="math/tex">B(\theta) = \mu^2/(2\sigma^2)+\log(\sigma
-\sqrt{2\pi}</script></span>. If only <span class="arithmatex"><span class="MathJax_Preview">\mu</span><script type="math/tex">\mu</script></span> is unkown, <span class="arithmatex"><span class="MathJax_Preview">\eta = (\mu/\sigma^2)</span><script type="math/tex">\eta = (\mu/\sigma^2)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">T(y) = y</span><script type="math/tex">T(y) = y</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">B(\theta) = \mu^2/2\sigma^2</span><script type="math/tex">B(\theta) = \mu^2/2\sigma^2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">h(y) =
-\exp(y^2/2\sigma^2)/\sqrt{2\pi\sigma^2}</span><script type="math/tex">h(y) =
-\exp(y^2/2\sigma^2)/\sqrt{2\pi\sigma^2}</script></span>. Poisson, Bernouilli, Gamma, Inverse
-Gamma, Inverse Gaussian, <span class="arithmatex"><span class="MathJax_Preview">\chi^2</span><script type="math/tex">\chi^2</script></span>, Beta, Binomial, negative binomial are also
-exponential. For <span class="arithmatex"><span class="MathJax_Preview">y\in \mathbb{R}</span><script type="math/tex">y\in \mathbb{R}</script></span> and <span class="arithmatex"><span class="MathJax_Preview">k=1</span><script type="math/tex">k=1</script></span></p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+\]</div>
+<p>For gaussian, if <span class="arithmatex">\(\mu, \sigma^2\)</span> is unkown, then <span class="arithmatex">\(\theta = (\mu/\sigma^2,
+-1/2\sigma^2)\)</span>, <span class="arithmatex">\(T(y) = (y, y^2)\)</span>, <span class="arithmatex">\(B(\theta) = \mu^2/(2\sigma^2)+\log(\sigma
+\sqrt{2\pi}\)</span>. If only <span class="arithmatex">\(\mu\)</span> is unkown, <span class="arithmatex">\(\eta = (\mu/\sigma^2)\)</span>, <span class="arithmatex">\(T(y) = y\)</span>,
+<span class="arithmatex">\(B(\theta) = \mu^2/2\sigma^2\)</span>, <span class="arithmatex">\(h(y) =
+\exp(y^2/2\sigma^2)/\sqrt{2\pi\sigma^2}\)</span>. Poisson, Bernouilli, Gamma, Inverse
+Gamma, Inverse Gaussian, <span class="arithmatex">\(\chi^2\)</span>, Beta, Binomial, negative binomial are also
+exponential. For <span class="arithmatex">\(y\in \mathbb{R}\)</span> and <span class="arithmatex">\(k=1\)</span></p>
+<div class="arithmatex">\[
 \begin{aligned}
 f_\theta(y) = \exp\Big\{\frac{y\theta - b(\theta)}{\phi} + c(y, \phi)\Big\}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-f_\theta(y) = \exp\Big\{\frac{y\theta - b(\theta)}{\phi} + c(y, \phi)\Big\}
-\end{aligned}
-</script>
-</div>
-<p>If <span class="arithmatex"><span class="MathJax_Preview">\phi</span><script type="math/tex">\phi</script></span> the dispersion parameter is known, then <span class="arithmatex"><span class="MathJax_Preview">\theta</span><script type="math/tex">\theta</script></span> is the only
+\]</div>
+<p>If <span class="arithmatex">\(\phi\)</span> the dispersion parameter is known, then <span class="arithmatex">\(\theta\)</span> is the only
 canonical parameter, if unkown, may/may not be a two parameter exp. family. For
-Gaussian with known <span class="arithmatex"><span class="MathJax_Preview">\sigma^2</span><script type="math/tex">\sigma^2</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\theta=\mu</span><script type="math/tex">\theta=\mu</script></span>, <span class="arithmatex"><span class="MathJax_Preview">\phi=\sigma^2</span><script type="math/tex">\phi=\sigma^2</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">b(\theta)=\theta^2/2</span><script type="math/tex">b(\theta)=\theta^2/2</script></span>. For poisson, <span class="arithmatex"><span class="MathJax_Preview">b(\theta)=e^\theta^</span><script type="math/tex">b(\theta)=e^\theta^</script></span>, bernouilli
-<span class="arithmatex"><span class="MathJax_Preview">b(\theta) = \log(1 + e^\theta)</span><script type="math/tex">b(\theta) = \log(1 + e^\theta)</script></span>. For gamma, <span class="arithmatex"><span class="MathJax_Preview">b(\theta)=-\log(-\theta)</span><script type="math/tex">b(\theta)=-\log(-\theta)</script></span>. For
-exp. family, <span class="arithmatex"><span class="MathJax_Preview">E[\partial_\theta l] = 0</span><script type="math/tex">E[\partial_\theta l] = 0</script></span>,
-<span class="arithmatex"><span class="MathJax_Preview">E[\partial^2_{\theta^2} l] + E[\{\partial_\theta l\}^2] = 0</span><script type="math/tex">E[\partial^2_{\theta^2} l] + E[\{\partial_\theta l\}^2] = 0</script></span>, leading to
-<span class="arithmatex"><span class="MathJax_Preview">E[Y] = b'(\theta)</span><script type="math/tex">E[Y] = b'(\theta)</script></span>, and <span class="arithmatex"><span class="MathJax_Preview">Var(Y) = b''(\theta)\phi</span><script type="math/tex">Var(Y) = b''(\theta)\phi</script></span>. The link function has to
-be bijective and <span class="arithmatex"><span class="MathJax_Preview">C^1</span><script type="math/tex">C^1</script></span>. For discrete, link map <span class="arithmatex"><span class="MathJax_Preview">\mathbb{R}_+^*</span><script type="math/tex">\mathbb{R}_+^*</script></span> to
-<span class="arithmatex"><span class="MathJax_Preview">\mathbb{R}</span><script type="math/tex">\mathbb{R}</script></span>. For Bernouilli, logit function is
-<span class="arithmatex"><span class="MathJax_Preview">\log[\mu(x)/\{1-\mu(X)]=X^T\beta</span><script type="math/tex">\log[\mu(x)/\{1-\mu(X)]=X^T\beta</script></span>, or probit with inverse Gaussian cdf as
-link. Canonical link <span class="arithmatex"><span class="MathJax_Preview">g(\mu) = \theta</span><script type="math/tex">g(\mu) = \theta</script></span>. Since <span class="arithmatex"><span class="MathJax_Preview">\mu = b'(\theta)</span><script type="math/tex">\mu = b'(\theta)</script></span>. Then
-<span class="arithmatex"><span class="MathJax_Preview">g = (b')^{-1}</span><script type="math/tex">g = (b')^{-1}</script></span>. Using the canonical link, we have for a random sample</p>
-<div class="arithmatex">
-<div class="MathJax_Preview">
+Gaussian with known <span class="arithmatex">\(\sigma^2\)</span>, <span class="arithmatex">\(\theta=\mu\)</span>, <span class="arithmatex">\(\phi=\sigma^2\)</span>,
+<span class="arithmatex">\(b(\theta)=\theta^2/2\)</span>. For poisson, <span class="arithmatex">\(b(\theta)=e^\theta^\)</span>, bernouilli
+<span class="arithmatex">\(b(\theta) = \log(1 + e^\theta)\)</span>. For gamma, <span class="arithmatex">\(b(\theta)=-\log(-\theta)\)</span>. For
+exp. family, <span class="arithmatex">\(E[\partial_\theta l] = 0\)</span>,
+<span class="arithmatex">\(E[\partial^2_{\theta^2} l] + E[\{\partial_\theta l\}^2] = 0\)</span>, leading to
+<span class="arithmatex">\(E[Y] = b'(\theta)\)</span>, and <span class="arithmatex">\(Var(Y) = b''(\theta)\phi\)</span>. The link function has to
+be bijective and <span class="arithmatex">\(C^1\)</span>. For discrete, link map <span class="arithmatex">\(\mathbb{R}_+^*\)</span> to
+<span class="arithmatex">\(\mathbb{R}\)</span>. For Bernouilli, logit function is
+<span class="arithmatex">\(\log[\mu(x)/\{1-\mu(X)]=X^T\beta\)</span>, or probit with inverse Gaussian cdf as
+link. Canonical link <span class="arithmatex">\(g(\mu) = \theta\)</span>. Since <span class="arithmatex">\(\mu = b'(\theta)\)</span>. Then
+<span class="arithmatex">\(g = (b')^{-1}\)</span>. Using the canonical link, we have for a random sample</p>
+<div class="arithmatex">\[
 \begin{aligned}
 l_n(y, X, \beta) = \sum_{i=1}^n \frac{Y_iX_i^T\beta - b(X^T\beta)}{\phi}
 \end{aligned}
-</div>
-<script type="math/tex; mode=display">
-\begin{aligned}
-l_n(y, X, \beta) = \sum_{i=1}^n \frac{Y_iX_i^T\beta - b(X^T\beta)}{\phi}
-\end{aligned}
-</script>
-</div>
+\]</div>
 <p>Unique MLE if using the canonical link function.</p>
 <h2 id="see-also-generated">See also (generated)<a class="headerlink" href="#see-also-generated" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4049,6 +3801,12 @@ l_n(y, X, \beta) = \sum_{i=1}^n \frac{Y_iX_i^T\beta - b(X^T\beta)}{\phi}
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
       </main>
       
         <footer class="md-footer">
@@ -4058,7 +3816,7 @@ l_n(y, X, \beta) = \sum_{i=1}^n \frac{Y_iX_i^T\beta - b(X^T\beta)}{\phi}
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright (C) 2022 David Pham
+      Copyright (C) 2022–2026 David Pham
     </div>
   
   
@@ -4082,12 +3840,14 @@ l_n(y, X, \beta) = \sum_{i=1}^n \frac{Y_iX_i^T\beta - b(X^T\beta)}{\phi}
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top", "navigation.tracking", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
