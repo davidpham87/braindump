@@ -38,8 +38,9 @@
    - [[file:20261222075409-antigravity_colab_gcp_workflow.org][Antigravity Web, Google Colab, and GCP GPU Workflow]]
    - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]]
    - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]]
-   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]] (similarity: 0.81)
+   - [[file:20261216200111-google_colab_cli_antigravity_web.org][Google Colab CLI and Antigravity Web Integration]]
    - [[file:20200505093126-multipass.org][Multipass]] (similar: 0.88)
    - [[file:20200505093245-ansible.org][Ansible]] (similar: 0.87)
    - [[file:../todo.org][TODO]] (similar: 0.84)
    - [[file:20200505112918-nginx.org][nginx]] (similar: 0.83)
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]] (similar: 0.81)

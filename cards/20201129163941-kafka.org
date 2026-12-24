@@ -112,6 +112,6 @@
 
    - [[file:../todo.org][TODO]] (similar: 0.80)
    - [[file:devops.org][Devops]] (similar: 0.79)
-   - [[file:continuing_education.org][Continuing Education]] (similar: 0.78)
    - [[file:../decks/index.org][Index]] (similar: 0.78)
-   - [[file:20200430155637-applied_clojure.org][Applied Clojure]] (similar: 0.77)
+   - [[file:20261224084346-apo_embedding_id_mapping.org][APO and Embeddings: Mapping Native IDs to Row Indices and Hashes]] (similar: 0.78)
+   - [[file:continuing_education.org][Continuing Education]] (similar: 0.78)

@@ -110,7 +110,10 @@ Inspect misclassifications on the **eval** split using the ID manifest to look u
 
 ## See also (generated)
 
-- [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](../cards/20261210092942-gemma_decision.md)
-- [Index](index.md)
+- [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](../cards/20261210092942-gemma_decision.md) *(similarity: 0.92)*
+- [Index](index.md) *(similarity: 0.84)*
 - [Micromaster Statistics and Data Science](../cards/20201012113409-micromaster_statistics_and_data_science.md)
 - [Python](../cards/python.md)
+- [APO and Embeddings: Mapping Native IDs to Row Indices and Hashes](../cards/20261224084346-apo_embedding_id_mapping.md) *(similar: 0.90)*
+- [AI Agentic Coding](ai_agentic_coding.md) *(similar: 0.84)*
+- [AI Coding: Best Practices and Tips](../cards/20261220130003-ai_coding_best_practices.md) *(similar: 0.83)*

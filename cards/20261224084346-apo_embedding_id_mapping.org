@@ -101,8 +101,10 @@ Verify these assertions after every build or reload of an embedding cache:
 
 ** See also (generated)
 
-   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
-   - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]]
-   - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]] (similarity: 0.81)
+   - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]] (similarity: 0.90)
+   - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]] (similarity: 0.89)
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]]
+   - [[file:../decks/index.org][Index]] (similar: 0.80)
+   - [[file:20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]] (similar: 0.80)

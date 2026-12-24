@@ -98,7 +98,7 @@ colab stop -s train
 
 ## See also (generated)
 
-- [AI Agentic Coding](../decks/ai_agentic_coding.md)
+- [AI Agentic Coding](../decks/ai_agentic_coding.md) *(similarity: 0.83)*
 - [Antigravity Web, Google Colab, and GCP GPU Workflow](20261222075409-antigravity_colab_gcp_workflow.md) *(similarity: 0.94)*
 - [APO for Policies Classifier with Decision Models](../decks/apo_policies_decision_models.md)
 - [CLI Arguments](20200430154352-cli_arguments.md)
@@ -106,4 +106,3 @@ colab stop -s train
 - [Devops](devops.md) *(similarity: 0.81)*
 - [gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference](20261210092942-gemma_decision.md) *(similarity: 0.82)*
 - [Python](python.md)
-- [Multipass](20200505093126-multipass.md) *(similar: 0.81)*

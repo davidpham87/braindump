@@ -20,5 +20,5 @@
    - [[file:20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:python.org][Python]] (similarity: 0.82)
    - [[file:20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org][Micromaster Statistics and Data Science: Social Science and Machine Learning]] (similar: 0.82)
-   - [[file:../decks/index.org][Index]] (similar: 0.82)
    - [[file:continuing_education.org][Continuing Education]] (similar: 0.82)
+   - [[file:20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.81)

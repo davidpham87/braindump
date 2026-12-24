@@ -87,4 +87,4 @@ Philosophy of linux.
 - [TODO](../todo.md) *(similar: 0.85)*
 - [Design](20200430190921-design.md) *(similar: 0.85)*
 - [How to Solve it](20220104113109-how_to_solve_it.md) *(similar: 0.84)*
-- [Continuing Education](continuing_education.md) *(similar: 0.84)*
+- [Index](../decks/index.md) *(similar: 0.84)*

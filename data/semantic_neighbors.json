@@ -4,7 +4,7 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-22T18:10:19Z",
+  "generated_at": "2026-12-24T08:52:48Z",
   "clusters": {
     "0": {
       "id": 0,
@@ -19,78 +19,78 @@
       "label": "Clojure & Core Async",
       "color": "#f59e0b",
       "count": 15,
-      "centroid_doc_id": 78,
+      "centroid_doc_id": 81,
       "centroid_rel_path": "decks/clojure.org"
     },
     "2": {
       "id": 2,
       "label": "Simplicity & Design",
       "color": "#a78bfa",
-      "count": 8,
-      "centroid_doc_id": 15,
-      "centroid_rel_path": "cards/20200430190921-design.org"
+      "count": 15,
+      "centroid_doc_id": 82,
+      "centroid_rel_path": "decks/index.org"
     },
     "3": {
       "id": 3,
-      "label": "Goals & Leverage",
+      "label": "Statistics & edX",
       "color": "#34d399",
-      "count": 6,
-      "centroid_doc_id": 0,
-      "centroid_rel_path": "README.org"
-    },
-    "4": {
-      "id": 4,
-      "label": "Neanderthal & Clojure Cuda",
-      "color": "#fb7185",
-      "count": 6,
-      "centroid_doc_id": 48,
-      "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
-    },
-    "5": {
-      "id": 5,
-      "label": "Statistics & Data Science",
-      "color": "#60a5fa",
       "count": 6,
       "centroid_doc_id": 52,
       "centroid_rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org"
     },
+    "4": {
+      "id": 4,
+      "label": "Devops & Ansible",
+      "color": "#fb7185",
+      "count": 6,
+      "centroid_doc_id": 72,
+      "centroid_rel_path": "cards/devops.org"
+    },
+    "5": {
+      "id": 5,
+      "label": "Neanderthal & Clojure Cuda",
+      "color": "#60a5fa",
+      "count": 5,
+      "centroid_doc_id": 48,
+      "centroid_rel_path": "cards/20201003150521-clojurecuda.org"
+    },
     "6": {
       "id": 6,
-      "label": "Devops & Multipass",
+      "label": "Emacs & Command",
       "color": "#facc15",
-      "count": 6,
-      "centroid_doc_id": 71,
-      "centroid_rel_path": "cards/devops.org"
+      "count": 5,
+      "centroid_doc_id": 73,
+      "centroid_rel_path": "cards/general.org"
     },
     "7": {
       "id": 7,
-      "label": "Emacs & Kbd",
-      "color": "#f472b6",
-      "count": 5,
-      "centroid_doc_id": 72,
-      "centroid_rel_path": "cards/general.org"
-    },
-    "8": {
-      "id": 8,
       "label": "Skepticism & Problem Solving",
-      "color": "#2dd4bf",
+      "color": "#f472b6",
       "count": 4,
       "centroid_doc_id": 3,
       "centroid_rel_path": "blog/20220103-how_i_solve_problems.org"
     },
-    "9": {
-      "id": 9,
+    "8": {
+      "id": 8,
       "label": "Antigravity & Colab CLI",
-      "color": "#fb923c",
+      "color": "#2dd4bf",
       "count": 3,
       "centroid_doc_id": 68,
       "centroid_rel_path": "cards/20261222075409-antigravity_colab_gcp_workflow.org"
+    },
+    "9": {
+      "id": 9,
+      "label": "Apo & Embeddinggemma",
+      "color": "#fb923c",
+      "count": 3,
+      "centroid_doc_id": 80,
+      "centroid_rel_path": "decks/apo_policies_decision_models.org"
     }
   },
   "neighbors": {
     "README.org": {
-      "cluster_id": 3,
-      "cluster_label": "Goals & Leverage",
+      "cluster_id": 2,
+      "cluster_label": "Simplicity & Design",
       "top_k": [
         {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
@@ -120,8 +120,8 @@
       ]
     },
     "blog/20200502171331-first_blog_ticket.org": {
-      "cluster_id": 3,
-      "cluster_label": "Goals & Leverage",
+      "cluster_id": 2,
+      "cluster_label": "Simplicity & Design",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -131,7 +131,7 @@
         {
           "rel_path": "decks/index.org",
           "title": "Index",
-          "score": 0.826
+          "score": 0.8265
         },
         {
           "rel_path": "cards/20220104113109-how_to_solve_it.org",
@@ -160,11 +160,6 @@
           "score": 0.8887
         },
         {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8873
-        },
-        {
           "rel_path": "cards/202005291001-starting_scripting_clojure.org",
           "title": "Starting Scripting Clojure",
           "score": 0.8863
@@ -178,11 +173,16 @@
           "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
           "title": "Mastering Clojure Macro",
           "score": 0.8795
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8749
         }
       ]
     },
     "blog/20220103-how_i_solve_problems.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -275,8 +275,8 @@
       ]
     },
     "cards/20200430153912-ethz.org": {
-      "cluster_id": 5,
-      "cluster_label": "Statistics & Data Science",
+      "cluster_id": 3,
+      "cluster_label": "Statistics & edX",
       "top_k": [
         {
           "rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org",
@@ -523,8 +523,8 @@
       ]
     },
     "cards/20200430180442-org_mode.org": {
-      "cluster_id": 7,
-      "cluster_label": "Emacs & Kbd",
+      "cluster_id": 6,
+      "cluster_label": "Emacs & Command",
       "top_k": [
         {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
@@ -616,8 +616,8 @@
       ]
     },
     "cards/20200501163355-goals.org": {
-      "cluster_id": 3,
-      "cluster_label": "Goals & Leverage",
+      "cluster_id": 2,
+      "cluster_label": "Simplicity & Design",
       "top_k": [
         {
           "rel_path": "todo.org",
@@ -740,8 +740,8 @@
       ]
     },
     "cards/20200503222619-org_roam_clj.org": {
-      "cluster_id": 3,
-      "cluster_label": "Goals & Leverage",
+      "cluster_id": 0,
+      "cluster_label": "Clojure Toolkit & ClojureScript",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -895,8 +895,8 @@
       ]
     },
     "cards/20200505093126-multipass.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 4,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/devops.org",
@@ -926,8 +926,8 @@
       ]
     },
     "cards/20200505093245-ansible.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 4,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/devops.org",
@@ -971,6 +971,11 @@
           "score": 0.8612
         },
         {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8464
+        },
+        {
           "rel_path": "cards/20200504213225-rich_hickey.org",
           "title": "Rich Hickey",
           "score": 0.8427
@@ -979,11 +984,6 @@
           "rel_path": "cards/20200430155438-mastering_clojure_macro.org",
           "title": "Mastering Clojure Macro",
           "score": 0.8418
-        },
-        {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8415
         }
       ]
     },
@@ -1019,8 +1019,8 @@
       ]
     },
     "cards/20200505112918-nginx.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 4,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/20200430154647-shadow_cljs.org",
@@ -1174,8 +1174,8 @@
       ]
     },
     "cards/20200505164639-cider.org": {
-      "cluster_id": 7,
-      "cluster_label": "Emacs & Kbd",
+      "cluster_id": 6,
+      "cluster_label": "Emacs & Command",
       "top_k": [
         {
           "rel_path": "cards/20201220130520-emacs_configuration.org",
@@ -1329,8 +1329,8 @@
       ]
     },
     "cards/20200516210112-john_hughes.org": {
-      "cluster_id": 3,
-      "cluster_label": "Goals & Leverage",
+      "cluster_id": 2,
+      "cluster_label": "Simplicity & Design",
       "top_k": [
         {
           "rel_path": "cards/20220104113109-how_to_solve_it.org",
@@ -1577,7 +1577,7 @@
       ]
     },
     "cards/20201003150521-clojurecuda.org": {
-      "cluster_id": 4,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1608,7 +1608,7 @@
       ]
     },
     "cards/20201003214304-clojurecl.org": {
-      "cluster_id": 4,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1639,7 +1639,7 @@
       ]
     },
     "cards/20201011155722-jna.org": {
-      "cluster_id": 4,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1670,8 +1670,8 @@
       ]
     },
     "cards/20201012113409-micromaster_statistics_and_data_science.org": {
-      "cluster_id": 5,
-      "cluster_label": "Statistics & Data Science",
+      "cluster_id": 3,
+      "cluster_label": "Statistics & edX",
       "top_k": [
         {
           "rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org",
@@ -1684,14 +1684,14 @@
           "score": 0.8208
         },
         {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8128
-        },
-        {
           "rel_path": "cards/20220427105143-statistical_traps.org",
           "title": "Statistical Traps",
           "score": 0.8097
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8089
         },
         {
           "rel_path": "cards/continuing_education.org",
@@ -1701,8 +1701,8 @@
       ]
     },
     "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org": {
-      "cluster_id": 5,
-      "cluster_label": "Statistics & Data Science",
+      "cluster_id": 3,
+      "cluster_label": "Statistics & edX",
       "top_k": [
         {
           "rel_path": "cards/20201012113409-micromaster_statistics_and_data_science.org",
@@ -1715,14 +1715,14 @@
           "score": 0.8401
         },
         {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8347
-        },
-        {
           "rel_path": "cards/20200430153912-ethz.org",
           "title": "ETHZ",
           "score": 0.8294
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8275
         },
         {
           "rel_path": "cards/r_cran.org",
@@ -1732,8 +1732,8 @@
       ]
     },
     "cards/20201129163941-kafka.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 4,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "todo.org",
@@ -1748,23 +1748,23 @@
         {
           "rel_path": "decks/index.org",
           "title": "Index",
-          "score": 0.7754
+          "score": 0.7823
+        },
+        {
+          "rel_path": "cards/20261224084346-apo_embedding_id_mapping.org",
+          "title": "APO and Embeddings: Mapping Native IDs to Row Indices and Hashes",
+          "score": 0.7772
         },
         {
           "rel_path": "cards/continuing_education.org",
           "title": "Continuing Education",
           "score": 0.7754
-        },
-        {
-          "rel_path": "cards/20200430155637-applied_clojure.org",
-          "title": "Applied Clojure",
-          "score": 0.7743
         }
       ]
     },
     "cards/20201220130520-emacs_configuration.org": {
-      "cluster_id": 7,
-      "cluster_label": "Emacs & Kbd",
+      "cluster_id": 6,
+      "cluster_label": "Emacs & Command",
       "top_k": [
         {
           "rel_path": "cards/general.org",
@@ -1825,7 +1825,7 @@
       ]
     },
     "cards/20210409170511-clojure_for_data_science.org": {
-      "cluster_id": 4,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -1844,14 +1844,14 @@
           "score": 0.8669
         },
         {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8642
-        },
-        {
           "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
           "title": "Effective Programs - 10 years of clojure",
           "score": 0.8638
+        },
+        {
+          "rel_path": "cards/20200504204808-why_clojure.org",
+          "title": "Why Clojure?",
+          "score": 0.8634
         }
       ]
     },
@@ -1887,7 +1887,7 @@
       ]
     },
     "cards/20220103-skepticism.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -1918,7 +1918,7 @@
       ]
     },
     "cards/20220104113109-how_to_solve_it.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -1949,7 +1949,7 @@
       ]
     },
     "cards/20220104115124-bad_science.org": {
-      "cluster_id": 8,
+      "cluster_id": 7,
       "cluster_label": "Skepticism & Problem Solving",
       "top_k": [
         {
@@ -2011,8 +2011,8 @@
       ]
     },
     "cards/20220427105143-statistical_traps.org": {
-      "cluster_id": 5,
-      "cluster_label": "Statistics & Data Science",
+      "cluster_id": 3,
+      "cluster_label": "Statistics & edX",
       "top_k": [
         {
           "rel_path": "blog/20220103-how_i_solve_problems.org",
@@ -2042,38 +2042,38 @@
       ]
     },
     "cards/20261210092942-gemma_decision.org": {
-      "cluster_id": 4,
-      "cluster_label": "Neanderthal & Clojure Cuda",
+      "cluster_id": 9,
+      "cluster_label": "Apo & Embeddinggemma",
       "top_k": [
+        {
+          "rel_path": "decks/apo_policies_decision_models.org",
+          "title": "APO for Policies Classifier with Decision Models",
+          "score": 0.9236
+        },
+        {
+          "rel_path": "cards/20261224084346-apo_embedding_id_mapping.org",
+          "title": "APO and Embeddings: Mapping Native IDs to Row Indices and Hashes",
+          "score": 0.8851
+        },
         {
           "rel_path": "cards/20210409170511-clojure_for_data_science.org",
           "title": "Clojure for Data Science",
           "score": 0.8441
         },
         {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8252
+        },
+        {
           "rel_path": "cards/20261220061225-easy_cv.org",
           "title": "easy-cv: Local-First CV Fact Archive",
           "score": 0.8211
-        },
-        {
-          "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
-          "title": "Google Colab CLI and Antigravity Web Integration",
-          "score": 0.8191
-        },
-        {
-          "rel_path": "cards/20261219064307-data_science_google_ai_subscription.org",
-          "title": "Data Science Work with Google AI Subscription",
-          "score": 0.8121
-        },
-        {
-          "rel_path": "cards/20261222075409-antigravity_colab_gcp_workflow.org",
-          "title": "Antigravity Web, Google Colab, and GCP GPU Workflow",
-          "score": 0.8116
         }
       ]
     },
     "cards/20261216200111-google_colab_cli_antigravity_web.org": {
-      "cluster_id": 9,
+      "cluster_id": 8,
       "cluster_label": "Antigravity & Colab CLI",
       "top_k": [
         {
@@ -2087,6 +2087,11 @@
           "score": 0.9298
         },
         {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.826
+        },
+        {
           "rel_path": "cards/20261210092942-gemma_decision.org",
           "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
           "score": 0.8191
@@ -2095,16 +2100,11 @@
           "rel_path": "cards/devops.org",
           "title": "Devops",
           "score": 0.8108
-        },
-        {
-          "rel_path": "cards/20200505093126-multipass.org",
-          "title": "Multipass",
-          "score": 0.8063
         }
       ]
     },
     "cards/20261219064307-data_science_google_ai_subscription.org": {
-      "cluster_id": 9,
+      "cluster_id": 8,
       "cluster_label": "Antigravity & Colab CLI",
       "top_k": [
         {
@@ -2118,19 +2118,19 @@
           "score": 0.9298
         },
         {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.8145
+        },
+        {
           "rel_path": "cards/20261210092942-gemma_decision.org",
           "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
           "score": 0.8121
         },
         {
-          "rel_path": "todo.org",
-          "title": "TODO",
-          "score": 0.7942
-        },
-        {
-          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
-          "title": "Clojure for Data Science",
-          "score": 0.7857
+          "rel_path": "decks/apo_policies_decision_models.org",
+          "title": "APO for Policies Classifier with Decision Models",
+          "score": 0.8093
         }
       ]
     },
@@ -2170,6 +2170,11 @@
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.9534
+        },
+        {
           "rel_path": "cards/20200430190921-design.org",
           "title": "Design",
           "score": 0.8504
@@ -2180,24 +2185,19 @@
           "score": 0.8501
         },
         {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8494
+        },
+        {
           "rel_path": "cards/20200502122138-simple_made_easy.org",
           "title": "Simple Made Easy",
           "score": 0.845
-        },
-        {
-          "rel_path": "cards/20200516171955-generative_testing.org",
-          "title": "Generative Testing",
-          "score": 0.8403
-        },
-        {
-          "rel_path": "cards/20200524185034-clojure_functional_programming_principles.org",
-          "title": "Clojure Functional Programming Principles",
-          "score": 0.8334
         }
       ]
     },
     "cards/20261222075409-antigravity_colab_gcp_workflow.org": {
-      "cluster_id": 9,
+      "cluster_id": 8,
       "cluster_label": "Antigravity & Colab CLI",
       "top_k": [
         {
@@ -2211,19 +2211,50 @@
           "score": 0.9367
         },
         {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.8165
+        },
+        {
           "rel_path": "cards/20261210092942-gemma_decision.org",
           "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
           "score": 0.8116
         },
         {
-          "rel_path": "todo.org",
-          "title": "TODO",
-          "score": 0.8033
+          "rel_path": "decks/apo_policies_decision_models.org",
+          "title": "APO for Policies Classifier with Decision Models",
+          "score": 0.8101
+        }
+      ]
+    },
+    "cards/20261224084346-apo_embedding_id_mapping.org": {
+      "cluster_id": 9,
+      "cluster_label": "Apo & Embeddinggemma",
+      "top_k": [
+        {
+          "rel_path": "decks/apo_policies_decision_models.org",
+          "title": "APO for Policies Classifier with Decision Models",
+          "score": 0.8992
         },
         {
-          "rel_path": "cards/20200505093126-multipass.org",
-          "title": "Multipass",
-          "score": 0.7953
+          "rel_path": "cards/20261210092942-gemma_decision.org",
+          "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
+          "score": 0.8851
+        },
+        {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.8114
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8022
+        },
+        {
+          "rel_path": "cards/20261220130003-ai_coding_best_practices.org",
+          "title": "AI Coding: Best Practices and Tips",
+          "score": 0.8006
         }
       ]
     },
@@ -2232,14 +2263,14 @@
       "cluster_label": "Simplicity & Design",
       "top_k": [
         {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8647
+        },
+        {
           "rel_path": "cards/20200505111243-learning_tips.org",
           "title": "Learning tips",
           "score": 0.8612
-        },
-        {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8562
         },
         {
           "rel_path": "todo.org",
@@ -2259,7 +2290,7 @@
       ]
     },
     "cards/cpp.org": {
-      "cluster_id": 4,
+      "cluster_id": 5,
       "cluster_label": "Neanderthal & Clojure Cuda",
       "top_k": [
         {
@@ -2290,8 +2321,8 @@
       ]
     },
     "cards/devops.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 4,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/20200505093126-multipass.org",
@@ -2314,15 +2345,15 @@
           "score": 0.8288
         },
         {
-          "rel_path": "cards/20261216200111-google_colab_cli_antigravity_web.org",
-          "title": "Google Colab CLI and Antigravity Web Integration",
-          "score": 0.8108
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.8113
         }
       ]
     },
     "cards/general.org": {
-      "cluster_id": 7,
-      "cluster_label": "Emacs & Kbd",
+      "cluster_id": 6,
+      "cluster_label": "Emacs & Command",
       "top_k": [
         {
           "rel_path": "cards/20201220130520-emacs_configuration.org",
@@ -2352,14 +2383,9 @@
       ]
     },
     "cards/python.org": {
-      "cluster_id": 5,
-      "cluster_label": "Statistics & Data Science",
+      "cluster_id": 3,
+      "cluster_label": "Statistics & edX",
       "top_k": [
-        {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8317
-        },
         {
           "rel_path": "cards/20201220130520-emacs_configuration.org",
           "title": "emacs",
@@ -2369,6 +2395,11 @@
           "rel_path": "cards/r_cran.org",
           "title": "R CRAN",
           "score": 0.8205
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8204
         },
         {
           "rel_path": "cards/20210409170511-clojure_for_data_science.org",
@@ -2383,8 +2414,8 @@
       ]
     },
     "cards/r_cran.org": {
-      "cluster_id": 5,
-      "cluster_label": "Statistics & Data Science",
+      "cluster_id": 3,
+      "cluster_label": "Statistics & edX",
       "top_k": [
         {
           "rel_path": "cards/20201020215418-micromaster_statistics_and_data_science_social_science_and_machine_learning.org",
@@ -2402,14 +2433,14 @@
           "score": 0.8203
         },
         {
-          "rel_path": "decks/index.org",
-          "title": "Index",
-          "score": 0.8202
-        },
-        {
           "rel_path": "cards/continuing_education.org",
           "title": "Continuing Education",
           "score": 0.8172
+        },
+        {
+          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
+          "title": "Clojure for Data Science",
+          "score": 0.8148
         }
       ]
     },
@@ -2438,15 +2469,15 @@
           "score": 0.8444
         },
         {
-          "rel_path": "cards/continuing_education.org",
-          "title": "Continuing Education",
-          "score": 0.8366
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8377
         }
       ]
     },
     "cards/unix.org": {
-      "cluster_id": 7,
-      "cluster_label": "Emacs & Kbd",
+      "cluster_id": 6,
+      "cluster_label": "Emacs & Command",
       "top_k": [
         {
           "rel_path": "cards/general.org",
@@ -2476,8 +2507,8 @@
       ]
     },
     "cards/website.org": {
-      "cluster_id": 6,
-      "cluster_label": "Devops & Multipass",
+      "cluster_id": 4,
+      "cluster_label": "Devops & Ansible",
       "top_k": [
         {
           "rel_path": "cards/20200506224558-enlive.org",
@@ -2503,6 +2534,68 @@
           "rel_path": "cards/general.org",
           "title": "General Skills",
           "score": 0.8145
+        }
+      ]
+    },
+    "decks/ai_agentic_coding.org": {
+      "cluster_id": 2,
+      "cluster_label": "Simplicity & Design",
+      "top_k": [
+        {
+          "rel_path": "cards/20261220130003-ai_coding_best_practices.org",
+          "title": "AI Coding: Best Practices and Tips",
+          "score": 0.9534
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8586
+        },
+        {
+          "rel_path": "cards/20200516171955-generative_testing.org",
+          "title": "Generative Testing",
+          "score": 0.8463
+        },
+        {
+          "rel_path": "decks/apo_policies_decision_models.org",
+          "title": "APO for Policies Classifier with Decision Models",
+          "score": 0.8437
+        },
+        {
+          "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
+          "title": "Effective Programs - 10 years of clojure",
+          "score": 0.8371
+        }
+      ]
+    },
+    "decks/apo_policies_decision_models.org": {
+      "cluster_id": 9,
+      "cluster_label": "Apo & Embeddinggemma",
+      "top_k": [
+        {
+          "rel_path": "cards/20261210092942-gemma_decision.org",
+          "title": "gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference",
+          "score": 0.9236
+        },
+        {
+          "rel_path": "cards/20261224084346-apo_embedding_id_mapping.org",
+          "title": "APO and Embeddings: Mapping Native IDs to Row Indices and Hashes",
+          "score": 0.8992
+        },
+        {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.8437
+        },
+        {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8371
+        },
+        {
+          "rel_path": "cards/20261220130003-ai_coding_best_practices.org",
+          "title": "AI Coding: Best Practices and Tips",
+          "score": 0.8252
         }
       ]
     },
@@ -2538,39 +2631,39 @@
       ]
     },
     "decks/index.org": {
-      "cluster_id": 0,
-      "cluster_label": "Clojure Toolkit & ClojureScript",
+      "cluster_id": 2,
+      "cluster_label": "Simplicity & Design",
       "top_k": [
         {
           "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
           "title": "Clojure - How to get started",
-          "score": 0.8873
-        },
-        {
-          "rel_path": "cards/20200504213225-rich_hickey.org",
-          "title": "Rich Hickey",
-          "score": 0.8725
-        },
-        {
-          "rel_path": "cards/20210409170511-clojure_for_data_science.org",
-          "title": "Clojure for Data Science",
-          "score": 0.8642
+          "score": 0.8717
         },
         {
           "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
           "title": "Effective Programs - 10 years of clojure",
-          "score": 0.8631
+          "score": 0.8716
+        },
+        {
+          "rel_path": "cards/20200504213225-rich_hickey.org",
+          "title": "Rich Hickey",
+          "score": 0.8703
         },
         {
           "rel_path": "cards/continuing_education.org",
           "title": "Continuing Education",
-          "score": 0.8562
+          "score": 0.8647
+        },
+        {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.8586
         }
       ]
     },
     "todo.org": {
-      "cluster_id": 3,
-      "cluster_label": "Goals & Leverage",
+      "cluster_id": 2,
+      "cluster_label": "Simplicity & Design",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -2588,14 +2681,14 @@
           "score": 0.8553
         },
         {
+          "rel_path": "decks/index.org",
+          "title": "Index",
+          "score": 0.8535
+        },
+        {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
           "title": "Org-roam-clj: Org-roam extension with Clojure",
           "score": 0.851
-        },
-        {
-          "rel_path": "cards/20200430155819-core_async.org",
-          "title": "core.async",
-          "score": 0.8495
         }
       ]
     }

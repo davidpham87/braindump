@@ -19,8 +19,8 @@
 
 ** See also (generated)
 
-   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.89)
+   - [[file:../blog/20210329211501-clojure_how_to_get_started.org][Clojure - How to get started]] (similar: 0.87)
+   - [[file:../cards/20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.87)
    - [[file:../cards/20200504213225-rich_hickey.org][Rich Hickey]] (similar: 0.87)
-   - [[file:../cards/20210409170511-clojure_for_data_science.org][Clojure for Data Science]] (similar: 0.86)
-   - [[file:../cards/20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.86)
    - [[file:../cards/continuing_education.org][Continuing Education]] (similar: 0.86)
+   - [[file:ai_agentic_coding.org][AI Agentic Coding]] (similar: 0.86)

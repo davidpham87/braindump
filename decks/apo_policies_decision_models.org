@@ -95,7 +95,10 @@ Inspect misclassifications on the *eval* split using the ID manifest to look up 
 
 ** See also (generated)
 
-   - [[file:../cards/20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]
-   - [[file:index.org][Index]]
+   - [[file:../cards/20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]] (similarity: 0.92)
+   - [[file:index.org][Index]] (similarity: 0.84)
    - [[file:../cards/20201012113409-micromaster_statistics_and_data_science.org][Micromaster Statistics and Data Science]]
    - [[file:../cards/python.org][Python]]
+   - [[file:../cards/20261224084346-apo_embedding_id_mapping.org][APO and Embeddings: Mapping Native IDs to Row Indices and Hashes]] (similar: 0.90)
+   - [[file:ai_agentic_coding.org][AI Agentic Coding]] (similar: 0.84)
+   - [[file:../cards/20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]] (similar: 0.83)

@@ -61,5 +61,5 @@
    - [[file:README.org][Home for ideas for my Zettelkasten]] (similar: 0.88)
    - [[file:decks/clojure.org][Clojure]] (similar: 0.88)
    - [[file:cards/continuing_education.org][Continuing Education]] (similar: 0.86)
+   - [[file:decks/index.org][Index]] (similar: 0.85)
    - [[file:cards/20200503222619-org_roam_clj.org][Org-roam-clj: Org-roam extension with Clojure]] (similar: 0.85)
-   - [[file:cards/20200430155819-core_async.org][core.async]] (similar: 0.85)
