@@ -163,7 +163,9 @@ This pattern keeps artifacts safe when Colab VMs stop, avoids filling the 98 GiB
 
 ## See also (generated)
 
+- [AI Agentic Coding](../decks/ai_agentic_coding.md)
 - [Antigravity Web, Google Colab, and GCP GPU Workflow](20261222075409-antigravity_colab_gcp_workflow.md) *(similarity: 0.94)*
+- [APO for Policies Classifier with Decision Models](../decks/apo_policies_decision_models.md)
 - [Devops](devops.md)
 - [Google Colab CLI and Antigravity Web Integration](20261216200111-google_colab_cli_antigravity_web.md) *(similarity: 0.93)*
 - [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md)

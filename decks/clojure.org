@@ -216,6 +216,7 @@
 
 ** See also (generated)
 
+   - [[file:ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:../cards/20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]]
    - [[file:../cards/20200430155637-applied_clojure.org][Applied Clojure]] (similarity: 0.92)
    - [[file:../cards/20200430155819-core_async.org][core.async]] (similarity: 0.92)

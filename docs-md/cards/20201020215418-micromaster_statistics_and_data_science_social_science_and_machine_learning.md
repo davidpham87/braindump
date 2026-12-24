@@ -86,6 +86,7 @@ starwars %>%
 
 ## See also (generated)
 
+- [APO for Policies Classifier with Decision Models](../decks/apo_policies_decision_models.md)
 - [Index](../decks/index.md) *(similarity: 0.83)*
 - [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md) *(similar: 0.89)*
 - [Statistical Traps](20220427105143-statistical_traps.md) *(similar: 0.84)*

@@ -80,6 +80,7 @@ Connecting DataScript's immutable snapshots to Reagent's reactive atoms without 
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]]
    - [[file:../decks/clojure.org][Clojure]] (similarity: 0.86)
    - [[file:20200823205222-datascript.org][Datascript]] (similarity: 0.85)

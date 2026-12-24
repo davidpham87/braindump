@@ -41,6 +41,9 @@ http://www.intuitivebiostatistics.com/
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
+   - [[file:20261224084346-apo_embedding_id_mapping.org][APO and Embeddings: Mapping Native IDs to Row Indices and Hashes]]
+   - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]]
    - [[file:20261219064307-data_science_google_ai_subscription.org][Data Science Work with Google AI Subscription]]
    - [[file:20200430153912-ethz.org][ETHZ]]
    - [[file:20261210092942-gemma_decision.org][gemma-decision: Cached EmbeddingGemma 2 & Compiled CEL Inference]]

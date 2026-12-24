@@ -53,6 +53,8 @@
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
+   - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]]
    - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
    - [[file:20220104115124-bad_science.org][Bad Science]] (similarity: 0.93)
    - [[file:20200430190921-design.org][Design]]

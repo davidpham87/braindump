@@ -30,6 +30,7 @@ LLM throughput and feedback loops produce code faster than I can write it manual
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:20200502122138-simple_made_easy.org][Simple Made Easy]] (similarity: 0.84)
    - [[file:20200430190921-design.org][Design]] (similar: 0.85)
    - [[file:20200504213118-effective_programs_10_years_of_clojure.org][Effective Programs - 10 years of clojure]] (similar: 0.85)

@@ -112,6 +112,7 @@
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:../decks/clojure.org][Clojure]] (similarity: 0.83)
    - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]] (similarity: 0.85)
    - [[file:20200430154647-shadow_cljs.org][shadow-cljs]]

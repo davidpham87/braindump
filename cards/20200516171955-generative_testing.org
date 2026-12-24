@@ -142,7 +142,9 @@ insure that your implementation is correct.
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]]
+   - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]]
    - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]]
    - [[file:20200430235013-specs.org][Specs]] (similarity: 0.92)
    - [[file:../decks/clojure.org][Clojure]] (similar: 0.89)

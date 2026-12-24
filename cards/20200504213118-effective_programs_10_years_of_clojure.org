@@ -16,6 +16,7 @@
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:20200504213225-rich_hickey.org][Rich Hickey]] (similarity: 0.94)
    - [[file:20200504204808-why_clojure.org][Why Clojure?]] (similar: 0.91)

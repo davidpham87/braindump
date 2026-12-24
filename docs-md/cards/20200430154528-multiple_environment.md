@@ -25,6 +25,7 @@ id: 96e7c4e0-37a8-477a-aaa7-46800c733ed1
 
 ## See also (generated)
 
+- [AI Agentic Coding](../decks/ai_agentic_coding.md)
 - [CLI Arguments](20200430154352-cli_arguments.md)
 - [Clojure](../decks/clojure.md)
 - [Materiala](20200503165952-materiala.md)

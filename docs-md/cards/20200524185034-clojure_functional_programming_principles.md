@@ -91,6 +91,7 @@ return types and polymorphism.
 
 ## See also (generated)
 
+- [AI Agentic Coding](../decks/ai_agentic_coding.md)
 - [Clojure](../decks/clojure.md) *(similarity: 0.91)*
 - [shadow-cljs](20200430154647-shadow_cljs.md)
 - [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.92)*

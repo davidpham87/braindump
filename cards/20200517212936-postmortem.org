@@ -19,6 +19,7 @@ A tiny value-oriented debugging tool for Clojure(Script), powered by transducers
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:20200505124946-clj_toolkit.org][Clojure toolkit]] (similarity: 0.88)
    - [[file:20200514104809-clojure_debug.org][Clojure Debug]] (similar: 0.90)
    - [[file:20200505125105-medley.org][medley]] (similar: 0.87)

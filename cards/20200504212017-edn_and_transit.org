@@ -29,6 +29,7 @@ payloads.
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:../decks/clojure.org][Clojure]]
    - [[file:20200430141609-david_nolen.org][David Nolen]] (similar: 0.86)
    - [[file:20200517212936-postmortem.org][Postmortem]] (similar: 0.84)

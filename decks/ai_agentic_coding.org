@@ -1,0 +1,100 @@
+:PROPERTIES:
+:ID:       7694b2d7-6fa5-418d-a369-6ad2d0830e2a
+:ROAM_ALIASES: "AI Agentic Coding" "Agentic Coding Deck" "Managing Complexity with AI Agents"
+:END:
+#+TITLE: AI Agentic Coding
+#+OPTIONS: toc:nil
+#+filetags: :ai:ai_coding:simplicity:determinism:design:property_based_testing:problem-solving:devops:tooling:
+#+DATE: 2026-12-24
+
+* AI Agentic Coding
+
+LLMs write code faster than a human can read it. The bottleneck is no longer typing speed — it is *controlling complexity* inside a limited context window.
+
+This deck connects practical agent workflows to the design, reasoning, and testing cards in this vault. Start with [[id:a5e42c00-34ca-495e-99e5-0069f75232e5][AI Coding: Best Practices and Tips]].
+
+** The Agentic Control Loop
+
+#+begin_src text
++------------------+     +-------------------+     +---------------------+
+| 1. Frame & Bound | --> | 2. Small Pieces   | --> | 3. Verify & Falsify |
+| scope, contracts |     | pure data, <20L   |     | PBT, types, LSP     |
++------------------+     +-------------------+     +----------+----------+
+         ^                                                    |
+         |                                                    v
++--------+---------+                               +----------+----------+
+| 5. Distill       | <---------------------------- | 4. Fresh Review     |
+| skills & scripts |                               | simplicity, diffs   |
++------------------+                               +---------------------+
+#+end_src
+
+Keep each loop tight and deterministic. Move repeated checks out of prompts and into runnable scripts, linters, and skills.
+
+** Dealing with Complexity
+
+*** Separate Concerns (Un-Complect First)
+- [[id:0d37c851-9fb3-4633-9ca4-7f814a83bf0e][Simple Made Easy]] — distinguish *simple* (unbraided) from *easy* (familiar). Agents default to easy-but-complected code unless constrained.
+- [[id:1edaad86-c8e0-46d1-8d4b-4c51bae60af1][Effective Programs - 10 years of clojure]] — favor small, composable building blocks over monolithic frameworks.
+- [[id:f65785b4-b6c7-48bf-b53f-046512a74952][Design]] — agree on boundaries and data contracts before parallel edits.
+- [[id:f5738e4e-2f64-412a-92bd-64917b118c58][Rich Hickey]] — values over mutable state, open maps over rigid class trees.
+
+*** Constrain Size and Surface Area
+- Enforce small blast radius per commit: one focused goal, disjoint owned files, minimal diffs.
+- Keep functions short and modules focused so both humans and subagents fit them cleanly in context.
+- Capture deterministic rules as code (formatters, AST checks, static analyzers) instead of repeating prose reminders.
+
+*** Separate Control from Compute
+- Keep planning, Git, editing, and light tests on a small control sandbox.
+- Offload heavy GPU/TPU or batch runs to ephemeral compute with durable storage exchange:
+  - [[id:2c5bd851-efe1-428c-b92a-dce1a232affd][Google Colab CLI and Antigravity Web Integration]]
+  - [[id:c729e6ac-3560-4d2a-951f-39bdb51b065e][Data Science Work with Google AI Subscription]]
+  - [[id:24060708-32af-45df-aeb7-438067079491][Antigravity Web, Google Colab, and GCP GPU Workflow]]
+
+** Reasoning, Skepticism, and Independent Review
+
+- [[id:1eec7b94-0959-400a-87a6-11161a0464d7][How to Solve it]] — understand the problem, devise a plan, carry it out, review the result.
+- [[id:bd688479-4931-4006-b35f-c943ae7dfcc7][Problem Solving]] — practical debugging and decomposition workflow.
+- [[id:554d2f50-b05a-4776-a593-361ffb5e1226][Scientific Method: Skepticism]] — guard against confirmation bias and premature conclusions in agent outputs.
+- [[id:bebde254-e616-444e-b3b6-a1a9b0e03eea][Bad Science]] — demand evidence, logs, and reproducible commands, not confident summaries.
+- [[id:21e80590-fde0-43fa-905c-4584c0fe954a][Postmortem]] — turn failures into durable invariants and harness rules.
+
+*Rule of thumb*: Split execution (fast System 1 worker) from audit (slower System 2 reviewer). A fresh reviewer escapes the implementation tunnel vision.
+
+** Specs, Testing, and Verification
+
+- [[id:a6d4dd25-46d6-49d4-b83d-1fed62894a4e][Specs]] — explicit data contracts catch drift before integration.
+- [[id:495f759c-a06a-45bd-842f-31ed7b2d4736][Generative Testing]] and [[id:3b6ebb15-a107-4a54-aa51-506f4fc5acab][John Hughes]] — ask agents to invent invariants and round-trip properties, not only happy-path examples.
+- [[id:187c080d-b3ef-4f46-8ba9-2a62fbbb9876][Web App Testing]] — verify rendered UI state and user flows end to end.
+- [[id:9e67a01f-72bb-4b5f-9e5d-97b43655348f][Statistical Traps]] — watch for small-sample illusions and overfitting during evaluation.
+
+** Data-First Codebases Help Agents
+
+Plain immutable data reduces hidden state an agent must simulate mentally:
+
+- [[id:9336fa0f-85f3-4943-b374-6ca2f01ee0f8][Clojure]] — deck on functional design, specs, and indirection.
+- [[id:61d6a5d9-7522-46f2-94d6-326620cb7f3c][Why Clojure?]] and [[id:2af1bd7c-d1a2-46e0-b820-f1d23090c2fc][Clojure Functional Programming Principles]]
+- [[id:449a4697-5a68-4b1c-998d-c02c44677938][edn and transit]] and [[id:aea0aa1b-64be-44f9-a9f5-cc3e215d9d4c][Datascript]] — portable, queryable plain data.
+- [[id:5eef5b3b-507a-4f79-9dbd-ddad8ae8bf32][Clojure Debug]] — REPL-driven interactive inspection.
+- [[id:5a1c2456-93cf-4130-83b2-2d136ba6e1c9][easy-cv: Local-First CV Fact Archive]] — real local-first data-driven app example.
+- [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision]] — separating expensive Stage 1 perception from cheap Stage 2 rules.
+
+** Quick Card Map
+
+| Concern | Key Cards |
+|---------|-----------|
+| Complexity & design | [[id:0d37c851-9fb3-4633-9ca4-7f814a83bf0e][Simple Made Easy]], [[id:f65785b4-b6c7-48bf-b53f-046512a74952][Design]], [[id:1edaad86-c8e0-46d1-8d4b-4c51bae60af1][Effective Programs]] |
+| Agent workflow | [[id:a5e42c00-34ca-495e-99e5-0069f75232e5][AI Coding Best Practices]], [[id:aa56ac8a-9e23-4378-b338-627b7f851dea][CLI Arguments]], [[id:96e7c4e0-37a8-477a-aaa7-46800c733ed1][Multiple Environment]] |
+| Reasoning & audits | [[id:1eec7b94-0959-400a-87a6-11161a0464d7][How to Solve it]], [[id:554d2f50-b05a-4776-a593-361ffb5e1226][Skepticism]], [[id:21e80590-fde0-43fa-905c-4584c0fe954a][Postmortem]] |
+| Specs & testing | [[id:a6d4dd25-46d6-49d4-b83d-1fed62894a4e][Specs]], [[id:495f759c-a06a-45bd-842f-31ed7b2d4736][Generative Testing]], [[id:187c080d-b3ef-4f46-8ba9-2a62fbbb9876][Web App Testing]] |
+| Control vs. compute | [[id:2c5bd851-efe1-428c-b92a-dce1a232affd][Colab CLI]], [[id:c729e6ac-3560-4d2a-951f-39bdb51b065e][Google AI Subscription]], [[id:24060708-32af-45df-aeb7-438067079491][GCP GPU Workflow]] |
+| Applied projects | [[id:2a03ea91-42fe-437f-806e-d4af98bd9935][gemma-decision]], [[id:5a1c2456-93cf-4130-83b2-2d136ba6e1c9][easy-cv]], [[id:513dc6a6-cea8-4cdb-9f96-de3a45f949a5][APO ID Mapping]] |
+
+
+** See also (generated)
+
+   - [[file:../cards/20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]]
+   - [[file:../cards/20200430155637-applied_clojure.org][Applied Clojure]]
+   - [[file:../cards/20200430190921-design.org][Design]]
+   - [[file:../cards/devops.org][Devops]]
+   - [[file:index.org][Index]]
+   - [[file:../cards/20200502122138-simple_made_easy.org][Simple Made Easy]]

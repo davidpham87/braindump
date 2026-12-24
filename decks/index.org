@@ -11,6 +11,10 @@
 ** Data Science
    - [[id:0bf90cbd-1b4b-4031-89d8-c2b29084f042][Micromaster Statistics and Data Science]]
    - [[id:4d2bd4c5-4c14-4a8a-b113-c5c5c96d7495][Micromaster Statistics and Data Science: Social Science and Machine Learning]]
+   - [[id:457e7022-f045-4477-97c0-83e1e4a9bdcb][APO for Policies Classifier with Decision Models]]
+
+** AI & Engineering
+   - [[id:7694b2d7-6fa5-418d-a369-6ad2d0830e2a][AI Agentic Coding]]
 
 
 ** See also (generated)

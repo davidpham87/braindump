@@ -37,6 +37,7 @@ perfect solution).
 
 ## See also (generated)
 
+- [AI Agentic Coding](../decks/ai_agentic_coding.md)
 - [Scientific Method: Skepticism](../cards/20220103-skepticism.md) *(similarity: 0.92)*
 - [How to Solve it](../cards/20220104113109-how_to_solve_it.md) *(similar: 0.93)*
 - [Bad Science](../cards/20220104115124-bad_science.md) *(similar: 0.89)*

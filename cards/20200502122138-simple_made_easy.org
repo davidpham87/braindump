@@ -243,6 +243,7 @@
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]]
    - [[file:20200430155637-applied_clojure.org][Applied Clojure]]
    - [[file:../decks/clojure.org][Clojure]]

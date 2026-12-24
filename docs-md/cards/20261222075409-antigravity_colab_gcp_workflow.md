@@ -210,6 +210,9 @@ Retry in `europe-west1-c` if `europe-west1-b` has a Spot stockout. Delete the VM
 
 ## See also (generated)
 
+- [AI Agentic Coding](../decks/ai_agentic_coding.md)
+- [APO and Embeddings: Mapping Native IDs to Row Indices and Hashes](20261224084346-apo_embedding_id_mapping.md)
+- [APO for Policies Classifier with Decision Models](../decks/apo_policies_decision_models.md)
 - [Devops](devops.md)
 - [Google Colab CLI and Antigravity Web Integration](20261216200111-google_colab_cli_antigravity_web.md) *(similarity: 0.94)*
 - [Micromaster Statistics and Data Science](20201012113409-micromaster_statistics_and_data_science.md)

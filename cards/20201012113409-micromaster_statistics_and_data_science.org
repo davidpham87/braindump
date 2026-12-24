@@ -528,6 +528,7 @@ Unique MLE if using the canonical link function.
 
 ** See also (generated)
 
+   - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]]
    - [[file:20200430153912-ethz.org][ETHZ]] (similarity: 0.82)
    - [[file:../decks/index.org][Index]] (similarity: 0.81)
    - [[file:python.org][Python]]

@@ -57,6 +57,8 @@ id: 554d2f50-b05a-4776-a593-361ffb5e1226
 
 ## See also (generated)
 
+- [AI Agentic Coding](../decks/ai_agentic_coding.md)
+- [APO for Policies Classifier with Decision Models](../decks/apo_policies_decision_models.md)
 - [Applied Clojure](20200430155637-applied_clojure.md)
 - [Bad Science](20220104115124-bad_science.md) *(similarity: 0.93)*
 - [Design](20200430190921-design.md)

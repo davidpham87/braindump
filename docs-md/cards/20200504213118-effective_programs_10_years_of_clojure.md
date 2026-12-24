@@ -18,6 +18,7 @@ id: 1edaad86-c8e0-46d1-8d4b-4c51bae60af1
 
 ## See also (generated)
 
+- [AI Agentic Coding](../decks/ai_agentic_coding.md)
 - [Clojure](../decks/clojure.md)
 - [Rich Hickey](20200504213225-rich_hickey.md) *(similarity: 0.94)*
 - [Why Clojure?](20200504204808-why_clojure.md) *(similar: 0.91)*

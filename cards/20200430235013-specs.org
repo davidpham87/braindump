@@ -408,6 +408,7 @@
 
 ** See also (generated)
 
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]]
    - [[file:../decks/clojure.org][Clojure]] (similarity: 0.88)
    - [[file:20261220061225-easy_cv.org][easy-cv: Local-First CV Fact Archive]]
    - [[file:20200504204808-why_clojure.org][Why Clojure?]]
