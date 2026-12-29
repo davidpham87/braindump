@@ -176,8 +176,8 @@ All URLs below were HTTP-checked on December 29, 2026 (0 real 404s; note ~cyber.
 
    - [[file:20200517212936-postmortem.org][Postmortem]]
    - [[file:20220103-skepticism.org][Scientific Method: Skepticism]]
-   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]] (similar: 0.82)
    - [[file:20261220130003-ai_coding_best_practices.org][AI Coding: Best Practices and Tips]] (similar: 0.81)
+   - [[file:../decks/ai_agentic_coding.org][AI Agentic Coding]] (similar: 0.81)
    - [[file:../decks/apo_policies_decision_models.org][APO for Policies Classifier with Decision Models]] (similar: 0.80)
    - [[file:20261224084346-apo_embedding_id_mapping.org][APO and Embeddings: Mapping Native IDs to Row Indices and Hashes]] (similar: 0.80)
-   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]] (similar: 0.79)
+   - [[file:../blog/20220103-how_i_solve_problems.org][Problem Solving]] (similar: 0.78)

@@ -182,8 +182,8 @@ All URLs below were HTTP-checked on December 29, 2026 (0 real 404s; note `cyber.
 
 - [Postmortem](20200517212936-postmortem.md)
 - [Scientific Method: Skepticism](20220103-skepticism.md)
-- [AI Agentic Coding](../decks/ai_agentic_coding.md) *(similar: 0.82)*
 - [AI Coding: Best Practices and Tips](20261220130003-ai_coding_best_practices.md) *(similar: 0.81)*
+- [AI Agentic Coding](../decks/ai_agentic_coding.md) *(similar: 0.81)*
 - [APO for Policies Classifier with Decision Models](../decks/apo_policies_decision_models.md) *(similar: 0.80)*
 - [APO and Embeddings: Mapping Native IDs to Row Indices and Hashes](20261224084346-apo_embedding_id_mapping.md) *(similar: 0.80)*
-- [Problem Solving](../blog/20220103-how_i_solve_problems.md) *(similar: 0.79)*
+- [Problem Solving](../blog/20220103-how_i_solve_problems.md) *(similar: 0.78)*

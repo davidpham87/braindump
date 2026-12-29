@@ -4,7 +4,7 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-29T08:26:46Z",
+  "generated_at": "2026-12-29T08:46:26Z",
   "clusters": {
     "0": {
       "id": 0,
@@ -2263,29 +2263,29 @@
       "cluster_label": "Simplicity & AI",
       "top_k": [
         {
-          "rel_path": "decks/ai_agentic_coding.org",
-          "title": "AI Agentic Coding",
-          "score": 0.8152
-        },
-        {
           "rel_path": "cards/20261220130003-ai_coding_best_practices.org",
           "title": "AI Coding: Best Practices and Tips",
-          "score": 0.8136
+          "score": 0.8101
+        },
+        {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.8097
         },
         {
           "rel_path": "decks/apo_policies_decision_models.org",
           "title": "APO for Policies Classifier with Decision Models",
-          "score": 0.7998
+          "score": 0.7995
         },
         {
           "rel_path": "cards/20261224084346-apo_embedding_id_mapping.org",
           "title": "APO and Embeddings: Mapping Native IDs to Row Indices and Hashes",
-          "score": 0.7972
+          "score": 0.7984
         },
         {
           "rel_path": "blog/20220103-how_i_solve_problems.org",
           "title": "Problem Solving",
-          "score": 0.7866
+          "score": 0.7811
         }
       ]
     },
