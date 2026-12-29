@@ -109,6 +109,7 @@ Plain immutable data reduces hidden state an agent must simulate mentally:
 - [Applied Clojure](../cards/20200430155637-applied_clojure.md)
 - [Design](../cards/20200430190921-design.md)
 - [Devops](../cards/devops.md)
+- [Fact-Check: Emerald Book on "Rogue AI" Incidents](../cards/20261229075633-fact_check_emerald_book_rogue_ai_incidents.md)
 - [Index](index.md) *(similarity: 0.86)*
 - [Simple Made Easy](../cards/20200502122138-simple_made_easy.md)
 - [Generative Testing](../cards/20200516171955-generative_testing.md) *(similar: 0.85)*

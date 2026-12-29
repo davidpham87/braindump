@@ -62,6 +62,7 @@ id: 554d2f50-b05a-4776-a593-361ffb5e1226
 - [Applied Clojure](20200430155637-applied_clojure.md)
 - [Bad Science](20220104115124-bad_science.md) *(similarity: 0.93)*
 - [Design](20200430190921-design.md)
+- [Fact-Check: Emerald Book on "Rogue AI" Incidents](20261229075633-fact_check_emerald_book_rogue_ai_incidents.md)
 - [How to Solve it](20220104113109-how_to_solve_it.md) *(similarity: 0.89)*
 - [Problem Solving](../blog/20220103-how_i_solve_problems.md) *(similarity: 0.92)*
 - [Simple Made Easy](20200502122138-simple_made_easy.md)
