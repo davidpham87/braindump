@@ -4,7 +4,7 @@
   "backend": "onnx",
   "dim": 768,
   "top_k": 5,
-  "generated_at": "2026-12-24T08:52:48Z",
+  "generated_at": "2026-12-29T08:00:54Z",
   "clusters": {
     "0": {
       "id": 0,
@@ -16,19 +16,19 @@
     },
     "1": {
       "id": 1,
-      "label": "Clojure & Core Async",
+      "label": "Simplicity & AI",
       "color": "#f59e0b",
-      "count": 15,
-      "centroid_doc_id": 81,
-      "centroid_rel_path": "decks/clojure.org"
+      "count": 16,
+      "centroid_doc_id": 83,
+      "centroid_rel_path": "decks/index.org"
     },
     "2": {
       "id": 2,
-      "label": "Simplicity & Design",
+      "label": "Clojure & Core Async",
       "color": "#a78bfa",
       "count": 15,
       "centroid_doc_id": 82,
-      "centroid_rel_path": "decks/index.org"
+      "centroid_rel_path": "decks/clojure.org"
     },
     "3": {
       "id": 3,
@@ -43,7 +43,7 @@
       "label": "Devops & Ansible",
       "color": "#fb7185",
       "count": 6,
-      "centroid_doc_id": 72,
+      "centroid_doc_id": 73,
       "centroid_rel_path": "cards/devops.org"
     },
     "5": {
@@ -59,7 +59,7 @@
       "label": "Emacs & Command",
       "color": "#facc15",
       "count": 5,
-      "centroid_doc_id": 73,
+      "centroid_doc_id": 74,
       "centroid_rel_path": "cards/general.org"
     },
     "7": {
@@ -83,14 +83,14 @@
       "label": "Apo & Embeddinggemma",
       "color": "#fb923c",
       "count": 3,
-      "centroid_doc_id": 80,
+      "centroid_doc_id": 81,
       "centroid_rel_path": "decks/apo_policies_decision_models.org"
     }
   },
   "neighbors": {
     "README.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20200503222619-org_roam_clj.org",
@@ -120,8 +120,8 @@
       ]
     },
     "blog/20200502171331-first_blog_ticket.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "README.org",
@@ -213,7 +213,7 @@
       ]
     },
     "cards/20200430141226-life_in_dynamic_typing.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -244,7 +244,7 @@
       ]
     },
     "cards/20200430141609-david_nolen.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -399,7 +399,7 @@
       ]
     },
     "cards/20200430155438-mastering_clojure_macro.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -430,7 +430,7 @@
       ]
     },
     "cards/20200430155637-applied_clojure.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -461,7 +461,7 @@
       ]
     },
     "cards/20200430155819-core_async.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -492,7 +492,7 @@
       ]
     },
     "cards/20200430160432-clojure_for_the_brave_and_the_true.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -554,8 +554,8 @@
       ]
     },
     "cards/20200430190921-design.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20200502122138-simple_made_easy.org",
@@ -585,7 +585,7 @@
       ]
     },
     "cards/20200430235013-specs.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -616,8 +616,8 @@
       ]
     },
     "cards/20200501163355-goals.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "todo.org",
@@ -647,8 +647,8 @@
       ]
     },
     "cards/20200501201607-quotes.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/readings.org",
@@ -678,8 +678,8 @@
       ]
     },
     "cards/20200502122138-simple_made_easy.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20200430190921-design.org",
@@ -771,7 +771,7 @@
       ]
     },
     "cards/20200504204808-why_clojure.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -833,7 +833,7 @@
       ]
     },
     "cards/20200504213118-effective_programs_10_years_of_clojure.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -864,7 +864,7 @@
       ]
     },
     "cards/20200504213225-rich_hickey.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -957,8 +957,8 @@
       ]
     },
     "cards/20200505111243-learning_tips.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
@@ -988,7 +988,7 @@
       ]
     },
     "cards/20200505112138-clojure_reducers.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -1298,7 +1298,7 @@
       ]
     },
     "cards/20200516171955-generative_testing.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -1329,8 +1329,8 @@
       ]
     },
     "cards/20200516210112-john_hughes.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20220104113109-how_to_solve_it.org",
@@ -1360,7 +1360,7 @@
       ]
     },
     "cards/20200517205339-clojure_zippers.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -1422,8 +1422,8 @@
       ]
     },
     "cards/20200521223909-computer_science_interview.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20200504213118-effective_programs_10_years_of_clojure.org",
@@ -1484,7 +1484,7 @@
       ]
     },
     "cards/20200524185034-clojure_functional_programming_principles.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -2166,8 +2166,8 @@
       ]
     },
     "cards/20261220130003-ai_coding_best_practices.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "decks/ai_agentic_coding.org",
@@ -2258,9 +2258,40 @@
         }
       ]
     },
+    "cards/20261229075633-fact_check_emerald_book_rogue_ai_incidents.org": {
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
+      "top_k": [
+        {
+          "rel_path": "cards/20261220130003-ai_coding_best_practices.org",
+          "title": "AI Coding: Best Practices and Tips",
+          "score": 0.8031
+        },
+        {
+          "rel_path": "blog/20220103-how_i_solve_problems.org",
+          "title": "Problem Solving",
+          "score": 0.803
+        },
+        {
+          "rel_path": "decks/ai_agentic_coding.org",
+          "title": "AI Agentic Coding",
+          "score": 0.7982
+        },
+        {
+          "rel_path": "decks/apo_policies_decision_models.org",
+          "title": "APO for Policies Classifier with Decision Models",
+          "score": 0.798
+        },
+        {
+          "rel_path": "cards/20261224084346-apo_embedding_id_mapping.org",
+          "title": "APO and Embeddings: Mapping Native IDs to Row Indices and Hashes",
+          "score": 0.7905
+        }
+      ]
+    },
     "cards/continuing_education.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "decks/index.org",
@@ -2445,8 +2476,8 @@
       ]
     },
     "cards/readings.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20200501201607-quotes.org",
@@ -2538,8 +2569,8 @@
       ]
     },
     "decks/ai_agentic_coding.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "cards/20261220130003-ai_coding_best_practices.org",
@@ -2600,7 +2631,7 @@
       ]
     },
     "decks/clojure.org": {
-      "cluster_id": 1,
+      "cluster_id": 2,
       "cluster_label": "Clojure & Core Async",
       "top_k": [
         {
@@ -2631,8 +2662,8 @@
       ]
     },
     "decks/index.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "blog/20210329211501-clojure_how_to_get_started.org",
@@ -2662,8 +2693,8 @@
       ]
     },
     "todo.org": {
-      "cluster_id": 2,
-      "cluster_label": "Simplicity & Design",
+      "cluster_id": 1,
+      "cluster_label": "Simplicity & AI",
       "top_k": [
         {
           "rel_path": "README.org",
